@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- System.Web.Extensions for .NET 10: same identity as .NET Framework's assembly (4.0.0.0, 31bf3856ad364e35).
+       JavaScriptSerializer and its helpers live in our System.Web and are forwarded from here, so net4x code compiled against
+       System.Web.Extensions loads unchanged. ScriptManager keeps only its static script registry (ScriptResourceMapping), which
+       PreApplicationStart code of NuGet packages (AspNet.ScriptManager.*) fills; the Web Forms control itself is not supported. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <AssemblyVersion>4.0.0.0</AssemblyVersion>
+    <FileVersion>99.0.0.0</FileVersion>
+    <SignAssembly>true</SignAssembly>
+    <PublicSign>true</PublicSign>
+    <AssemblyOriginatorKeyFile>/home/user/src/aspnetwebstack/tools/35MSSharedLib1024.snk</AssemblyOriginatorKeyFile>
+  </PropertyGroup>
+  <ItemGroup><ProjectReference Include="../System.Web/System.Web.csproj" /></ItemGroup>
+</Project>

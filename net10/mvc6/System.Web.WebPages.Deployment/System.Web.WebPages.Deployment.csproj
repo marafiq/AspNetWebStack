@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>System.Web.WebPages.Deployment</AssemblyName>
+    <RootNamespace>System.Web.WebPages.Deployment</RootNamespace>
+    <LangVersion>preview</LangVersion>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <Nullable>disable</Nullable>
+    <DefineConstants>$(DefineConstants);ASPNETWEBPAGES</DefineConstants>
+    <SignAssembly>true</SignAssembly>
+    <PublicSign>true</PublicSign>
+    <AssemblyOriginatorKeyFile>/home/user/src/aspnetwebstack/tools/35MSSharedLib1024.snk</AssemblyOriginatorKeyFile>
+    <NoWarn>$(NoWarn);CS0618;CS1591;SYSLIB0011;SYSLIB0050;SYSLIB0051;CS8981;CS0436;CA2022</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="/home/user/work/mvc6/src/System.Web.WebPages.Deployment/**/*.cs" Exclude="/home/user/work/mvc6/src/System.Web.WebPages.Deployment/obj/**;/home/user/work/mvc6/src/System.Web.WebPages.Deployment/bin/**" />
+    <Compile Include="/home/user/work/mvc6/src/CommonAssemblyInfo.cs" Link="Linked/CommonAssemblyInfo.cs" />
+    <Compile Include="/home/user/work/mvc6/src/CommonResources.Designer.cs" Link="Linked/CommonResources.Designer.cs" />
+    <EmbeddedResource Include="/home/user/work/mvc6/src/CommonResources.resx" Link="Common/CommonResources.resx" />
+    <EmbeddedResource Include="/home/user/work/mvc6/src/System.Web.WebPages.Deployment/**/*.resx" />
+
+    <ProjectReference Include="../System.Web/System.Web.csproj" />
+    <ProjectReference Include="../System.Data.Linq/System.Data.Linq.csproj" />
+
+  </ItemGroup>
+</Project>

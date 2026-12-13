@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><RootNamespace>Microsoft.AspNetCore.SystemWebAdapters</RootNamespace></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Services/**/*.cs" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <Using Include="Microsoft.AspNetCore.Http.HttpContext" Alias="HttpContextCore" />
+    <Using Include="Microsoft.AspNetCore.Http.HttpResponse" Alias="HttpResponseCore" />
+    <Using Include="Microsoft.AspNetCore.Http.HttpRequest" Alias="HttpRequestCore" />
+    <ProjectReference Include="../Core/Microsoft.AspNetCore.SystemWebAdapters.csproj" />
+    <ProjectReference Include="../Abstractions/Microsoft.AspNetCore.SystemWebAdapters.Abstractions.csproj" />
+  </ItemGroup>
+</Project>

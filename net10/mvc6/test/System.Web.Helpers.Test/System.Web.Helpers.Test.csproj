@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>preview</LangVersion>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <Nullable>disable</Nullable>
+    <IsPackable>false</IsPackable>
+    <SignAssembly>true</SignAssembly>
+    <PublicSign>true</PublicSign>
+    <AssemblyOriginatorKeyFile>/home/user/src/aspnetwebstack/tools/35MSSharedLib1024.snk</AssemblyOriginatorKeyFile>
+    <NoWarn>$(NoWarn);CS0618;CS1591;SYSLIB0011;SYSLIB0050;SYSLIB0051;CS8981;CS0436;CA2022;xUnit1013;xUnit1026;xUnit2013;NU1603;NU1608</NoWarn>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <RootNamespace>System.Web.Helpers.Test</RootNamespace>
+    <AssemblyName>System.Web.Helpers.Test</AssemblyName>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
+    <DefineConstants>$(DefineConstants);</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="ConversionUtilTest.cs" />
+    <Compile Include="CryptoTest.cs" />
+    <Compile Include="DynamicDictionary.cs" />
+    <Compile Include="DynamicHelperTest.cs" />
+    <Compile Include="DynamicWrapper.cs" />
+    <Compile Include="JsonTest.cs" />
+    <Compile Include="ObjectInfoTest.cs" />
+    <Compile Include="PreComputedGridDataSourceTest.cs" />
+    <Compile Include="WebCacheTest.cs" />
+    <Compile Include="HelperResultTest.cs" />
+    <Compile Include="ServerInfoTest.cs" />
+    <Compile Include="WebGridDataSourceTest.cs" />
+    <Compile Include="WebGridTest.cs" />
+    <Compile Include="WebImageTest.cs" />
+    <Compile Include="WebMailTest.cs" />
+    <Compile Include="XhtmlAssert.cs" />
+    <EmbeddedResource Include="TestFiles/LambdaFinal.jpg" />
+    <EmbeddedResource Include="TestFiles/logo.bmp" />
+    <EmbeddedResource Include="TestFiles/NETLogo.png" />
+    <EmbeddedResource Include="TestFiles/Test.ico" />
+    <EmbeddedResource Include="TestFiles/xhtml11-flat.dtd" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+    <PackageReference Include="Moq" Version="4.21.0" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+    <Content Include="../../test-net10/xunit.runner.json" Link="xunit.runner.json" CopyToOutputDirectory="PreserveNewest" />
+    <ProjectReference Include="../../System.Web/System.Web.csproj" />
+    <ProjectReference Include="../../System.Web.WebPages/System.Web.WebPages.csproj" />
+    <ProjectReference Include="../../System.Web.Helpers/System.Web.Helpers.csproj" />
+    <ProjectReference Include="../Microsoft.TestCommon/Microsoft.TestCommon.csproj" />
+  </ItemGroup>
+</Project>

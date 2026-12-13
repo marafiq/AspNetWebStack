@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <!-- Hosts an unchanged MVC 5 application folder (Global.asax, Web.config, bin, Views) on Kestrel, .NET 10. Plays the part IIS played. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>preview</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>mvc6host</AssemblyName>
+    <NoWarn>$(NoWarn);CS0618</NoWarn>
+    <!-- 4.8 apps and their libraries use BinaryFormatter (Glimpse, session and cache libraries). .NET 10 removed it from the
+         box; Microsoft's compatibility package restores it, and this switch turns it on, as it always was on 4.8. It carries
+         4.8's risk with untrusted input; set System.Runtime.Serialization.EnableUnsafeBinaryFormatterSerialization to false in
+         mvc6host.runtimeconfig.json to turn it off. -->
+    <EnableUnsafeBinaryFormatterSerialization>true</EnableUnsafeBinaryFormatterSerialization>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../adapters/CoreServices/Microsoft.AspNetCore.SystemWebAdapters.CoreServices.csproj" />
+    <ProjectReference Include="../System.Web/System.Web.csproj" />
+    <ProjectReference Include="../System.Net.Http.WebRequest/System.Net.Http.WebRequest.csproj" />
+    <ProjectReference Include="../System.Web.Extensions/System.Web.Extensions.csproj" />
+    <ProjectReference Include="../Microsoft.Web.Infrastructure/Microsoft.Web.Infrastructure.csproj" />
+    <ProjectReference Include="../System.Web.ApplicationServices/System.Web.ApplicationServices.csproj" />
+    <ProjectReference Include="../System.Web.Mvc/System.Web.Mvc.csproj" />
+    <ProjectReference Include="../System.Web.Helpers/System.Web.Helpers.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Mono.Cecil" Version="0.11.6" />
+    <PackageReference Include="System.Data.SqlClient" Version="4.9.1" />
+    <PackageReference Include="System.Security.Permissions" Version="11.0.1" />
+    <PackageReference Include="System.Runtime.Serialization.Formatters" Version="10.0.16" />
+    <!-- Targets of .NET 10's own System.dll, System.Core.dll, System.Data.dll, ... facades that the shared framework leaves out. -->
+    <PackageReference Include="System.Diagnostics.PerformanceCounter" Version="11.0.1" />
+    <PackageReference Include="System.Data.Odbc" Version="11.0.1" />
+    <PackageReference Include="System.Data.OleDb" Version="11.0.1" />
+    <PackageReference Include="System.IO.Ports" Version="11.0.1" />
+    <PackageReference Include="System.Runtime.Serialization.Schema" Version="11.0.1" />
+    <PackageReference Include="System.ServiceModel.Syndication" Version="11.0.1" />
+    <PackageReference Include="System.ServiceProcess.ServiceController" Version="11.0.1" />
+    <PackageReference Include="System.IO.Packaging" Version="11.0.1" />
+  </ItemGroup>
+</Project>

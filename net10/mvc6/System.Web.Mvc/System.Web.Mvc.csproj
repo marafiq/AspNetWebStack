@@ -1,0 +1,72 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>System.Web.Mvc</AssemblyName>
+    <RootNamespace>System.Web.Mvc</RootNamespace>
+    <LangVersion>preview</LangVersion>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <Nullable>disable</Nullable>
+    <DefineConstants>$(DefineConstants);ASPNETMVC</DefineConstants>
+    <SignAssembly>true</SignAssembly>
+    <PublicSign>true</PublicSign>
+    <AssemblyOriginatorKeyFile>/home/user/src/aspnetwebstack/tools/35MSSharedLib1024.snk</AssemblyOriginatorKeyFile>
+    <NoWarn>$(NoWarn);CS0618;CS1591;SYSLIB0011;SYSLIB0050;SYSLIB0051;CS8981;CS0436;CA2022</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="/home/user/work/mvc6/src/System.Web.Mvc/**/*.cs" Exclude="/home/user/work/mvc6/src/System.Web.Mvc/obj/**;/home/user/work/mvc6/src/System.Web.Mvc/bin/**" />
+    <Compile Include="/home/user/work/mvc6/src/CommonAssemblyInfo.cs" Link="Linked/CommonAssemblyInfo.cs" />
+    <Compile Include="/home/user/work/mvc6/src/Common/AttributeList.cs" Link="Linked/AttributeList.cs" />
+    <Compile Include="/home/user/work/mvc6/src/Common/DictionaryExtensions.cs" Link="Linked/DictionaryExtensions.cs" />
+    <Compile Include="/home/user/work/mvc6/src/Common/ListWrapperCollection.cs" Link="Linked/ListWrapperCollection.cs" />
+    <Compile Include="/home/user/work/mvc6/src/Common/PrefixContainer.cs" Link="Linked/PrefixContainer.cs" />
+    <Compile Include="/home/user/work/mvc6/src/Common/Routing/DirectRouteBuilder.cs" Link="Linked/DirectRouteBuilder.cs" />
+    <Compile Include="/home/user/work/mvc6/src/Common/Routing/DirectRouteFactoryContext.cs" Link="Linked/DirectRouteFactoryContext.cs" />
+    <Compile Include="/home/user/work/mvc6/src/Common/Routing/IDirectRouteBuilder.cs" Link="Linked/IDirectRouteBuilder.cs" />
+    <Compile Include="/home/user/work/mvc6/src/Common/Routing/IDirectRouteFactory.cs" Link="Linked/IDirectRouteFactory.cs" />
+    <Compile Include="/home/user/work/mvc6/src/Common/Routing/IInlineConstraintResolver.cs" Link="Linked/IInlineConstraintResolver.cs" />
+    <Compile Include="/home/user/work/mvc6/src/Common/Routing/RouteEntry.cs" Link="Linked/RouteEntry.cs" />
+    <Compile Include="/home/user/work/mvc6/src/Common/Routing/RouteFactoryAttribute.cs" Link="Linked/RouteFactoryAttribute.cs" />
+    <Compile Include="/home/user/work/mvc6/src/Common/Routing/RouteInfoDirectRouteFactory.cs" Link="Linked/RouteInfoDirectRouteFactory.cs" />
+    <Compile Include="/home/user/work/mvc6/src/Common/Routing/RouteParser.cs" Link="Linked/RouteParser.cs" />
+    <Compile Include="/home/user/work/mvc6/src/Common/Routing/RoutePrecedence.cs" Link="Linked/RoutePrecedence.cs" />
+    <Compile Include="/home/user/work/mvc6/src/Common/TaskHelpers.cs" Link="Linked/TaskHelpers.cs" />
+    <Compile Include="/home/user/work/mvc6/src/Common/TaskHelpersExtensions.cs" Link="Linked/TaskHelpersExtensions.cs" />
+    <Compile Include="/home/user/work/mvc6/src/Common/Routing/Constraints/AlphaRouteConstraint.cs" Link="Linked/AlphaRouteConstraint.cs" />
+    <Compile Include="/home/user/work/mvc6/src/Common/Routing/Constraints/BoolRouteConstraint.cs" Link="Linked/BoolRouteConstraint.cs" />
+    <Compile Include="/home/user/work/mvc6/src/Common/Routing/Constraints/CompoundRouteConstraint.cs" Link="Linked/CompoundRouteConstraint.cs" />
+    <Compile Include="/home/user/work/mvc6/src/Common/Routing/Constraints/DateTimeRouteConstraint.cs" Link="Linked/DateTimeRouteConstraint.cs" />
+    <Compile Include="/home/user/work/mvc6/src/Common/Routing/Constraints/DecimalRouteConstraint.cs" Link="Linked/DecimalRouteConstraint.cs" />
+    <Compile Include="/home/user/work/mvc6/src/Common/Routing/Constraints/DoubleRouteConstraint.cs" Link="Linked/DoubleRouteConstraint.cs" />
+    <Compile Include="/home/user/work/mvc6/src/Common/Routing/Constraints/FloatRouteConstraint.cs" Link="Linked/FloatRouteConstraint.cs" />
+    <Compile Include="/home/user/work/mvc6/src/Common/Routing/Constraints/GuidRouteConstraint.cs" Link="Linked/GuidRouteConstraint.cs" />
+    <Compile Include="/home/user/work/mvc6/src/Common/Routing/Constraints/IntRouteConstraint.cs" Link="Linked/IntRouteConstraint.cs" />
+    <Compile Include="/home/user/work/mvc6/src/Common/Routing/Constraints/LengthRouteConstraint.cs" Link="Linked/LengthRouteConstraint.cs" />
+    <Compile Include="/home/user/work/mvc6/src/Common/Routing/Constraints/LongRouteConstraint.cs" Link="Linked/LongRouteConstraint.cs" />
+    <Compile Include="/home/user/work/mvc6/src/Common/Routing/Constraints/MaxLengthRouteConstraint.cs" Link="Linked/MaxLengthRouteConstraint.cs" />
+    <Compile Include="/home/user/work/mvc6/src/Common/Routing/Constraints/MaxRouteConstraint.cs" Link="Linked/MaxRouteConstraint.cs" />
+    <Compile Include="/home/user/work/mvc6/src/Common/Routing/Constraints/MinLengthRouteConstraint.cs" Link="Linked/MinLengthRouteConstraint.cs" />
+    <Compile Include="/home/user/work/mvc6/src/Common/Routing/Constraints/MinRouteConstraint.cs" Link="Linked/MinRouteConstraint.cs" />
+    <Compile Include="/home/user/work/mvc6/src/Common/Routing/Constraints/RangeRouteConstraintBase.cs" Link="Linked/RangeRouteConstraintBase.cs" />
+    <Compile Include="/home/user/work/mvc6/src/Common/Routing/Constraints/RegexRouteConstraint.cs" Link="Linked/RegexRouteConstraint.cs" />
+    <Compile Include="/home/user/work/mvc6/src/Common/Routing/Constraints/OptionalRouteConstraint.cs" Link="Linked/OptionalRouteConstraint.cs" />
+    <Compile Include="/home/user/work/mvc6/src/Common/Routing/DefaultInlineConstraintResolver.cs" Link="Linked/DefaultInlineConstraintResolver.cs" />
+    <Compile Include="/home/user/work/mvc6/src/Common/Routing/InlineRouteTemplateParser.cs" Link="Linked/InlineRouteTemplateParser.cs" />
+    <Compile Include="/home/user/work/mvc6/src/Common/Routing/SubRouteCollection.cs" Link="Linked/SubRouteCollection.cs" />
+    <Compile Include="/home/user/work/mvc6/src/Common/Routing/IRoutePrefix.cs" Link="Linked/IRoutePrefix.cs" />
+    <Compile Include="/home/user/work/mvc6/src/Common/Routing/PathContentSegment.cs" Link="Linked/PathContentSegment.cs" />
+    <Compile Include="/home/user/work/mvc6/src/Common/Routing/PathLiteralSubsegment.cs" Link="Linked/PathLiteralSubsegment.cs" />
+    <Compile Include="/home/user/work/mvc6/src/Common/Routing/PathParameterSubsegment.cs" Link="Linked/PathParameterSubsegment.cs" />
+    <Compile Include="/home/user/work/mvc6/src/Common/Routing/PathSegment.cs" Link="Linked/PathSegment.cs" />
+    <Compile Include="/home/user/work/mvc6/src/Common/Routing/PathSeparatorSegment.cs" Link="Linked/PathSeparatorSegment.cs" />
+    <Compile Include="/home/user/work/mvc6/src/Common/Routing/PathSubsegment.cs" Link="Linked/PathSubsegment.cs" />
+    <EmbeddedResource Include="/home/user/work/mvc6/src/System.Web.Mvc/**/*.resx" />
+
+    <ProjectReference Include="../System.Web/System.Web.csproj" />
+    <ProjectReference Include="../System.Data.Linq/System.Data.Linq.csproj" />
+    <ProjectReference Include="../System.Web.Razor/System.Web.Razor.csproj" />
+    <ProjectReference Include="../System.Web.WebPages/System.Web.WebPages.csproj" />
+    <ProjectReference Include="../System.Web.WebPages.Razor/System.Web.WebPages.Razor.csproj" />
+  </ItemGroup>
+</Project>

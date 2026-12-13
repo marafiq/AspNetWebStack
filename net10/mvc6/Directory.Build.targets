@@ -1,0 +1,8 @@
+<Project>
+  <!-- .NET 10 ships a tiny System.Web facade that only forwards HttpUtility. Our System.Web replaces it (and forwards HttpUtility too). -->
+  <Target Name="DropSystemWebFacade" AfterTargets="ResolveTargetingPackAssets">
+    <ItemGroup>
+      <Reference Remove="@(Reference)" Condition="'%(Filename)' == 'System.Web' and '%(Reference.FrameworkReferenceName)' == 'Microsoft.NETCore.App'" />
+    </ItemGroup>
+  </Target>
+</Project>

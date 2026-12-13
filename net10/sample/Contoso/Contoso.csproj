@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- A classic MVC 5.3 app, compiled for .NET Framework 4.8 against the real NuGet MVC 5.3 binaries. Nothing here knows about .NET 10. -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <OutputPath>bin\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <EnableDefaultContentItems>false</EnableDefaultContentItems>
+    <LangVersion>7.3</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System.Web" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Web.Mvc"><HintPath>/home/user/work/bin/microsoft.aspnet.mvc_5.3.0/lib/net45/System.Web.Mvc.dll</HintPath></Reference>
+    <Reference Include="System.Web.WebPages"><HintPath>/home/user/work/bin/microsoft.aspnet.webpages_3.3.0/lib/net45/System.Web.WebPages.dll</HintPath></Reference>
+    <Reference Include="System.Web.Helpers"><HintPath>/home/user/work/bin/microsoft.aspnet.webpages_3.3.0/lib/net45/System.Web.Helpers.dll</HintPath></Reference>
+    <Reference Include="System.Web.Razor"><HintPath>/home/user/work/bin/microsoft.aspnet.razor_3.3.0/lib/net45/System.Web.Razor.dll</HintPath></Reference>
+    <Reference Include="System.Web.Optimization"><HintPath>/home/user/work/bin/microsoft.aspnet.web.optimization_1.1.3/lib/net40/System.Web.Optimization.dll</HintPath></Reference>
+    <Reference Include="WebGrease"><HintPath>/home/user/work/bin/webgrease_1.6.0/lib/WebGrease.dll</HintPath></Reference>
+    <Reference Include="Antlr3.Runtime"><HintPath>/home/user/work/bin/antlr_3.5.0.2/lib/Antlr3.Runtime.dll</HintPath></Reference>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,71 @@
+/home/user/work/realapps/src/Apress_pro-asp.net-mvc-5-platform/Chapter 02/SimpleApp/SimpleApp
+/home/user/work/realapps/src/Apress_pro-asp.net-mvc-5-platform/Chapter 03/SimpleApp/SimpleApp
+/home/user/work/realapps/src/Apress_pro-asp.net-mvc-5-platform/Chapter 04/SimpleApp/SimpleApp
+/home/user/work/realapps/src/Apress_pro-asp.net-mvc-5-platform/Chapter 05/SimpleApp/SimpleApp
+/home/user/work/realapps/src/Apress_pro-asp.net-mvc-5-platform/Chapter 06/RequestFlow/RequestFlow
+/home/user/work/realapps/src/Apress_pro-asp.net-mvc-5-platform/Chapter 07/Mobile/Mobile
+/home/user/work/realapps/src/Apress_pro-asp.net-mvc-5-platform/Chapter 08/Mobile/Mobile
+/home/user/work/realapps/src/Apress_pro-asp.net-mvc-5-platform/Chapter 09/ConfigFiles/ConfigFiles
+/home/user/work/realapps/src/Apress_pro-asp.net-mvc-5-platform/Chapter 10/StateData/StateData
+/home/user/work/realapps/src/Apress_pro-asp.net-mvc-5-platform/Chapter 11/StateData/StateData
+/home/user/work/realapps/src/Apress_pro-asp.net-mvc-5-platform/Chapter 12/ContentCache/ContentCache
+/home/user/work/realapps/src/Apress_pro-asp.net-mvc-5-platform/Chapter 13/Users/Users
+/home/user/work/realapps/src/Apress_pro-asp.net-mvc-5-platform/Chapter 14/Users/Users
+/home/user/work/realapps/src/Apress_pro-asp.net-mvc-5-platform/Chapter 15/Users/Users
+/home/user/work/realapps/src/Apress_pro-asp.net-mvc-5/Chapter 02/PartyInvites/PartyInvites
+/home/user/work/realapps/src/Apress_pro-asp.net-mvc-5/Chapter 03/TestingDemo/TestingDemo
+/home/user/work/realapps/src/Apress_pro-asp.net-mvc-5/Chapter 04/LanguageFeatures/LanguageFeatures
+/home/user/work/realapps/src/Apress_pro-asp.net-mvc-5/Chapter 05/Razor/Razor
+/home/user/work/realapps/src/Apress_pro-asp.net-mvc-5/Chapter 06/EssentialTools/EssentialTools
+/home/user/work/realapps/src/Apress_pro-asp.net-mvc-5/Chapter 07/SportsStore/SportsStore.WebUI
+/home/user/work/realapps/src/Apress_pro-asp.net-mvc-5/Chapter 08/SportsStore/SportsStore.WebUI
+/home/user/work/realapps/src/Apress_pro-asp.net-mvc-5/Chapter 09/SportsStore/SportsStore.WebUI
+/home/user/work/realapps/src/Apress_pro-asp.net-mvc-5/Chapter 10/SportsStore/SportsStore.WebUI
+/home/user/work/realapps/src/Apress_pro-asp.net-mvc-5/Chapter 11/SportsStore/SportsStore.WebUI
+/home/user/work/realapps/src/Apress_pro-asp.net-mvc-5/Chapter 12/SportsStore/SportsStore.WebUI
+/home/user/work/realapps/src/Apress_pro-asp.net-mvc-5/Chapter 13/SportsStore/SportsStore.WebUI
+/home/user/work/realapps/src/Apress_pro-asp.net-mvc-5/Chapter 14/DebuggingDemo/DebuggingDemo
+/home/user/work/realapps/src/Apress_pro-asp.net-mvc-5/Chapter 14/ProjectTemplates/MyEmptyApplication
+/home/user/work/realapps/src/Apress_pro-asp.net-mvc-5/Chapter 14/ProjectTemplates/MyMvcApplication
+/home/user/work/realapps/src/Apress_pro-asp.net-mvc-5/Chapter 15/UrlsAndRoutes/UrlsAndRoutes
+/home/user/work/realapps/src/Apress_pro-asp.net-mvc-5/Chapter 16/UrlsAndRoutes/UrlsAndRoutes
+/home/user/work/realapps/src/Apress_pro-asp.net-mvc-5/Chapter 17/ControllersAndActions/ControllersAndActions
+/home/user/work/realapps/src/Apress_pro-asp.net-mvc-5/Chapter 18/Filters/Filters
+/home/user/work/realapps/src/Apress_pro-asp.net-mvc-5/Chapter 19/ControllerExtensibility/ControllerExtensibility
+/home/user/work/realapps/src/Apress_pro-asp.net-mvc-5/Chapter 20/Views/Views
+/home/user/work/realapps/src/Apress_pro-asp.net-mvc-5/Chapter 20/WorkingWithRazor/WorkingWithRazor
+/home/user/work/realapps/src/Apress_pro-asp.net-mvc-5/Chapter 21/HelperMethods/HelperMethods
+/home/user/work/realapps/src/Apress_pro-asp.net-mvc-5/Chapter 22/HelperMethods/HelperMethods
+/home/user/work/realapps/src/Apress_pro-asp.net-mvc-5/Chapter 23/HelperMethods/HelperMethods
+/home/user/work/realapps/src/Apress_pro-asp.net-mvc-5/Chapter 24/MvcModels/MvcModels
+/home/user/work/realapps/src/Apress_pro-asp.net-mvc-5/Chapter 25/ModelValidation/ModelValidation
+/home/user/work/realapps/src/Apress_pro-asp.net-mvc-5/Chapter 26/ClientFeatures/ClientFeatures
+/home/user/work/realapps/src/Apress_pro-asp.net-mvc-5/Chapter 27/WebServices/WebServices
+/home/user/work/realapps/src/aspnet_samples/samples/aspnet/Identity/ChangePK/PrimaryKeysConfigTest
+/home/user/work/realapps/src/aspnet_samples/samples/aspnet/Identity/CustomMembershipSample/CustomMembershipSample
+/home/user/work/realapps/src/aspnet_samples/samples/aspnet/Identity/Identity-PasswordPolicy/Identity-PasswordPolicy
+/home/user/work/realapps/src/aspnet_samples/samples/aspnet/Identity/SQLMembership-Identity-OWIN/SQLMembership-Identity-OWIN
+/home/user/work/realapps/src/aspnet_samples/samples/aspnet/Identity/SimpleMembershipMigration/SimpleMembershipMigration
+/home/user/work/realapps/src/aspnet_samples/samples/aspnet/Identity/SimpleMembershipSchemeUpdateMigration/SimpleMembershipSchemeUpdateMigration
+/home/user/work/realapps/src/aspnet_samples/samples/aspnet/Identity/SingleSignOutSample/SingleSignOutSample
+/home/user/work/realapps/src/aspnet_samples/samples/aspnet/Identity/UnitTestAccountController/UnitTestAccountController
+/home/user/work/realapps/src/aspnet_samples/samples/aspnet/Katana/AspNetRoutes
+/home/user/work/realapps/src/aspnet_samples/samples/aspnet/MVC/AttributeRoutingSample/AttributeRoutingSample
+/home/user/work/realapps/src/aspnet_samples/samples/aspnet/MVC/BasicAuthentication/BasicAuthentication
+/home/user/work/realapps/src/aspnet_samples/samples/aspnet/MVC/EnumSample/EnumSample
+/home/user/work/realapps/src/aspnet_samples/samples/aspnet/WebApi/ActionResults/ActionResults
+/home/user/work/realapps/src/aspnet_samples/samples/aspnet/WebApi/BSONSample/BSONSample
+/home/user/work/realapps/src/aspnet_samples/samples/aspnet/WebApi/BasicAuthentication/BasicAuthentication
+/home/user/work/realapps/src/aspnet_samples/samples/aspnet/WebApi/BatchSample/BatchSample
+/home/user/work/realapps/src/aspnet_samples/samples/aspnet/WebApi/ContentControllerSample/Net40/ContentController
+/home/user/work/realapps/src/aspnet_samples/samples/aspnet/WebApi/ContentControllerSample/Net45/ContentController
+/home/user/work/realapps/src/aspnet_samples/samples/aspnet/WebApi/CustomActionSelector/CustomActionSelector.Server
+/home/user/work/realapps/src/aspnet_samples/samples/aspnet/WebApi/CustomMediaTypeFormatterSample/CustomMediaTypeFormatter
+/home/user/work/realapps/src/aspnet_samples/samples/aspnet/WebApi/DeltaJsonDeserialization/DeltaJsonDeserialization.Server
+/home/user/work/realapps/src/aspnet_samples/samples/aspnet/WebApi/Elmah/Elmah.Server
+/home/user/work/realapps/src/aspnet_samples/samples/aspnet/WebApi/EntityFrameworkCodeFirstSample/TouristAttractions
+/home/user/work/realapps/src/aspnet_samples/samples/aspnet/WebApi/HostedClientCertificateSample/Server
+/home/user/work/realapps/src/aspnet_samples/samples/aspnet/WebApi/PushContentControllerSample/PushContentController
+/home/user/work/realapps/src/aspnet_samples/samples/aspnet/WebApi/RouteConstraintsAndModelBindersSample/RouteConstraintsAndModelBindersSample.Server
+/home/user/work/realapps/src/aspnet_samples/samples/aspnet/WebApi/RoutingConstraintsSample/RoutingConstraints.Server
+/home/user/work/realapps/src/aspnet_samples/samples/aspnet/WebApi/WebApiAttributeRoutingSample/WebApiAttributeRoutingSample

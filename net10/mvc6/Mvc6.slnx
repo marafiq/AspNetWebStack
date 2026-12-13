@@ -1,0 +1,14 @@
+<Solution>
+  <Project Path="System.Web/System.Web.csproj" />
+  <Project Path="System.Data.Linq/System.Data.Linq.csproj" />
+  <Project Path="Microsoft.Web.Infrastructure/Microsoft.Web.Infrastructure.csproj" />
+  <Project Path="System.Web.ApplicationServices/System.Web.ApplicationServices.csproj" />
+  <Project Path="System.Net.Http.WebRequest/System.Net.Http.WebRequest.csproj" />
+  <Project Path="System.Web.Extensions/System.Web.Extensions.csproj" />
+  <Project Path="System.Web.Razor/System.Web.Razor.csproj" />
+  <Project Path="System.Web.WebPages.Deployment/System.Web.WebPages.Deployment.csproj" />
+  <Project Path="System.Web.WebPages/System.Web.WebPages.csproj" />
+  <Project Path="System.Web.WebPages.Razor/System.Web.WebPages.Razor.csproj" />
+  <Project Path="System.Web.Mvc/System.Web.Mvc.csproj" />
+  <Project Path="System.Web.Helpers/System.Web.Helpers.csproj" />
+</Solution>

@@ -1,0 +1,7 @@
+@{ ViewBag.Title = "Log in"; }
+<h2>Log in</h2>
+@Html.ValidationSummary()
+@using (Html.BeginForm("Login", "Account", new { returnUrl = ViewBag.ReturnUrl }, FormMethod.Post))
+{
+    <input name="userName" /> <input name="password" type="password" /> <button>Log in</button>
+}

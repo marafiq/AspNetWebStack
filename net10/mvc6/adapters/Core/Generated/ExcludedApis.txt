@@ -1,0 +1,34 @@
+M:System.Web.SessionState.HttpSessionState.#ctor(Microsoft.AspNetCore.SystemWebAdapters.SessionState.ISessionState)
+M:System.Web.Caching.Cache.#ctor(System.Runtime.Caching.ObjectCache)
+M:System.Web.HttpContext.op_Implicit(Microsoft.AspNetCore.Http.HttpContext)~System.Web.HttpContext
+M:System.Web.HttpContext.op_Implicit(System.Web.HttpContext)~Microsoft.AspNetCore.Http.HttpContext
+M:System.Web.HttpContextBase.op_Implicit(Microsoft.AspNetCore.Http.HttpContext)~System.Web.HttpContextBase
+M:System.Web.HttpRequest.op_Implicit(Microsoft.AspNetCore.Http.HttpRequest)~System.Web.HttpRequest
+M:System.Web.HttpRequest.op_Implicit(System.Web.HttpRequest)~Microsoft.AspNetCore.Http.HttpRequest
+M:System.Web.HttpResponse.op_Implicit(Microsoft.AspNetCore.Http.HttpResponse)~System.Web.HttpResponse
+M:System.Web.HttpResponse.op_Implicit(System.Web.HttpResponse)~Microsoft.AspNetCore.Http.HttpResponse
+M:System.Web.HttpResponseBase.op_Implicit(Microsoft.AspNetCore.Http.HttpResponse)~System.Web.HttpResponseBase
+M:System.Web.HttpRequestBase.op_Implicit(Microsoft.AspNetCore.Http.HttpRequest)~System.Web.HttpRequestBase
+
+T:Microsoft.AspNetCore.SystemWebAdapters.SessionState.ISessionState
+T:Microsoft.AspNetCore.SystemWebAdapters.SystemWebAdaptersOptions
+T:Microsoft.AspNetCore.SystemWebAdapters.SystemWebAdaptersConversionExtensions
+
+# We manually type forward this only for .NET 4.7.2+
+T:System.Web.SameSiteMode
+
+# Features should only be available on the .NET Core builds
+N:Microsoft.AspNetCore.SystemWebAdapters.Features
+
+# We provide implementations of this on .NET Standard 2.0 and .NET 6.0
+T:System.Web.IHtmlString
+
+# We implement extra interfaces that end up getting added to the generated stuff
+T:System.Web.HtmlString
+
+T:Microsoft.AspNetCore.SystemWebAdapters.ITraceContext
+T:Microsoft.AspNetCore.SystemWebAdapters.AppConfiguration
+T:System.Web.HttpContextRequestServicesExtensions
+
+# Only available .NET 4.7.2+
+P:System.Web.HttpRuntime.WebObjectActivator
