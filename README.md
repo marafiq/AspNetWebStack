@@ -63,8 +63,10 @@ and the rest of the site with `dotnet publish`, and at build time patches .NET F
   sockets, errors, flushing, handlers, request collections), 5 of 5 Ajax checks with `jquery.unobtrusive-ajax` in a browser DOM, and a clean
   shutdown. `tools/run.sh`, `tools/verify.sh`, `tools/e2e`, `tools/shutdown-check.sh`.
 - **Load:** 500 users × 20 rounds, 45,183 requests, 0 failures. `tools/loadtest`.
-- **MVC 5.3's own tests:** 8,150 of 8,352 pass on .NET 10. The rest need GDI+ (WebImage), test the Web Forms view engine, use
+- **MVC 5.3's own tests:** on .NET 10, 8,150 of 8,352 pass on Linux and 8,237 on Windows, where WebImage has GDI+. The rest test the
+  Web Forms view engine, need GDI+ on Linux, use
   `Thread.Abort` or `BinaryFormatter`, or expect .NET Framework's exact exception wording, type names or culture data.
+  CI runs them on Linux and Windows and fails on any failure not in `test/known-failures.txt`.
 
 ## Build
 

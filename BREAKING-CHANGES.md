@@ -12,7 +12,7 @@ MVC 6 keeps MVC 5.3's behavior wherever .NET 10 allows. These are the places it 
   (`AppDomain.RelativeSearchPath`, `ShadowCopyFiles`, `AppDomainSetup` getters, `CallContext`, `AppDomain.Evidence`,
   `AppDomain.CreateDomain`/`Unload`). A temporary AppDomain becomes the current one, so Ninject's module scan and similar code work.
   Set `Mvc6RewriteLibraries=false` to turn this off; a library that can't be patched gets warning `MVC6001` and is copied as is.
-- **Tested on Linux.** Windows is built and tested by CI; Windows-only features below work there.
+- **Platforms:** the real apps, end-to-end, Ajax and load checks run on Linux; CI builds and runs MVC 5.3's tests on Linux and Windows.
 
 ## Removed
 
