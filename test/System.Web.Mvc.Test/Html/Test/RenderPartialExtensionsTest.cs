@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 using System.IO;
@@ -102,7 +102,7 @@ namespace System.Web.Mvc.Html.Test
                 Mock<ViewContext> mockViewContext = new Mock<ViewContext>();
                 mockViewContext.Setup(c => c.HttpContext.Response.Output).Throws(new Exception("Response.Output should never be called."));
                 mockViewContext.Setup(c => c.ViewData).Returns(viewData);
-                mockViewContext.Setup(c => c.Writer).Returns(new StringWriter());
+                mockViewContext.Setup(c => c.Writer).Returns(new StringWriter() { NewLine = "\r\n" });
 
                 Mock<IViewDataContainer> container = new Mock<IViewDataContainer>();
                 container.Setup(c => c.ViewData).Returns(viewData);

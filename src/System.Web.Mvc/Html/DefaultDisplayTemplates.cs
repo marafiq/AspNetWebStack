@@ -213,7 +213,7 @@ namespace System.Web.Mvc.Html
         {
             return
                 metadata.ShowForDisplay
-                && metadata.ModelType != typeof(EntityState)
+                && metadata.ModelType.FullName != "System.Data.EntityState"
                 && !metadata.IsComplexType
                 && !templateInfo.Visited(metadata);
         }

@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 using System.Collections;
@@ -22,7 +22,7 @@ namespace System.Web.Mvc.Test
             var view = new Mock<IView>().Object;
             var viewData = new ViewDataDictionary();
             var tempData = new TempDataDictionary();
-            var writer = new StringWriter();
+            var writer = new StringWriter() { NewLine = "\r\n" };
 
             // Act & Assert
             Assert.ThrowsArgumentNull(
@@ -78,7 +78,7 @@ namespace System.Web.Mvc.Test
             var view = new Mock<IView>().Object;
             var viewData = new ViewDataDictionary();
             var tempData = new TempDataDictionary();
-            var writer = new StringWriter();
+            var writer = new StringWriter() { NewLine = "\r\n" };
 
             // Act
             ViewContext viewContext = new ViewContext(mockControllerContext.Object, view, viewData, tempData, writer);
@@ -271,7 +271,7 @@ namespace System.Web.Mvc.Test
             var viewData = new ViewDataDictionary() { { "A", 1 } };
 
             // Act
-            ViewContext viewContext = new ViewContext(mockControllerContext.Object, view, viewData, new TempDataDictionary(), new StringWriter());
+            ViewContext viewContext = new ViewContext(mockControllerContext.Object, view, viewData, new TempDataDictionary(), new StringWriter() { NewLine = "\r\n" });
 
             // Assert
             Assert.Equal(1, viewContext.ViewBag.A);
@@ -285,7 +285,7 @@ namespace System.Web.Mvc.Test
             var view = new Mock<IView>().Object;
             var viewData = new ViewDataDictionary() { { "A", 1 } };
 
-            ViewContext viewContext = new ViewContext(mockControllerContext.Object, view, viewData, new TempDataDictionary(), new StringWriter());
+            ViewContext viewContext = new ViewContext(mockControllerContext.Object, view, viewData, new TempDataDictionary(), new StringWriter() { NewLine = "\r\n" });
 
             // Act
             viewContext.ViewData = new ViewDataDictionary() { { "A", "bar" } };
@@ -302,7 +302,7 @@ namespace System.Web.Mvc.Test
             var view = new Mock<IView>().Object;
             var viewData = new ViewDataDictionary() { { "A", 1 } };
 
-            ViewContext viewContext = new ViewContext(mockControllerContext.Object, view, viewData, new TempDataDictionary(), new StringWriter());
+            ViewContext viewContext = new ViewContext(mockControllerContext.Object, view, viewData, new TempDataDictionary(), new StringWriter() { NewLine = "\r\n" });
 
             // Act
             viewContext.ViewBag.A = "foo";

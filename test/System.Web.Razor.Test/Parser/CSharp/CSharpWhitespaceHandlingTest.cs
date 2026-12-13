@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 using System.Web.Razor.Parser.SyntaxTree;
@@ -13,7 +13,7 @@ namespace System.Web.Razor.Test.Parser.CSharp
         [Fact]
         public void StatementBlockDoesNotAcceptTrailingNewlineIfNewlinesAreSignificantToAncestor()
         {
-            ParseBlockTest("@: @if (true) { }" + Environment.NewLine
+            ParseBlockTest("@: @if (true) { }" + "\r\n"
                          + "}",
                            new MarkupBlock(
                                Factory.MarkupTransition()

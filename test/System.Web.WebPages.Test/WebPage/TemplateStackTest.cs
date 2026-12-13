@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 using System.Collections.Generic;
@@ -19,7 +19,7 @@ namespace System.Web.WebPages.Test
             var template = TemplateStack.GetCurrentTemplate(httpContext);
 
             // Assert
-            Assert.Equal(1, httpContext.Items.Count);
+            Assert.Single(httpContext.Items);
             Assert.Null(template);
         }
 

@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 using System.Collections.Generic;
@@ -62,7 +62,7 @@ Actual: {2}";
                     string message = String.Format(_invalidEnumFormatString, aggrValues,
                                                    aggrNames.Aggregate((a, b) => a + ", " + b),
                                                    array.Aggregate((a, b) => a + ", " + b));
-                    Assert.True(false, message);
+                    Assert.Fail(message);
                 }
             }
         }

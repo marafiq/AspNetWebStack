@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 using System.ComponentModel;
@@ -144,6 +144,7 @@ namespace System.Web.Mvc.Test
 
         private static ReflectedParameterDescriptor GetParameterDescriptor(ParameterInfo parameterInfo)
         {
+            if (parameterInfo is IMocked<ParameterInfo> mocked) mocked.Mock.Setup(pi => pi.GetCustomAttributes(typeof(BindAttribute), It.IsAny<bool>())).Returns(new BindAttribute[0]);
             return new ReflectedParameterDescriptor(parameterInfo, new Mock<ActionDescriptor>().Object);
         }
 

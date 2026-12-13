@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 using System.Reflection;
@@ -29,11 +29,8 @@ namespace System.Web.Mvc.Test
 
         private static void CreateMvcTestAssembly1()
         {
-            AssemblyBuilder assemblyBuilder = AppDomain.CurrentDomain.DefineDynamicAssembly(
-                new AssemblyName("MvcAssembly1"),
-                AssemblyBuilderAccess.Save);
-            ModuleBuilder moduleBuilder = assemblyBuilder.DefineDynamicModule(
-                "MvcAssembly1", "MvcAssembly1.dll");
+            var assemblyBuilder = new PersistedAssemblyBuilder(new AssemblyName("MvcAssembly1"), typeof(object).Assembly);
+            ModuleBuilder moduleBuilder = assemblyBuilder.DefineDynamicModule("MvcAssembly1");
 
             CreateController(moduleBuilder, "NS1a.NS1b.C1Controller");
             CreateController(moduleBuilder, "NS2a.NS2b.C2Controller");
@@ -43,11 +40,8 @@ namespace System.Web.Mvc.Test
 
         private static void CreateMvcTestAssembly2()
         {
-            AssemblyBuilder assemblyBuilder = AppDomain.CurrentDomain.DefineDynamicAssembly(
-                new AssemblyName("MvcAssembly2"),
-                AssemblyBuilderAccess.Save);
-            ModuleBuilder moduleBuilder = assemblyBuilder.DefineDynamicModule(
-                "MvcAssembly2", "MvcAssembly2.dll");
+            var assemblyBuilder = new PersistedAssemblyBuilder(new AssemblyName("MvcAssembly2"), typeof(object).Assembly);
+            ModuleBuilder moduleBuilder = assemblyBuilder.DefineDynamicModule("MvcAssembly2");
 
             CreateController(moduleBuilder, "NS3a.NS3b.C3Controller");
             CreateController(moduleBuilder, "NS4a.NS4b.C4Controller");
@@ -57,11 +51,8 @@ namespace System.Web.Mvc.Test
 
         private static void CreateMvcTestAssembly3()
         {
-            AssemblyBuilder assemblyBuilder = AppDomain.CurrentDomain.DefineDynamicAssembly(
-                new AssemblyName("MvcAssembly3"),
-                AssemblyBuilderAccess.Save);
-            ModuleBuilder moduleBuilder = assemblyBuilder.DefineDynamicModule(
-                "MvcAssembly3", "MvcAssembly3.dll");
+            var assemblyBuilder = new PersistedAssemblyBuilder(new AssemblyName("MvcAssembly3"), typeof(object).Assembly);
+            ModuleBuilder moduleBuilder = assemblyBuilder.DefineDynamicModule("MvcAssembly3");
 
             // Type names (but not namespaces) are the same as those in TestAssembly1
             CreateController(moduleBuilder, "NS3a.NS3b.C1Controller");
@@ -72,11 +63,8 @@ namespace System.Web.Mvc.Test
 
         private static void CreateMvcTestAssembly4()
         {
-            AssemblyBuilder assemblyBuilder = AppDomain.CurrentDomain.DefineDynamicAssembly(
-                new AssemblyName("MvcAssembly4"),
-                AssemblyBuilderAccess.Save);
-            ModuleBuilder moduleBuilder = assemblyBuilder.DefineDynamicModule(
-                "MvcAssembly4", "MvcAssembly4.dll");
+            var assemblyBuilder = new PersistedAssemblyBuilder(new AssemblyName("MvcAssembly4"), typeof(object).Assembly);
+            ModuleBuilder moduleBuilder = assemblyBuilder.DefineDynamicModule("MvcAssembly4");
 
             // Namespaces and type names are the same as those in TestAssembly1
             CreateController(moduleBuilder, "NS1a.NS1b.C1Controller");

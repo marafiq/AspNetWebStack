@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 using System.Collections.Generic;
@@ -36,10 +36,10 @@ namespace System.Web.Mvc.Test
 
             // Assert
             Assert.Equal(
-                "Multiple types were found that match the controller named 'Foo'. This can happen if the route that services this request does not specify namespaces to search for a controller that matches the request. If this is the case, register this route by calling an overload of the 'MapRoute' method that takes a 'namespaces' parameter." + Environment.NewLine
-              + Environment.NewLine
-              + "The request for 'Foo' has found the following matching controllers:" + Environment.NewLine
-              + "System.Object" + Environment.NewLine
+                "Multiple types were found that match the controller named 'Foo'. This can happen if the route that services this request does not specify namespaces to search for a controller that matches the request. If this is the case, register this route by calling an overload of the 'MapRoute' method that takes a 'namespaces' parameter." + "\r\n"
+              + "\r\n"
+              + "The request for 'Foo' has found the following matching controllers:" + "\r\n"
+              + "System.Object" + "\r\n"
               + "System.String",
                 exception.Message);
         }
@@ -61,10 +61,10 @@ namespace System.Web.Mvc.Test
 
             // Assert
             Assert.Equal(
-                "Multiple types were found that match the controller named 'Foo'. This can happen if the route that services this request ('{controller}/blah') does not specify namespaces to search for a controller that matches the request. If this is the case, register this route by calling an overload of the 'MapRoute' method that takes a 'namespaces' parameter." + Environment.NewLine
-              + Environment.NewLine
-              + "The request for 'Foo' has found the following matching controllers:" + Environment.NewLine
-              + "System.Object" + Environment.NewLine
+                "Multiple types were found that match the controller named 'Foo'. This can happen if the route that services this request ('{controller}/blah') does not specify namespaces to search for a controller that matches the request. If this is the case, register this route by calling an overload of the 'MapRoute' method that takes a 'namespaces' parameter." + "\r\n"
+              + "\r\n"
+              + "The request for 'Foo' has found the following matching controllers:" + "\r\n"
+              + "System.Object" + "\r\n"
               + "System.String",
                 exception.Message);
         }
@@ -429,10 +429,10 @@ namespace System.Web.Mvc.Test
             // Act
             Assert.Throws<InvalidOperationException>(
                 delegate { factory.GetControllerType(requestContext, "C1"); },
-                "Multiple types were found that match the controller named 'C1'. This can happen if the route that services this request does not specify namespaces to search for a controller that matches the request. If this is the case, register this route by calling an overload of the 'MapRoute' method that takes a 'namespaces' parameter." + Environment.NewLine
-              + Environment.NewLine
-              + "The request for 'C1' has found the following matching controllers:" + Environment.NewLine
-              + "NS1a.NS1b.C1Controller" + Environment.NewLine
+                "Multiple types were found that match the controller named 'C1'. This can happen if the route that services this request does not specify namespaces to search for a controller that matches the request. If this is the case, register this route by calling an overload of the 'MapRoute' method that takes a 'namespaces' parameter." + "\r\n"
+              + "\r\n"
+              + "The request for 'C1' has found the following matching controllers:" + "\r\n"
+              + "NS1a.NS1b.C1Controller" + "\r\n"
               + "NS3a.NS3b.C1Controller");
 
             // Assert
@@ -454,10 +454,10 @@ namespace System.Web.Mvc.Test
             // Act
             Assert.Throws<InvalidOperationException>(
                 delegate { factory.GetControllerType(requestContext, "C1"); },
-                "Multiple types were found that match the controller named 'C1'. This can happen if the route that services this request does not specify namespaces to search for a controller that matches the request. If this is the case, register this route by calling an overload of the 'MapRoute' method that takes a 'namespaces' parameter." + Environment.NewLine
-              + Environment.NewLine
-              + "The request for 'C1' has found the following matching controllers:" + Environment.NewLine
-              + "NS1a.NS1b.C1Controller" + Environment.NewLine
+                "Multiple types were found that match the controller named 'C1'. This can happen if the route that services this request does not specify namespaces to search for a controller that matches the request. If this is the case, register this route by calling an overload of the 'MapRoute' method that takes a 'namespaces' parameter." + "\r\n"
+              + "\r\n"
+              + "The request for 'C1' has found the following matching controllers:" + "\r\n"
+              + "NS1a.NS1b.C1Controller" + "\r\n"
               + "NS1a.NS1b.C1Controller");
 
             // Assert

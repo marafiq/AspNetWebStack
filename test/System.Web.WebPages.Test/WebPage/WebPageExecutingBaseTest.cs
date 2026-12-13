@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 using System.IO;
@@ -200,7 +200,7 @@ namespace System.Web.WebPages.Test
             pageMock.Object.InstrumentationService.IsAvailable = false;
 
             StringBuilder written = new StringBuilder();
-            StringWriter writer = new StringWriter(written);
+            StringWriter writer = new StringWriter(written) { NewLine = "\r\n" };
 
             // Act
             pageMock.Object.WriteAttributeTo(writer, name, prefix, suffix, values);

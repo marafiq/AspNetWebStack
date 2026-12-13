@@ -1,0 +1,18 @@
+@model Contoso.Models.Person
+<h1>Hello from MVC 5.3, @Model.Name</h1>
+<p>Rendered by @typeof(System.Web.Mvc.Controller).Assembly.GetName().Version on .NET @Environment.Version</p>
+@using (Ajax.BeginForm("Greet", "Home", new AjaxOptions { UpdateTargetId = "result", HttpMethod = "POST", InsertionMode = InsertionMode.Replace }, new { id = "greet" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.LabelFor(m => m.Name)
+    @Html.TextBoxFor(m => m.Name)
+    @Html.ValidationMessageFor(m => m.Name)
+    @Html.EditorFor(m => m.Age)
+    <button type="submit">Greet</button>
+}
+<div id="result"></div>
+<p>@Ajax.ActionLink("Load data", "Data", new { count = 2 }, new AjaxOptions { UpdateTargetId = "data" })</p>
+<div id="data"></div>
+@section scripts {
+    <script>window.contosoReady = true;</script>
+}

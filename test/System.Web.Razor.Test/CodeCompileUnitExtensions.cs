@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 using System.CodeDom;
@@ -13,7 +13,7 @@ namespace System.Web.Razor.Test
         public static string GenerateCode<T>(this CodeCompileUnit ccu) where T : CodeDomProvider, new()
         {
             StringBuilder output = new StringBuilder();
-            using (StringWriter writer = new StringWriter(output))
+            using (StringWriter writer = new StringWriter(output) { NewLine = "\r\n" })
             {
                 T provider = new T();
                 provider.GenerateCodeFromCompileUnit(ccu, writer, new CodeGeneratorOptions() { IndentString = "    " });

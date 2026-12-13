@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 using System.ComponentModel.DataAnnotations;
@@ -1565,10 +1565,10 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<div class=\"validation-summary-errors\"><ul><li>foo error &lt;1&gt;</li>" + Environment.NewLine
-              + "<li>foo error 2</li>" + Environment.NewLine
-              + "<li>bar error &lt;1&gt;</li>" + Environment.NewLine
-              + "<li>bar error 2</li>" + Environment.NewLine
+                "<div class=\"validation-summary-errors\"><ul><li>foo error &lt;1&gt;</li>" + "\r\n"
+              + "<li>foo error 2</li>" + "\r\n"
+              + "<li>bar error &lt;1&gt;</li>" + "\r\n"
+              + "<li>bar error 2</li>" + "\r\n"
               + "</ul></div>",
                 html.ToHtmlString());
         }
@@ -1586,10 +1586,10 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<div class=\"validation-summary-errors\" id=\"validationSummary\"><ul><li>foo error &lt;1&gt;</li>" + Environment.NewLine
-              + "<li>foo error 2</li>" + Environment.NewLine
-              + "<li>bar error &lt;1&gt;</li>" + Environment.NewLine
-              + "<li>bar error 2</li>" + Environment.NewLine
+                "<div class=\"validation-summary-errors\" id=\"validationSummary\"><ul><li>foo error &lt;1&gt;</li>" + "\r\n"
+              + "<li>foo error 2</li>" + "\r\n"
+              + "<li>bar error &lt;1&gt;</li>" + "\r\n"
+              + "<li>bar error 2</li>" + "\r\n"
               + "</ul></div>",
                 html.ToHtmlString());
             Assert.Equal("validationSummary", htmlHelper.ViewContext.FormContext.ValidationSummaryId);
@@ -1609,10 +1609,10 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<div class=\"validation-summary-errors\" data-valmsg-summary=\"true\"><ul><li>foo error &lt;1&gt;</li>" + Environment.NewLine
-              + "<li>foo error 2</li>" + Environment.NewLine
-              + "<li>bar error &lt;1&gt;</li>" + Environment.NewLine
-              + "<li>bar error 2</li>" + Environment.NewLine
+                "<div class=\"validation-summary-errors\" data-valmsg-summary=\"true\"><ul><li>foo error &lt;1&gt;</li>" + "\r\n"
+              + "<li>foo error 2</li>" + "\r\n"
+              + "<li>bar error &lt;1&gt;</li>" + "\r\n"
+              + "<li>bar error 2</li>" + "\r\n"
               + "</ul></div>",
                 html.ToHtmlString());
         }
@@ -1630,10 +1630,10 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<div class=\"validation-summary-errors my-class\"><ul><li>foo error &lt;1&gt;</li>" + Environment.NewLine
-              + "<li>foo error 2</li>" + Environment.NewLine
-              + "<li>bar error &lt;1&gt;</li>" + Environment.NewLine
-              + "<li>bar error 2</li>" + Environment.NewLine
+                "<div class=\"validation-summary-errors my-class\"><ul><li>foo error &lt;1&gt;</li>" + "\r\n"
+              + "<li>foo error 2</li>" + "\r\n"
+              + "<li>bar error &lt;1&gt;</li>" + "\r\n"
+              + "<li>bar error 2</li>" + "\r\n"
               + "</ul></div>",
                 html.ToHtmlString());
         }
@@ -1651,11 +1651,11 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<div class=\"validation-summary-errors my-class\"><span>This is my message.</span>" + Environment.NewLine
-              + "<ul><li>foo error &lt;1&gt;</li>" + Environment.NewLine
-              + "<li>foo error 2</li>" + Environment.NewLine
-              + "<li>bar error &lt;1&gt;</li>" + Environment.NewLine
-              + "<li>bar error 2</li>" + Environment.NewLine
+                "<div class=\"validation-summary-errors my-class\"><span>This is my message.</span>" + "\r\n"
+              + "<ul><li>foo error &lt;1&gt;</li>" + "\r\n"
+              + "<li>foo error 2</li>" + "\r\n"
+              + "<li>bar error &lt;1&gt;</li>" + "\r\n"
+              + "<li>bar error 2</li>" + "\r\n"
               + "</ul></div>",
                 html.ToHtmlString());
         }
@@ -1686,7 +1686,7 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<div class=\"validation-summary-valid\" id=\"validationSummary\"><ul><li style=\"display:none\"></li>" + Environment.NewLine
+                "<div class=\"validation-summary-valid\" id=\"validationSummary\"><ul><li style=\"display:none\"></li>" + "\r\n"
               + "</ul></div>",
                 html.ToHtmlString());
         }
@@ -1702,10 +1702,10 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<div baz=\"baz\" class=\"validation-summary-errors\"><ul><li>foo error &lt;1&gt;</li>" + Environment.NewLine
-              + "<li>foo error 2</li>" + Environment.NewLine
-              + "<li>bar error &lt;1&gt;</li>" + Environment.NewLine
-              + "<li>bar error 2</li>" + Environment.NewLine
+                "<div baz=\"baz\" class=\"validation-summary-errors\"><ul><li>foo error &lt;1&gt;</li>" + "\r\n"
+              + "<li>foo error 2</li>" + "\r\n"
+              + "<li>bar error &lt;1&gt;</li>" + "\r\n"
+              + "<li>bar error 2</li>" + "\r\n"
               + "</ul></div>",
                 html.ToHtmlString());
         }
@@ -1721,10 +1721,10 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<div class=\"validation-summary-errors\" foo-baz=\"baz\"><ul><li>foo error &lt;1&gt;</li>" + Environment.NewLine
-              + "<li>foo error 2</li>" + Environment.NewLine
-              + "<li>bar error &lt;1&gt;</li>" + Environment.NewLine
-              + "<li>bar error 2</li>" + Environment.NewLine
+                "<div class=\"validation-summary-errors\" foo-baz=\"baz\"><ul><li>foo error &lt;1&gt;</li>" + "\r\n"
+              + "<li>foo error 2</li>" + "\r\n"
+              + "<li>bar error &lt;1&gt;</li>" + "\r\n"
+              + "<li>bar error 2</li>" + "\r\n"
               + "</ul></div>",
                 html.ToHtmlString());
         }
@@ -1740,11 +1740,11 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<div baz=\"baz\" class=\"validation-summary-errors\"><span>This is my message.</span>" + Environment.NewLine
-              + "<ul><li>foo error &lt;1&gt;</li>" + Environment.NewLine
-              + "<li>foo error 2</li>" + Environment.NewLine
-              + "<li>bar error &lt;1&gt;</li>" + Environment.NewLine
-              + "<li>bar error 2</li>" + Environment.NewLine
+                "<div baz=\"baz\" class=\"validation-summary-errors\"><span>This is my message.</span>" + "\r\n"
+              + "<ul><li>foo error &lt;1&gt;</li>" + "\r\n"
+              + "<li>foo error 2</li>" + "\r\n"
+              + "<li>bar error &lt;1&gt;</li>" + "\r\n"
+              + "<li>bar error 2</li>" + "\r\n"
               + "</ul></div>",
                 html.ToHtmlString());
         }
@@ -1760,8 +1760,8 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<div class=\"validation-summary-errors\"><span>This is my message.</span>" + Environment.NewLine
-              + "<ul><li style=\"display:none\"></li>" + Environment.NewLine
+                "<div class=\"validation-summary-errors\"><span>This is my message.</span>" + "\r\n"
+              + "<ul><li style=\"display:none\"></li>" + "\r\n"
               + "</ul></div>",
                 html.ToHtmlString());
         }
@@ -1777,9 +1777,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<div class=\"validation-summary-errors\"><span>This is my message.</span>" + Environment.NewLine
-              + "<ul><li>Something is wrong.</li>" + Environment.NewLine
-              + "<li>Something else is also wrong.</li>" + Environment.NewLine
+                "<div class=\"validation-summary-errors\"><span>This is my message.</span>" + "\r\n"
+              + "<ul><li>Something is wrong.</li>" + "\r\n"
+              + "<li>Something else is also wrong.</li>" + "\r\n"
               + "</ul></div>",
                 html.ToHtmlString());
         }
@@ -1795,8 +1795,8 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<div class=\"validation-summary-errors\"><span>This is my message.</span>" + Environment.NewLine
-              + "<ul><li style=\"display:none\"></li>" + Environment.NewLine
+                "<div class=\"validation-summary-errors\"><span>This is my message.</span>" + "\r\n"
+              + "<ul><li style=\"display:none\"></li>" + "\r\n"
               + "</ul></div>",
                 html.ToHtmlString());
         }
@@ -1813,8 +1813,8 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<div class=\"validation-summary-errors\"><h4>This is my message.</h4>" + Environment.NewLine
-              + "<ul><li style=\"display:none\"></li>" + Environment.NewLine
+                "<div class=\"validation-summary-errors\"><h4>This is my message.</h4>" + "\r\n"
+              + "<ul><li style=\"display:none\"></li>" + "\r\n"
               + "</ul></div>",
                 html.ToHtmlString());
         }
@@ -1830,8 +1830,8 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<div class=\"validation-summary-errors\"><h2>This is my message.</h2>" + Environment.NewLine
-              + "<ul><li style=\"display:none\"></li>" + Environment.NewLine
+                "<div class=\"validation-summary-errors\"><h2>This is my message.</h2>" + "\r\n"
+              + "<ul><li style=\"display:none\"></li>" + "\r\n"
               + "</ul></div>",
                 html.ToHtmlString());
         }
@@ -1849,11 +1849,11 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<div class=\"validation-summary-errors my-class\"><h2>This is my message.</h2>" + Environment.NewLine
-              + "<ul><li>foo error &lt;1&gt;</li>" + Environment.NewLine
-              + "<li>foo error 2</li>" + Environment.NewLine
-              + "<li>bar error &lt;1&gt;</li>" + Environment.NewLine
-              + "<li>bar error 2</li>" + Environment.NewLine
+                "<div class=\"validation-summary-errors my-class\"><h2>This is my message.</h2>" + "\r\n"
+              + "<ul><li>foo error &lt;1&gt;</li>" + "\r\n"
+              + "<li>foo error 2</li>" + "\r\n"
+              + "<li>bar error &lt;1&gt;</li>" + "\r\n"
+              + "<li>bar error 2</li>" + "\r\n"
               + "</ul></div>",
                 html.ToHtmlString());
         }
@@ -1869,11 +1869,11 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<div baz=\"baz\" class=\"validation-summary-errors\"><h2>This is my message.</h2>" + Environment.NewLine
-              + "<ul><li>foo error &lt;1&gt;</li>" + Environment.NewLine
-              + "<li>foo error 2</li>" + Environment.NewLine
-              + "<li>bar error &lt;1&gt;</li>" + Environment.NewLine
-              + "<li>bar error 2</li>" + Environment.NewLine
+                "<div baz=\"baz\" class=\"validation-summary-errors\"><h2>This is my message.</h2>" + "\r\n"
+              + "<ul><li>foo error &lt;1&gt;</li>" + "\r\n"
+              + "<li>foo error 2</li>" + "\r\n"
+              + "<li>bar error &lt;1&gt;</li>" + "\r\n"
+              + "<li>bar error 2</li>" + "\r\n"
               + "</ul></div>",
                 html.ToHtmlString());
         }
@@ -1902,10 +1902,10 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<div class=\"validation-summary-errors\"><ul><li>Error 1</li>" + Environment.NewLine
-              + "<li>Error 2</li>" + Environment.NewLine
-              + "<li>Error 3</li>" + Environment.NewLine
-              + "<li>Error 4</li>" + Environment.NewLine
+                "<div class=\"validation-summary-errors\"><ul><li>Error 1</li>" + "\r\n"
+              + "<li>Error 2</li>" + "\r\n"
+              + "<li>Error 3</li>" + "\r\n"
+              + "<li>Error 4</li>" + "\r\n"
               + "</ul></div>",
                 html.ToHtmlString());
 
@@ -1938,7 +1938,7 @@ namespace System.Web.Mvc.Html.Test
                 "<div attribute=\"" +
                     encodedText +
                     "\" class=\"validation-summary-valid\" id=\"validationSummary\"><ul><li style=\"display:none\"></li>" +
-                    Environment.NewLine +
+                    "\r\n" +
                     "</ul></div>",
                 result);
         }
@@ -1966,9 +1966,9 @@ namespace System.Web.Mvc.Html.Test
                 "<div class=\"validation-summary-valid\" id=\"validationSummary\"><span>" +
                     encodedText +
                     "</span>" +
-                    Environment.NewLine +
+                    "\r\n" +
                     "<ul><li style=\"display:none\"></li>" +
-                    Environment.NewLine +
+                    "\r\n" +
                     "</ul></div>",
                 result);
         }
@@ -1997,7 +1997,7 @@ namespace System.Web.Mvc.Html.Test
                 "<div class=\"validation-summary-errors\" id=\"validationSummary\"><ul><li>" +
                     encodedText +
                     "</li>" +
-                    Environment.NewLine +
+                    "\r\n" +
                     "</ul></div>",
                 result);
         }
@@ -2024,9 +2024,9 @@ namespace System.Web.Mvc.Html.Test
                     ">message</" +
                     text +
                     ">" +
-                    Environment.NewLine +
+                    "\r\n" +
                     "<ul><li style=\"display:none\"></li>" +
-                    Environment.NewLine +
+                    "\r\n" +
                     "</ul></div>",
                 result);
         }

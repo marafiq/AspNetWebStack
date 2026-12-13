@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- dotnet tool: mvc6-upgrade turns a classic ASP.NET MVC 5 project (and the class libraries it references) into
+       an SDK-style net10.0 project that uses the Mvc6 package. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>mvc6-upgrade</AssemblyName>
+    <RootNamespace>Mvc6.Upgrade</RootNamespace>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>mvc6-upgrade</ToolCommandName>
+    <PackageId>Mvc6.Upgrade</PackageId>
+    <RollForward>Major</RollForward>
+    <InformationalVersion>$(Mvc6Version)</InformationalVersion>
+    <Description>Moves a classic ASP.NET MVC 5 project to .NET 10: writes an SDK-style net10.0 project with the Mvc6 package in place of Microsoft.AspNet.Mvc, keeping the sources, views and Web.config as they are.</Description>
+  </PropertyGroup>
+</Project>

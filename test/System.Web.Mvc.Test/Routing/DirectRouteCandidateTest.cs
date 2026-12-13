@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 using System.Collections.Generic;
@@ -469,8 +469,8 @@ namespace System.Web.Mvc.Routing.Test
             };
 
             string message = 
-                "The current request is ambiguous between the following action methods:" + Environment.NewLine +
-                "Void Action1() on type System.Web.Mvc.Routing.Test.DirectRouteCandidateTest+TestController" + Environment.NewLine +
+                "The current request is ambiguous between the following action methods:" + "\r\n" +
+                "Void Action1() on type System.Web.Mvc.Routing.Test.DirectRouteCandidateTest+TestController" + "\r\n" +
                 "Void Action2() on type System.Web.Mvc.Routing.Test.DirectRouteCandidateTest+TestController";
 
             // Act & Assert

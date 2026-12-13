@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 using System;
@@ -30,7 +30,7 @@ namespace Microsoft.WebPages.Test.Helpers
             mockResponse.Setup(response => response.Write(It.IsAny<string>())).Callback((string str) => _output.Append(str));
             mockResponse.Setup(response => response.OutputStream).Returns(_outputStream);
             mockResponse.Setup(response => response.OutputStream).Returns(_outputStream);
-            mockResponse.Setup(response => response.Output).Returns(new StringWriter(_output));
+            mockResponse.Setup(response => response.Output).Returns(new StringWriter(_output) { NewLine = "\r\n" });
             _response = mockResponse.Object;
         }
 

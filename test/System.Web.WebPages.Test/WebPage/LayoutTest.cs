@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 using System.Globalization;
@@ -270,9 +270,9 @@ namespace System.Web.WebPages.Test
             Utils.AssignObjectFactoriesAndDisplayModeProvider(page, layout1, layout2);
 
             var result = Utils.RenderWebPage(page);
-            var expected = "MyPage" + Environment.NewLine
-                         + "<layout2 header><layout1 header>index header</layout1 header></layout2 header>" + Environment.NewLine
-                         + "<layout2><layout1>hello world</layout1></layout2>" + Environment.NewLine
+            var expected = "MyPage" + "\r\n"
+                         + "<layout2 header><layout1 header>index header</layout1 header></layout2 header>" + "\r\n"
+                         + "<layout2><layout1>hello world</layout1></layout2>" + "\r\n"
                          + "<layout2 footer><layout1 footer>index footer</layout1 footer></layout2 footer>";
             Assert.Equal(expected, result);
         }

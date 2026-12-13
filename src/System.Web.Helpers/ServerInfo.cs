@@ -59,7 +59,8 @@ namespace System.Web.Helpers
 
             foreach (DictionaryEntry entry in environmentVariables)
             {
-                environmentVariablesResult.Add(entry.Key.ToString(), InsertWhiteSpace(entry.Value.ToString()));
+                // Linux environments can hold names that differ only in case (no_proxy, NO_PROXY); keep the last one.
+                environmentVariablesResult[entry.Key.ToString()] = InsertWhiteSpace(entry.Value.ToString());
             }
 
             return environmentVariablesResult;

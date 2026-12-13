@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 using System.Collections;
@@ -42,7 +42,7 @@ namespace System.Web.WebPages.Test
         {
             // Arrange
             var contents = "test";
-            var writer = new StringWriter();
+            var writer = new StringWriter() { NewLine = "\r\n" };
 
             Mock<HttpResponseBase> httpResponse = new Mock<HttpResponseBase>();
             httpResponse.SetupGet(r => r.Output).Returns(writer);
@@ -153,7 +153,7 @@ namespace System.Web.WebPages.Test
         public void CreateFromVirtualPathTest()
         {
             var contents = "test";
-            var textWriter = new StringWriter();
+            var textWriter = new StringWriter() { NewLine = "\r\n" };
 
             var httpResponse = new Mock<HttpResponseBase>();
             httpResponse.SetupGet(r => r.Output).Returns(textWriter);

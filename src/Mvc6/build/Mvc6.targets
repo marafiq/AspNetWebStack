@@ -1,0 +1,62 @@
+<Project>
+  <!-- Entry point: Main starts the application, unless the app has its own Program.cs. -->
+  <ItemGroup Condition="'$(Mvc6GenerateEntryPoint)' == 'true' and '$(OutputType)' == 'Exe' and !Exists('$(MSBuildProjectDirectory)/Program.cs')">
+    <Compile Include="$(MSBuildThisFileDirectory)Mvc6EntryPoint.cs" Link="Properties/Mvc6EntryPoint.cs" Visible="false" />
+  </ItemGroup>
+
+  <!-- Views, Web.config, Global.asax, Content, Scripts, App_Data...: everything in the project that isn't source goes to the publish folder,
+       as Web Deploy published an MVC 5 site. -->
+  <ItemGroup Condition="'$(Mvc6PublishContent)' != 'false' and '$(OutputType)' == 'Exe'">
+    <Content Include="**/*" Exclude="$(BaseOutputPath)**;$(BaseIntermediateOutputPath)**;bin/**;obj/**;**/*.cs;**/*.vb;**/*.csproj;**/*.vbproj;**/*.user;**/*.sln;**/*.slnx;**/*.resx;Properties/**;packages/**;node_modules/**;.vs/**;.git/**;packages.config;**/*.Debug.config;**/*.Release.config"
+             CopyToPublishDirectory="PreserveNewest" />
+    <!-- App_GlobalResources and App_LocalResources .resx files are read at run time, as ASP.NET compiled them on the server. -->
+    <Content Include="App_GlobalResources/**/*.resx;App_LocalResources/**/*.resx;**/App_LocalResources/**/*.resx" Exclude="bin/**;obj/**" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- .NET 10 ships a tiny System.Web facade that only forwards HttpUtility. The package's System.Web replaces it (and forwards HttpUtility too). -->
+  <Target Name="Mvc6DropSystemWebFacade" AfterTargets="ResolveTargetingPackAssets">
+    <ItemGroup>
+      <Reference Remove="@(Reference)" Condition="'%(Filename)' == 'System.Web' and '%(Reference.FrameworkReferenceName)' == 'Microsoft.NETCore.App'" />
+    </ItemGroup>
+  </Target>
+
+  <!-- The .NET Framework MVC packages an app or its libraries still pull in (Microsoft.AspNet.Mvc, WebPages, Razor, Microsoft.Web.Infrastructure)
+       are replaced by the .NET 10 builds of the same assemblies. -->
+  <Target Name="Mvc6RemoveFrameworkAspNetAssemblies" AfterTargets="ResolvePackageAssets">
+    <ItemGroup>
+      <RuntimeCopyLocalItems Remove="@(RuntimeCopyLocalItems)" Condition="'%(RuntimeCopyLocalItems.NuGetPackageId)' == 'Microsoft.AspNet.Mvc' or '%(RuntimeCopyLocalItems.NuGetPackageId)' == 'Microsoft.AspNet.WebPages' or '%(RuntimeCopyLocalItems.NuGetPackageId)' == 'Microsoft.AspNet.Razor' or '%(RuntimeCopyLocalItems.NuGetPackageId)' == 'Microsoft.Web.Infrastructure'" />
+      <ResolvedCompileFileDefinitions Remove="@(ResolvedCompileFileDefinitions)" Condition="'%(ResolvedCompileFileDefinitions.NuGetPackageId)' == 'Microsoft.AspNet.Mvc' or '%(ResolvedCompileFileDefinitions.NuGetPackageId)' == 'Microsoft.AspNet.WebPages' or '%(ResolvedCompileFileDefinitions.NuGetPackageId)' == 'Microsoft.AspNet.Razor' or '%(ResolvedCompileFileDefinitions.NuGetPackageId)' == 'Microsoft.Web.Infrastructure'" />
+    </ItemGroup>
+  </Target>
+
+  <!-- .NET Framework libraries that call members .NET 10 removed (CallContext, AppDomainSetup) are copied to the output rewritten so the
+       calls go to System.Web.Net10.FrameworkShims. The library on disk and in the NuGet cache is never changed. -->
+  <PropertyGroup>
+    <_Mvc6RewriteDir>$([System.IO.Path]::Combine('$(MSBuildProjectDirectory)', '$(IntermediateOutputPath)', 'mvc6-rewritten'))</_Mvc6RewriteDir>
+    <_Mvc6Rewriter>$(MSBuildThisFileDirectory)../tools/rewrite/mvc6rewrite.dll</_Mvc6Rewriter>
+    <_Mvc6Dotnet>$(DOTNET_HOST_PATH)</_Mvc6Dotnet>
+    <_Mvc6Dotnet Condition="'$(_Mvc6Dotnet)' == ''">dotnet</_Mvc6Dotnet>
+  </PropertyGroup>
+
+  <Target Name="Mvc6RewritePackageLibraries" AfterTargets="Mvc6RemoveFrameworkAspNetAssemblies" Condition="'$(Mvc6RewriteLibraries)' != 'false' and Exists('$(_Mvc6Rewriter)')">
+    <ItemGroup><_Mvc6Candidate Include="@(RuntimeCopyLocalItems)" Condition="'%(Extension)' == '.dll' and !$([System.String]::new('%(RuntimeCopyLocalItems.NuGetPackageId)').StartsWith('Mvc6'))" /></ItemGroup>
+    <WriteLinesToFile File="$(_Mvc6RewriteDir)/packages.rsp" Lines="@(_Mvc6Candidate->'%(FullPath)')" Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <Exec Command="&quot;$(_Mvc6Dotnet)&quot; exec &quot;$(_Mvc6Rewriter)&quot; &quot;$(_Mvc6RewriteDir)/packages&quot; &quot;$(_Mvc6RewriteDir)/packages.rsp&quot;" StandardOutputImportance="low" />
+    <ItemGroup>
+      <_Mvc6Hit Include="@(_Mvc6Candidate)" Condition="Exists('$(_Mvc6RewriteDir)/packages/%(Filename)%(Extension)')" />
+      <RuntimeCopyLocalItems Remove="@(_Mvc6Hit)" />
+      <RuntimeCopyLocalItems Include="@(_Mvc6Hit->'$(_Mvc6RewriteDir)/packages/%(Filename)%(Extension)')" />
+    </ItemGroup>
+  </Target>
+
+  <Target Name="Mvc6RewriteReferencedLibraries" AfterTargets="ResolveAssemblyReferences" Condition="'$(Mvc6RewriteLibraries)' != 'false' and Exists('$(_Mvc6Rewriter)')">
+    <ItemGroup><_Mvc6RefCandidate Include="@(ReferenceCopyLocalPaths)" Condition="'%(Extension)' == '.dll' and '%(ReferenceCopyLocalPaths.NuGetPackageId)' == ''" /></ItemGroup>
+    <WriteLinesToFile File="$(_Mvc6RewriteDir)/references.rsp" Lines="@(_Mvc6RefCandidate->'%(FullPath)')" Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <Exec Command="&quot;$(_Mvc6Dotnet)&quot; exec &quot;$(_Mvc6Rewriter)&quot; &quot;$(_Mvc6RewriteDir)/references&quot; &quot;$(_Mvc6RewriteDir)/references.rsp&quot;" StandardOutputImportance="low" Condition="'@(_Mvc6RefCandidate)' != ''" />
+    <ItemGroup>
+      <_Mvc6RefHit Include="@(_Mvc6RefCandidate)" Condition="Exists('$(_Mvc6RewriteDir)/references/%(Filename)%(Extension)')" />
+      <ReferenceCopyLocalPaths Remove="@(_Mvc6RefHit)" />
+      <ReferenceCopyLocalPaths Include="@(_Mvc6RefHit->'$(_Mvc6RewriteDir)/references/%(Filename)%(Extension)')" />
+    </ItemGroup>
+  </Target>
+</Project>

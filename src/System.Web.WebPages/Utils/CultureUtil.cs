@@ -38,7 +38,8 @@ namespace System.Web.WebPages
             }
             else
             {
-                return CultureInfo.GetCultureInfo(cultureName);
+                // predefinedOnly: ICU on .NET 10 otherwise invents a culture for any well-formed name; .NET Framework rejected unknown names.
+                return CultureInfo.GetCultureInfo(cultureName, predefinedOnly: true);
             }
         }
 
@@ -62,7 +63,7 @@ namespace System.Web.WebPages
 
                     try
                     {
-                        culture = new CultureInfo(userLanguageEntry);
+                        culture = new CultureInfo(CultureInfo.GetCultureInfo(userLanguageEntry, predefinedOnly: true).Name);
                     }
                     catch (CultureNotFoundException)
                     {

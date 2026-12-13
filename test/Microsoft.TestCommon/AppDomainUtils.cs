@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 using System.IO;
@@ -14,7 +14,10 @@ namespace System.Web.WebPages.TestUtils
         // other tests will not be affected.
         public static void RunInSeparateAppDomain(Action action)
         {
-            RunInSeparateAppDomain(new AppDomainSetup(), action);
+            RunInSeparateAppDomain(new AppDomainSetup
+            {
+                ConfigurationFile = AppDomain.CurrentDomain.SetupInformation.ConfigurationFile
+            }, action);
         }
 
         public static void RunInSeparateAppDomain(AppDomainSetup setup, Action action)

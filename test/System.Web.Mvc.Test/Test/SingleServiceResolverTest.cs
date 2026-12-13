@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 using Microsoft.TestCommon;
@@ -154,7 +154,7 @@ namespace System.Web.Mvc.Test
             var ex = Assert.Throws<MockException>(() => singleResolver.Current);
             Assert.Equal(
                 "IDependencyResolver.GetService(System.Web.Mvc.Test.SingleServiceResolverTest+TestProvider) invocation failed with mock behavior Strict." +
-                Environment.NewLine +
+                "\r\n" +
                 "All invocations on the mock must have a corresponding setup.",
                 ex.Message,
                 ignoreLineEndingDifferences: true);

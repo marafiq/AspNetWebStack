@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 using System.IO;
@@ -149,7 +149,7 @@ namespace System.Web.Mvc.Test
 
         private static HttpContext GetHttpContext()
         {
-            return new HttpContext(new SimpleWorkerRequest("/", "/", "Page", "Query", TextWriter.Null));
+            return new HttpContext(new HttpRequest("Page", "http://localhost/Page", "Query"), new HttpResponse(TextWriter.Null));
         }
     }
 }

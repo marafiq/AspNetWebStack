@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 using System.IO;
@@ -22,7 +22,7 @@ namespace System.Web.WebPages.Test
             Byte[] buffer = new Byte[1024];
 
             using (MemoryStream stream = new MemoryStream(buffer))
-            using (StringWriter writer = new StringWriter())
+            using (StringWriter writer = new StringWriter() { NewLine = "\r\n" })
             using (StreamWriter outputWriter = new StreamWriter(stream))
             {
                 writer.Write(text);
@@ -57,7 +57,7 @@ namespace System.Web.WebPages.Test
 
             using (MemoryStream stream = new MemoryStream(buffer))
             {
-                StringWriter writer = new StringWriter();
+                StringWriter writer = new StringWriter() { NewLine = "\r\n" };
 
                 mock = new Mock<StreamWriter>(MockBehavior.Strict, stream) { CallBase = true };
                 mock.Setup(sw => sw.Write(It.IsAny<char[]>(),
@@ -91,7 +91,7 @@ namespace System.Web.WebPages.Test
             Byte[] buffer = new Byte[textInBytes.Length + 100];
 
             using (MemoryStream stream = new MemoryStream(buffer))
-            using (StringWriter writer = new StringWriter())
+            using (StringWriter writer = new StringWriter() { NewLine = "\r\n" })
             {
                 using (StreamWriter outputWriter = new StreamWriter(stream))
                 {

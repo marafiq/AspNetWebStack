@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 using System.Web.Mvc.Test;
@@ -56,7 +56,7 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<textarea cols=\"20\" id=\"foo\" name=\"foo\" rows=\"30\">" + Environment.NewLine
+                "<textarea cols=\"20\" id=\"foo\" name=\"foo\" rows=\"30\">" + "\r\n"
               + "</textarea>",
                 html.ToHtmlString());
         }
@@ -76,7 +76,7 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<textarea cols=\"20\" data-val=\"true\" data-val-type=\"error\" id=\"foo\" name=\"foo\" rows=\"30\">" + Environment.NewLine
+                "<textarea cols=\"20\" data-val=\"true\" data-val-type=\"error\" id=\"foo\" name=\"foo\" rows=\"30\">" + "\r\n"
               + "</textarea>",
                 html.ToHtmlString());
         }
@@ -92,7 +92,7 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<textarea cols=\"25\" id=\"foo\" name=\"foo\" rows=\"10\">" + Environment.NewLine
+                "<textarea cols=\"25\" id=\"foo\" name=\"foo\" rows=\"10\">" + "\r\n"
               + "bar</textarea>",
                 html.ToHtmlString());
         }
@@ -108,7 +108,7 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<textarea cols=\"25\" foo-bar=\"baz\" id=\"foo\" name=\"foo\" rows=\"10\">" + Environment.NewLine
+                "<textarea cols=\"25\" foo-bar=\"baz\" id=\"foo\" name=\"foo\" rows=\"10\">" + "\r\n"
               + "bar</textarea>",
                 html.ToHtmlString());
         }
@@ -169,7 +169,7 @@ namespace System.Web.Mvc.Html.Test
                 "<textarea cols=\"20\" id=\"id\" name=\"" +
                     encodedText +
                     "\" rows=\"2\">" +
-                    Environment.NewLine +
+                    "\r\n" +
                     "</textarea>",
                 result);
         }
@@ -193,7 +193,7 @@ namespace System.Web.Mvc.Html.Test
                 "<textarea cols=\"20\" id=\"id\" name=\"" +
                     encodedText +
                     "\" rows=\"2\">" +
-                    Environment.NewLine +
+                    "\r\n" +
                     "</textarea>",
                 result);
         }
@@ -214,7 +214,7 @@ namespace System.Web.Mvc.Html.Test
             // Assert
             Assert.Equal(
                 "<textarea cols=\"20\" id=\"Prefix\" name=\"Prefix\" rows=\"2\">" +
-                    Environment.NewLine +
+                    "\r\n" +
                     encodedText +
                     "</textarea>",
                 result);
@@ -231,7 +231,7 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<textarea cols=\"20\" id=\"foo\" name=\"foo\" rows=\"2\">" + Environment.NewLine
+                "<textarea cols=\"20\" id=\"foo\" name=\"foo\" rows=\"2\">" + "\r\n"
               + "bar</textarea>",
                 html.ToHtmlString());
         }
@@ -251,7 +251,7 @@ namespace System.Web.Mvc.Html.Test
             // Assert
             Assert.Equal(
                 "<textarea cols=\"20\" id=\"name\" name=\"name\" rows=\"2\">" +
-                    Environment.NewLine +
+                    "\r\n" +
                     encodedText +
                     "</textarea>",
                 result);
@@ -268,7 +268,7 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<textarea cols=\"20\" id=\"foo\" name=\"foo\" rows=\"2\">" + Environment.NewLine
+                "<textarea cols=\"20\" id=\"foo\" name=\"foo\" rows=\"2\">" + "\r\n"
               + "ViewDataFoo</textarea>",
                 html.ToHtmlString());
         }
@@ -284,7 +284,7 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<textarea id=\"foo\" name=\"foo\">" + Environment.NewLine
+                "<textarea id=\"foo\" name=\"foo\">" + "\r\n"
               + "ViewDataFoo</textarea>",
                 html.ToHtmlString());
         }
@@ -300,7 +300,7 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<textarea cols=\"20\" id=\"foo_bar_baz\" name=\"foo.bar.baz\" rows=\"2\">" + Environment.NewLine
+                "<textarea cols=\"20\" id=\"foo_bar_baz\" name=\"foo.bar.baz\" rows=\"2\">" + "\r\n"
               + "</textarea>",
                 html.ToHtmlString());
         }
@@ -316,7 +316,7 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<textarea cols=\"12\" id=\"foo\" name=\"foo\" rows=\"15\">" + Environment.NewLine
+                "<textarea cols=\"12\" id=\"foo\" name=\"foo\" rows=\"15\">" + "\r\n"
               + "ViewDataFoo</textarea>",
                 html.ToHtmlString());
         }
@@ -342,7 +342,7 @@ namespace System.Web.Mvc.Html.Test
                 "<textarea attribute=\"" +
                     encodedText +
                     "\" cols=\"20\" id=\"Prefix\" name=\"Prefix\" rows=\"2\">" +
-                    Environment.NewLine +
+                    "\r\n" +
                     "</textarea>",
                 result);
         }
@@ -358,7 +358,7 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<textarea cols=\"12\" foo-bar=\"baz\" id=\"foo\" name=\"foo\" rows=\"15\">" + Environment.NewLine
+                "<textarea cols=\"12\" foo-bar=\"baz\" id=\"foo\" name=\"foo\" rows=\"15\">" + "\r\n"
               + "ViewDataFoo</textarea>",
                 html.ToHtmlString());
         }
@@ -374,7 +374,7 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<textarea cols=\"12\" id=\"foo\" name=\"foo\" rows=\"15\">" + Environment.NewLine
+                "<textarea cols=\"12\" id=\"foo\" name=\"foo\" rows=\"15\">" + "\r\n"
               + "ViewDataFoo</textarea>",
                 html.ToHtmlString());
         }
@@ -390,7 +390,7 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<textarea cols=\"12\" id=\"foo\" name=\"foo\" rows=\"15\">" + Environment.NewLine
+                "<textarea cols=\"12\" id=\"foo\" name=\"foo\" rows=\"15\">" + "\r\n"
               + "Hello World</textarea>",
                 html.ToHtmlString());
         }
@@ -406,7 +406,7 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<textarea cols=\"12\" foo-bar=\"baz\" id=\"foo\" name=\"foo\" rows=\"15\">" + Environment.NewLine
+                "<textarea cols=\"12\" foo-bar=\"baz\" id=\"foo\" name=\"foo\" rows=\"15\">" + "\r\n"
               + "Hello World</textarea>",
                 html.ToHtmlString());
         }
@@ -422,7 +422,7 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<textarea cols=\"12\" id=\"foo\" name=\"foo\" rows=\"15\">" + Environment.NewLine
+                "<textarea cols=\"12\" id=\"foo\" name=\"foo\" rows=\"15\">" + "\r\n"
               + "&lt;Hello World&gt;</textarea>",
                 html.ToHtmlString());
         }
@@ -438,7 +438,7 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<textarea cols=\"12\" id=\"baz\" name=\"baz\" rows=\"15\">" + Environment.NewLine
+                "<textarea cols=\"12\" id=\"baz\" name=\"baz\" rows=\"15\">" + "\r\n"
               + "</textarea>",
                 html.ToHtmlString());
         }
@@ -454,7 +454,7 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<textarea cols=\"20\" id=\"foo\" name=\"foo\" rows=\"2\">" + Environment.NewLine
+                "<textarea cols=\"20\" id=\"foo\" name=\"foo\" rows=\"2\">" + "\r\n"
               + "ViewDataFoo</textarea>",
                 html.ToHtmlString());
         }
@@ -470,7 +470,7 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<textarea class=\"input-validation-error\" cols=\"12\" id=\"foo\" name=\"foo\" rows=\"15\">" + Environment.NewLine
+                "<textarea class=\"input-validation-error\" cols=\"12\" id=\"foo\" name=\"foo\" rows=\"15\">" + "\r\n"
               + "AttemptedValueFoo</textarea>",
                 html.ToHtmlString());
         }
@@ -486,7 +486,7 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<textarea class=\"input-validation-error foo-class\" cols=\"20\" id=\"foo\" name=\"foo\" rows=\"2\">" + Environment.NewLine
+                "<textarea class=\"input-validation-error foo-class\" cols=\"20\" id=\"foo\" name=\"foo\" rows=\"2\">" + "\r\n"
               + "AttemptedValueFoo</textarea>",
                 html.ToHtmlString());
         }
@@ -503,7 +503,7 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<textarea cols=\"20\" id=\"MyPrefix_foo\" name=\"MyPrefix.foo\" rows=\"2\">" + Environment.NewLine
+                "<textarea cols=\"20\" id=\"MyPrefix_foo\" name=\"MyPrefix.foo\" rows=\"2\">" + "\r\n"
               + "bar</textarea>",
                 html.ToHtmlString());
         }
@@ -520,7 +520,7 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<textarea cols=\"20\" id=\"MyPrefix\" name=\"MyPrefix\" rows=\"2\">" + Environment.NewLine
+                "<textarea cols=\"20\" id=\"MyPrefix\" name=\"MyPrefix\" rows=\"2\">" + "\r\n"
               + "bar</textarea>",
                 html.ToHtmlString());
         }
@@ -579,7 +579,7 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<textarea cols=\"20\" id=\"foo\" name=\"foo\" rows=\"30\">" + Environment.NewLine
+                "<textarea cols=\"20\" id=\"foo\" name=\"foo\" rows=\"30\">" + "\r\n"
               + "ViewItemFoo</textarea>",
                 html.ToHtmlString());
         }
@@ -605,7 +605,7 @@ namespace System.Web.Mvc.Html.Test
             Assert.NotNull(modelMetadata);
             Assert.Equal("foo", modelMetadata.PropertyName);
             Assert.Equal(
-                "<textarea cols=\"20\" data-val=\"true\" data-val-type=\"error\" id=\"foo\" name=\"foo\" rows=\"30\">" + Environment.NewLine
+                "<textarea cols=\"20\" data-val=\"true\" data-val-type=\"error\" id=\"foo\" name=\"foo\" rows=\"30\">" + "\r\n"
               + "ViewItemFoo</textarea>",
                 html.ToHtmlString());
         }
@@ -621,7 +621,7 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<textarea cols=\"20\" id=\"foo\" name=\"foo\" rows=\"2\">" + Environment.NewLine
+                "<textarea cols=\"20\" id=\"foo\" name=\"foo\" rows=\"2\">" + "\r\n"
               + "ViewItemFoo</textarea>",
                 html.ToHtmlString());
         }
@@ -637,7 +637,7 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<textarea id=\"foo\" name=\"foo\">" + Environment.NewLine
+                "<textarea id=\"foo\" name=\"foo\">" + "\r\n"
               + "ViewItemFoo</textarea>",
                 html.ToHtmlString());
         }
@@ -661,7 +661,7 @@ namespace System.Web.Mvc.Html.Test
                 "<textarea cols=\"20\" id=\"id\" name=\"" +
                     encodedText +
                     "\" rows=\"2\">" +
-                    Environment.NewLine +
+                    "\r\n" +
                     "</textarea>",
                 result);
         }
@@ -681,7 +681,7 @@ namespace System.Web.Mvc.Html.Test
             // Assert
             Assert.Equal(
                 "<textarea cols=\"20\" id=\"text\" name=\"text\" rows=\"2\">" +
-                    Environment.NewLine +
+                    "\r\n" +
                     encodedText +
                     "</textarea>",
                 result);
@@ -698,7 +698,7 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<textarea cols=\"12\" id=\"foo\" name=\"foo\" rows=\"15\">" + Environment.NewLine
+                "<textarea cols=\"12\" id=\"foo\" name=\"foo\" rows=\"15\">" + "\r\n"
               + "ViewItemFoo</textarea>",
                 html.ToHtmlString());
         }
@@ -724,7 +724,7 @@ namespace System.Web.Mvc.Html.Test
                 "<textarea attribute=\"" +
                     encodedText +
                     "\" cols=\"20\" id=\"Prefix\" name=\"Prefix\" rows=\"2\">" +
-                    Environment.NewLine +
+                    "\r\n" +
                     "</textarea>",
                 result);
         }
@@ -740,7 +740,7 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<textarea cols=\"12\" foo-bar=\"baz\" id=\"foo\" name=\"foo\" rows=\"15\">" + Environment.NewLine
+                "<textarea cols=\"12\" foo-bar=\"baz\" id=\"foo\" name=\"foo\" rows=\"15\">" + "\r\n"
               + "ViewItemFoo</textarea>",
                 html.ToHtmlString());
         }
@@ -756,7 +756,7 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<textarea cols=\"12\" id=\"foo\" name=\"foo\" rows=\"15\">" + Environment.NewLine
+                "<textarea cols=\"12\" id=\"foo\" name=\"foo\" rows=\"15\">" + "\r\n"
               + "ViewItemFoo</textarea>",
                 html.ToHtmlString());
         }
@@ -772,7 +772,7 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<textarea class=\"input-validation-error\" cols=\"12\" id=\"foo\" name=\"foo\" rows=\"15\">" + Environment.NewLine
+                "<textarea class=\"input-validation-error\" cols=\"12\" id=\"foo\" name=\"foo\" rows=\"15\">" + "\r\n"
               + "AttemptedValueFoo</textarea>",
                 html.ToHtmlString());
         }
@@ -788,7 +788,7 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<textarea class=\"input-validation-error foo-class\" cols=\"20\" id=\"foo\" name=\"foo\" rows=\"2\">" + Environment.NewLine
+                "<textarea class=\"input-validation-error foo-class\" cols=\"20\" id=\"foo\" name=\"foo\" rows=\"2\">" + "\r\n"
               + "AttemptedValueFoo</textarea>",
                 html.ToHtmlString());
         }
@@ -805,7 +805,7 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<textarea cols=\"20\" id=\"MyPrefix_foo\" name=\"MyPrefix.foo\" rows=\"2\">" + Environment.NewLine
+                "<textarea cols=\"20\" id=\"MyPrefix_foo\" name=\"MyPrefix.foo\" rows=\"2\">" + "\r\n"
               + "ViewItemFoo</textarea>",
                 html.ToHtmlString());
         }
@@ -822,7 +822,7 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<textarea cols=\"20\" id=\"MyPrefix\" name=\"MyPrefix\" rows=\"2\">" + Environment.NewLine
+                "<textarea cols=\"20\" id=\"MyPrefix\" name=\"MyPrefix\" rows=\"2\">" + "\r\n"
               + "System.Web.Mvc.Html.Test.TextAreaExtensionsTest+TextAreaModel</textarea>",
                 html.ToHtmlString());
         }
@@ -838,7 +838,7 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<textarea cols=\"25\" id=\"foo\" name=\"foo\" rows=\"10\">" + Environment.NewLine
+                "<textarea cols=\"25\" id=\"foo\" name=\"foo\" rows=\"10\">" + "\r\n"
               + "ViewItemFoo</textarea>",
                 html.ToHtmlString());
         }
@@ -854,7 +854,7 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<textarea cols=\"25\" foo-bar=\"baz\" id=\"foo\" name=\"foo\" rows=\"10\">" + Environment.NewLine
+                "<textarea cols=\"25\" foo-bar=\"baz\" id=\"foo\" name=\"foo\" rows=\"10\">" + "\r\n"
               + "ViewItemFoo</textarea>",
                 html.ToHtmlString());
         }
@@ -870,7 +870,7 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<textarea cols=\"25\" id=\"foo\" name=\"foo\" rows=\"10\">" + Environment.NewLine
+                "<textarea cols=\"25\" id=\"foo\" name=\"foo\" rows=\"10\">" + "\r\n"
               + "ViewItemFoo</textarea>",
                 html.ToHtmlString());
         }

@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 using System.Diagnostics;
@@ -14,7 +14,7 @@ namespace System.Web.Razor.Test.Utils
 
         public static string StripRuntimeVersion(string s)
         {
-            return Regex.Replace(s, @"Runtime Version:[\d.]*", "Runtime Version:N.N.NNNNN.N");
+            return Regex.Replace(s, @"(//|')\s*Runtime Version:[\dN.]*\r?\n", "");
         }
 
         public static void DoWithTimeoutIfNotDebugging(Func<int, bool> withTimeout)

@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 using System.Collections;
@@ -22,7 +22,7 @@ namespace System.Web.Mvc.Html.Test
         public void DisposeRendersCloseFormTag()
         {
             // Arrange
-            StringWriter writer = new StringWriter();
+            StringWriter writer = new StringWriter() { NewLine = "\r\n" };
             ViewContext viewContext = GetViewContext(writer);
 
             MvcForm form = new MvcForm(viewContext);
@@ -38,7 +38,7 @@ namespace System.Web.Mvc.Html.Test
         public void EndFormRendersCloseFormTag()
         {
             // Arrange
-            StringWriter writer = new StringWriter();
+            StringWriter writer = new StringWriter() { NewLine = "\r\n" };
             ViewContext viewContext = GetViewContext(writer);
 
             MvcForm form = new MvcForm(viewContext);
@@ -54,7 +54,7 @@ namespace System.Web.Mvc.Html.Test
         public void DisposeTwiceRendersCloseFormTagOnce()
         {
             // Arrange
-            StringWriter writer = new StringWriter();
+            StringWriter writer = new StringWriter() { NewLine = "\r\n" };
             ViewContext viewContext = GetViewContext(writer);
 
             MvcForm form = new MvcForm(viewContext);
@@ -71,7 +71,7 @@ namespace System.Web.Mvc.Html.Test
         public void EndFormTwiceRendersCloseFormTagOnce()
         {
             // Arrange
-            StringWriter writer = new StringWriter();
+            StringWriter writer = new StringWriter() { NewLine = "\r\n" };
             ViewContext viewContext = GetViewContext(writer);
 
             MvcForm form = new MvcForm(viewContext);

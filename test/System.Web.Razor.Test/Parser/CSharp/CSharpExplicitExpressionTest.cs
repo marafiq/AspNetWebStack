@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 using System.Web.Razor.Parser.SyntaxTree;
@@ -78,10 +78,10 @@ namespace System.Web.Razor.Test.Parser.CSharp
         [Fact]
         public void ParseBlockShouldAcceptMultiLineVerbatimStrings()
         {
-            ParseBlockTest(@"@(@""" + Environment.NewLine
-                         + @"Foo" + Environment.NewLine
-                         + @"Bar" + Environment.NewLine
-                         + @"Baz" + Environment.NewLine
+            ParseBlockTest(@"@(@""" + "\r\n"
+                         + @"Foo" + "\r\n"
+                         + @"Bar" + "\r\n"
+                         + @"Baz" + "\r\n"
                          + @""")",
                            new ExpressionBlock(
                                Factory.CodeTransition(),

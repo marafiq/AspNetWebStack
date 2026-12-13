@@ -1,3 +1,15 @@
 <Project>
-  <!-- Stop MsBuild searching parent directories for this file. -->
+  <!-- nuget.org reserves the System. and Microsoft. prefixes, so each package is "Mvc6." + the assembly it carries
+       (Mvc6.System.Web.Mvc carries System.Web.Mvc.dll). An app normally references only the Mvc6 package. -->
+  <PropertyGroup Condition="'$(PackageId)' == '' or '$(PackageId)' == '$(AssemblyName)'">
+    <PackageId>Mvc6.$(AssemblyName)</PackageId>
+    <PackageId Condition="$(AssemblyName.StartsWith('Microsoft.AspNetCore.SystemWebAdapters'))">Mvc6.$(AssemblyName.Substring(21))</PackageId>
+  </PropertyGroup>
+
+  <!-- .NET 10 ships a tiny System.Web facade that only forwards HttpUtility. Our System.Web replaces it (and forwards HttpUtility too). -->
+  <Target Name="DropSystemWebFacade" AfterTargets="ResolveTargetingPackAssets">
+    <ItemGroup>
+      <Reference Remove="@(Reference)" Condition="'%(Filename)' == 'System.Web' and '%(Reference.FrameworkReferenceName)' == 'Microsoft.NETCore.App'" />
+    </ItemGroup>
+  </Target>
 </Project>

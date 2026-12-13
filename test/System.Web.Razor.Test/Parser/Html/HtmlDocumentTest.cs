@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 using System.Web.Razor.Generator;
@@ -78,8 +78,8 @@ namespace System.Web.Razor.Test.Parser.Html
         [Fact]
         public void ParseDocumentWithinSectionDoesNotCreateDocumentLevelSpan()
         {
-            ParseDocumentTest("@section Foo {" + Environment.NewLine
-                            + "    <html></html>" + Environment.NewLine
+            ParseDocumentTest("@section Foo {" + "\r\n"
+                            + "    <html></html>" + "\r\n"
                             + "}",
                 new MarkupBlock(
                     Factory.EmptyHtml(),

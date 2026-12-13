@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 using System.Web.Razor.Editor;
@@ -70,7 +70,7 @@ namespace System.Web.Razor.Test.Parser.CSharp
         [Fact]
         public void LayoutDirectiveAcceptsTrailingNewlineButDoesNotIncludeItInLayoutPath()
         {
-            ParseBlockTest("@layout Foo" + Environment.NewLine,
+            ParseBlockTest("@layout Foo" + "\r\n",
                 new DirectiveBlock(
                     Factory.CodeTransition(),
                     Factory.MetaCode("layout ").Accepts(AcceptedCharacters.None),
@@ -85,7 +85,7 @@ namespace System.Web.Razor.Test.Parser.CSharp
         [Fact]
         public void LayoutDirectiveCorrectlyRestoresContextAfterCompleting()
         {
-            ParseDocumentTest("@layout Foo" + Environment.NewLine
+            ParseDocumentTest("@layout Foo" + "\r\n"
                             + "@foo",
                 new MarkupBlock(
                     Factory.EmptyHtml(),

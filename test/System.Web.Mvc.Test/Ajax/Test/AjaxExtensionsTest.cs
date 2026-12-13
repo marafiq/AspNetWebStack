@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 using System.Collections;
@@ -71,7 +71,7 @@ namespace System.Web.Mvc.Ajax.Test
             // Arrange
             AjaxHelper ajaxHelper = GetAjaxHelper();
             AjaxOptions ajaxOptions = new AjaxOptions { UpdateTargetId = "some-id" };
-            StringWriter writer = new StringWriter();
+            StringWriter writer = new StringWriter() { NewLine = "\r\n" };
             ajaxHelper.ViewContext.Writer = writer;
 
             // Act
@@ -1193,7 +1193,7 @@ namespace System.Web.Mvc.Ajax.Test
         {
             // Arrange
             AjaxHelper ajaxHelper = GetAjaxHelper(unobtrusiveJavaScript: false);
-            StringWriter writer = new StringWriter();
+            StringWriter writer = new StringWriter() { NewLine = "\r\n" };
             ajaxHelper.ViewContext.Writer = writer;
 
             // Act
@@ -1208,7 +1208,7 @@ namespace System.Web.Mvc.Ajax.Test
         {
             // Arrange
             AjaxHelper ajaxHelper = GetAjaxHelper(unobtrusiveJavaScript: true);
-            StringWriter writer = new StringWriter();
+            StringWriter writer = new StringWriter() { NewLine = "\r\n" };
             ajaxHelper.ViewContext.Writer = writer;
 
             // Act
@@ -1224,7 +1224,7 @@ namespace System.Web.Mvc.Ajax.Test
             // Arrange
             AjaxHelper ajaxHelper = GetAjaxHelper(unobtrusiveJavaScript: false);
             AjaxOptions ajaxOptions = new AjaxOptions();
-            StringWriter writer = new StringWriter();
+            StringWriter writer = new StringWriter() { NewLine = "\r\n" };
             ajaxHelper.ViewContext.Writer = writer;
 
             // Act
@@ -1240,7 +1240,7 @@ namespace System.Web.Mvc.Ajax.Test
             // Arrange
             AjaxHelper ajaxHelper = GetAjaxHelper(unobtrusiveJavaScript: true);
             AjaxOptions ajaxOptions = new AjaxOptions();
-            StringWriter writer = new StringWriter();
+            StringWriter writer = new StringWriter() { NewLine = "\r\n" };
             ajaxHelper.ViewContext.Writer = writer;
 
             // Act
@@ -1256,7 +1256,7 @@ namespace System.Web.Mvc.Ajax.Test
             // Arrange
             AjaxHelper ajaxHelper = GetAjaxHelper(unobtrusiveJavaScript: false);
             AjaxOptions ajaxOptions = new AjaxOptions();
-            StringWriter writer = new StringWriter();
+            StringWriter writer = new StringWriter() { NewLine = "\r\n" };
             ajaxHelper.ViewContext.Writer = writer;
 
             // Act
@@ -1272,7 +1272,7 @@ namespace System.Web.Mvc.Ajax.Test
             // Arrange
             AjaxHelper ajaxHelper = GetAjaxHelper(unobtrusiveJavaScript: true);
             AjaxOptions ajaxOptions = new AjaxOptions();
-            StringWriter writer = new StringWriter();
+            StringWriter writer = new StringWriter() { NewLine = "\r\n" };
             ajaxHelper.ViewContext.Writer = writer;
 
             // Act
@@ -1288,7 +1288,7 @@ namespace System.Web.Mvc.Ajax.Test
             // Arrange
             AjaxHelper ajaxHelper = GetAjaxHelper(unobtrusiveJavaScript: false);
             AjaxOptions ajaxOptions = new AjaxOptions();
-            StringWriter writer = new StringWriter();
+            StringWriter writer = new StringWriter() { NewLine = "\r\n" };
             ajaxHelper.ViewContext.Writer = writer;
 
             // Act
@@ -1304,7 +1304,7 @@ namespace System.Web.Mvc.Ajax.Test
             // Arrange
             AjaxHelper ajaxHelper = GetAjaxHelper(unobtrusiveJavaScript: true);
             AjaxOptions ajaxOptions = new AjaxOptions();
-            StringWriter writer = new StringWriter();
+            StringWriter writer = new StringWriter() { NewLine = "\r\n" };
             ajaxHelper.ViewContext.Writer = writer;
 
             // Act
@@ -1320,7 +1320,7 @@ namespace System.Web.Mvc.Ajax.Test
             // Arrange
             AjaxHelper ajaxHelper = GetAjaxHelper(unobtrusiveJavaScript: false);
             AjaxOptions ajaxOptions = new AjaxOptions();
-            StringWriter writer = new StringWriter();
+            StringWriter writer = new StringWriter() { NewLine = "\r\n" };
             ajaxHelper.ViewContext.Writer = writer;
 
             // Act
@@ -1336,7 +1336,7 @@ namespace System.Web.Mvc.Ajax.Test
             // Arrange
             AjaxHelper ajaxHelper = GetAjaxHelper(unobtrusiveJavaScript: true);
             AjaxOptions ajaxOptions = new AjaxOptions();
-            StringWriter writer = new StringWriter();
+            StringWriter writer = new StringWriter() { NewLine = "\r\n" };
             ajaxHelper.ViewContext.Writer = writer;
 
             // Act
@@ -1353,7 +1353,7 @@ namespace System.Web.Mvc.Ajax.Test
             AjaxHelper ajaxHelper = GetAjaxHelper(unobtrusiveJavaScript: false);
             AjaxOptions ajaxOptions = new AjaxOptions();
             object values = new { controller = "Controller" };
-            StringWriter writer = new StringWriter();
+            StringWriter writer = new StringWriter() { NewLine = "\r\n" };
             ajaxHelper.ViewContext.Writer = writer;
 
             // Act
@@ -1370,7 +1370,7 @@ namespace System.Web.Mvc.Ajax.Test
             AjaxHelper ajaxHelper = GetAjaxHelper(unobtrusiveJavaScript: true);
             AjaxOptions ajaxOptions = new AjaxOptions();
             object values = new { controller = "Controller" };
-            StringWriter writer = new StringWriter();
+            StringWriter writer = new StringWriter() { NewLine = "\r\n" };
             ajaxHelper.ViewContext.Writer = writer;
 
             // Act
@@ -1388,7 +1388,7 @@ namespace System.Web.Mvc.Ajax.Test
             AjaxOptions ajaxOptions = new AjaxOptions { UpdateTargetId = "some-id" };
             object values = new { controller = "Controller" };
             object htmlAttributes = new { method = "get", foo_bar = "baz_quux" };
-            StringWriter writer = new StringWriter();
+            StringWriter writer = new StringWriter() { NewLine = "\r\n" };
             ajaxHelper.ViewContext.Writer = writer;
 
             // Act
@@ -1406,7 +1406,7 @@ namespace System.Web.Mvc.Ajax.Test
             AjaxOptions ajaxOptions = new AjaxOptions { UpdateTargetId = "some-id" };
             object values = new { controller = "Controller" };
             object htmlAttributes = new { method = "get", foo_bar = "baz_quux" };
-            StringWriter writer = new StringWriter();
+            StringWriter writer = new StringWriter() { NewLine = "\r\n" };
             ajaxHelper.ViewContext.Writer = writer;
 
             // Act
@@ -1426,7 +1426,7 @@ namespace System.Web.Mvc.Ajax.Test
             {
                 { "controller", "Controller" }
             };
-            StringWriter writer = new StringWriter();
+            StringWriter writer = new StringWriter() { NewLine = "\r\n" };
             ajaxHelper.ViewContext.Writer = writer;
 
             // Act
@@ -1446,7 +1446,7 @@ namespace System.Web.Mvc.Ajax.Test
             {
                 { "controller", "Controller" }
             };
-            StringWriter writer = new StringWriter();
+            StringWriter writer = new StringWriter() { NewLine = "\r\n" };
             ajaxHelper.ViewContext.Writer = writer;
 
             // Act
@@ -1471,7 +1471,7 @@ namespace System.Web.Mvc.Ajax.Test
                 { "method", "get" },
                 { "foo_bar", "baz_quux" }
             };
-            StringWriter writer = new StringWriter();
+            StringWriter writer = new StringWriter() { NewLine = "\r\n" };
             ajaxHelper.ViewContext.Writer = writer;
 
             // Act
@@ -1496,7 +1496,7 @@ namespace System.Web.Mvc.Ajax.Test
                 { "method", "get" },
                 { "foo_bar", "baz_quux" }
             };
-            StringWriter writer = new StringWriter();
+            StringWriter writer = new StringWriter() { NewLine = "\r\n" };
             ajaxHelper.ViewContext.Writer = writer;
 
             // Act
@@ -1512,7 +1512,7 @@ namespace System.Web.Mvc.Ajax.Test
             // Arrange
             AjaxHelper ajaxHelper = GetAjaxHelper(unobtrusiveJavaScript: false);
             AjaxOptions ajaxOptions = new AjaxOptions();
-            StringWriter writer = new StringWriter();
+            StringWriter writer = new StringWriter() { NewLine = "\r\n" };
             ajaxHelper.ViewContext.Writer = writer;
 
             // Act
@@ -1528,7 +1528,7 @@ namespace System.Web.Mvc.Ajax.Test
             // Arrange
             AjaxHelper ajaxHelper = GetAjaxHelper(unobtrusiveJavaScript: true);
             AjaxOptions ajaxOptions = new AjaxOptions();
-            StringWriter writer = new StringWriter();
+            StringWriter writer = new StringWriter() { NewLine = "\r\n" };
             ajaxHelper.ViewContext.Writer = writer;
 
             // Act
@@ -1545,7 +1545,7 @@ namespace System.Web.Mvc.Ajax.Test
             AjaxHelper ajaxHelper = GetAjaxHelper(unobtrusiveJavaScript: false);
             AjaxOptions ajaxOptions = new AjaxOptions();
             object values = new { id = 5 };
-            StringWriter writer = new StringWriter();
+            StringWriter writer = new StringWriter() { NewLine = "\r\n" };
             ajaxHelper.ViewContext.Writer = writer;
 
             // Act
@@ -1562,7 +1562,7 @@ namespace System.Web.Mvc.Ajax.Test
             AjaxHelper ajaxHelper = GetAjaxHelper(unobtrusiveJavaScript: true);
             AjaxOptions ajaxOptions = new AjaxOptions();
             object values = new { id = 5 };
-            StringWriter writer = new StringWriter();
+            StringWriter writer = new StringWriter() { NewLine = "\r\n" };
             ajaxHelper.ViewContext.Writer = writer;
 
             // Act
@@ -1580,7 +1580,7 @@ namespace System.Web.Mvc.Ajax.Test
             AjaxOptions ajaxOptions = new AjaxOptions();
             object values = new { id = 5 };
             object htmlAttributes = new { method = "get", foo_bar = "baz_quux" };
-            StringWriter writer = new StringWriter();
+            StringWriter writer = new StringWriter() { NewLine = "\r\n" };
             ajaxHelper.ViewContext.Writer = writer;
 
             // Act
@@ -1598,7 +1598,7 @@ namespace System.Web.Mvc.Ajax.Test
             AjaxOptions ajaxOptions = new AjaxOptions();
             object values = new { id = 5 };
             object htmlAttributes = new { method = "get", foo_bar = "baz_quux" };
-            StringWriter writer = new StringWriter();
+            StringWriter writer = new StringWriter() { NewLine = "\r\n" };
             ajaxHelper.ViewContext.Writer = writer;
 
             // Act
@@ -1618,7 +1618,7 @@ namespace System.Web.Mvc.Ajax.Test
             {
                 { "id", 5 }
             };
-            StringWriter writer = new StringWriter();
+            StringWriter writer = new StringWriter() { NewLine = "\r\n" };
             ajaxHelper.ViewContext.Writer = writer;
 
             // Act
@@ -1638,7 +1638,7 @@ namespace System.Web.Mvc.Ajax.Test
             {
                 { "id", 5 }
             };
-            StringWriter writer = new StringWriter();
+            StringWriter writer = new StringWriter() { NewLine = "\r\n" };
             ajaxHelper.ViewContext.Writer = writer;
 
             // Act
@@ -1663,7 +1663,7 @@ namespace System.Web.Mvc.Ajax.Test
                 { "method", "get" },
                 { "foo_bar", "baz_quux" }
             };
-            StringWriter writer = new StringWriter();
+            StringWriter writer = new StringWriter() { NewLine = "\r\n" };
             ajaxHelper.ViewContext.Writer = writer;
 
             // Act
@@ -1688,7 +1688,7 @@ namespace System.Web.Mvc.Ajax.Test
                 { "method", "get" },
                 { "foo_bar", "baz_quux" }
             };
-            StringWriter writer = new StringWriter();
+            StringWriter writer = new StringWriter() { NewLine = "\r\n" };
             ajaxHelper.ViewContext.Writer = writer;
 
             // Act
@@ -1704,7 +1704,7 @@ namespace System.Web.Mvc.Ajax.Test
             // Arrange
             AjaxHelper ajaxHelper = GetAjaxHelper(unobtrusiveJavaScript: false);
             AjaxOptions ajaxOptions = new AjaxOptions { UpdateTargetId = "some-id" };
-            StringWriter writer = new StringWriter();
+            StringWriter writer = new StringWriter() { NewLine = "\r\n" };
             ajaxHelper.ViewContext.Writer = writer;
 
             // Act
@@ -1720,7 +1720,7 @@ namespace System.Web.Mvc.Ajax.Test
             // Arrange
             AjaxHelper ajaxHelper = GetAjaxHelper(unobtrusiveJavaScript: true);
             AjaxOptions ajaxOptions = new AjaxOptions { UpdateTargetId = "some-id" };
-            StringWriter writer = new StringWriter();
+            StringWriter writer = new StringWriter() { NewLine = "\r\n" };
             ajaxHelper.ViewContext.Writer = writer;
 
             // Act
@@ -1738,7 +1738,7 @@ namespace System.Web.Mvc.Ajax.Test
             // Arrange
             AjaxHelper ajaxHelper = GetAjaxHelper(unobtrusiveJavaScript: false);
             AjaxOptions ajaxOptions = new AjaxOptions();
-            StringWriter writer = new StringWriter();
+            StringWriter writer = new StringWriter() { NewLine = "\r\n" };
             ajaxHelper.ViewContext.Writer = writer;
 
             // Act
@@ -1754,7 +1754,7 @@ namespace System.Web.Mvc.Ajax.Test
             // Arrange
             AjaxHelper ajaxHelper = GetAjaxHelper(unobtrusiveJavaScript: true);
             AjaxOptions ajaxOptions = new AjaxOptions();
-            StringWriter writer = new StringWriter();
+            StringWriter writer = new StringWriter() { NewLine = "\r\n" };
             ajaxHelper.ViewContext.Writer = writer;
 
             // Act
@@ -1771,7 +1771,7 @@ namespace System.Web.Mvc.Ajax.Test
             AjaxHelper ajaxHelper = GetAjaxHelper(unobtrusiveJavaScript: false);
             AjaxOptions ajaxOptions = new AjaxOptions();
             AjaxHelper poes = GetAjaxHelper(unobtrusiveJavaScript: false);
-            StringWriter writer = new StringWriter();
+            StringWriter writer = new StringWriter() { NewLine = "\r\n" };
             ajaxHelper.ViewContext.Writer = writer;
 
             // Act
@@ -1788,7 +1788,7 @@ namespace System.Web.Mvc.Ajax.Test
             AjaxHelper ajaxHelper = GetAjaxHelper(unobtrusiveJavaScript: true);
             AjaxOptions ajaxOptions = new AjaxOptions();
             AjaxHelper poes = GetAjaxHelper(unobtrusiveJavaScript: true);
-            StringWriter writer = new StringWriter();
+            StringWriter writer = new StringWriter() { NewLine = "\r\n" };
             ajaxHelper.ViewContext.Writer = writer;
 
             // Act
@@ -1805,7 +1805,7 @@ namespace System.Web.Mvc.Ajax.Test
             AjaxHelper ajaxHelper = GetAjaxHelper(unobtrusiveJavaScript: false);
             AjaxOptions ajaxOptions = new AjaxOptions { UpdateTargetId = "some-id" };
             object htmlAttributes = new { method = "get", foo_bar = "baz_quux" };
-            StringWriter writer = new StringWriter();
+            StringWriter writer = new StringWriter() { NewLine = "\r\n" };
             ajaxHelper.ViewContext.Writer = writer;
 
             // Act
@@ -1822,7 +1822,7 @@ namespace System.Web.Mvc.Ajax.Test
             AjaxHelper ajaxHelper = GetAjaxHelper(unobtrusiveJavaScript: true);
             AjaxOptions ajaxOptions = new AjaxOptions { UpdateTargetId = "some-id" };
             object htmlAttributes = new { method = "get", foo_bar = "baz_quux" };
-            StringWriter writer = new StringWriter();
+            StringWriter writer = new StringWriter() { NewLine = "\r\n" };
             ajaxHelper.ViewContext.Writer = writer;
 
             // Act
@@ -1840,7 +1840,7 @@ namespace System.Web.Mvc.Ajax.Test
             // Arrange
             AjaxHelper ajaxHelper = GetAjaxHelper(unobtrusiveJavaScript: false);
             ajaxHelper.RouteCollection.MapRoute("MyRouteName", "any/url", new { controller = "Charlie" });
-            StringWriter writer = new StringWriter();
+            StringWriter writer = new StringWriter() { NewLine = "\r\n" };
             ajaxHelper.ViewContext.Writer = writer;
 
             // Act
@@ -1858,7 +1858,7 @@ namespace System.Web.Mvc.Ajax.Test
             // Arrange
             AjaxHelper ajaxHelper = GetAjaxHelper(unobtrusiveJavaScript: true);
             ajaxHelper.RouteCollection.MapRoute("MyRouteName", "any/url", new { controller = "Charlie" });
-            StringWriter writer = new StringWriter();
+            StringWriter writer = new StringWriter() { NewLine = "\r\n" };
             ajaxHelper.ViewContext.Writer = writer;
 
             // Act
@@ -1875,7 +1875,7 @@ namespace System.Web.Mvc.Ajax.Test
             AjaxHelper ajaxHelper = GetAjaxHelper(unobtrusiveJavaScript: false);
             AjaxOptions ajaxOptions = new AjaxOptions();
             RouteValueDictionary values = new RouteValueDictionary();
-            StringWriter writer = new StringWriter();
+            StringWriter writer = new StringWriter() { NewLine = "\r\n" };
             ajaxHelper.ViewContext.Writer = writer;
 
             // Act
@@ -1892,7 +1892,7 @@ namespace System.Web.Mvc.Ajax.Test
             AjaxHelper ajaxHelper = GetAjaxHelper(unobtrusiveJavaScript: true);
             AjaxOptions ajaxOptions = new AjaxOptions();
             RouteValueDictionary values = new RouteValueDictionary();
-            StringWriter writer = new StringWriter();
+            StringWriter writer = new StringWriter() { NewLine = "\r\n" };
             ajaxHelper.ViewContext.Writer = writer;
 
             // Act
@@ -1910,7 +1910,7 @@ namespace System.Web.Mvc.Ajax.Test
             Dictionary<string, object> htmlAttributes = new Dictionary<string, object> { { "method", "get" }, { "foo_bar", "baz_quux" } };
             AjaxOptions ajaxOptions = new AjaxOptions { UpdateTargetId = "some-id" };
             RouteValueDictionary values = new RouteValueDictionary();
-            StringWriter writer = new StringWriter();
+            StringWriter writer = new StringWriter() { NewLine = "\r\n" };
             ajaxHelper.ViewContext.Writer = writer;
 
             // Act
@@ -1928,7 +1928,7 @@ namespace System.Web.Mvc.Ajax.Test
             Dictionary<string, object> htmlAttributes = new Dictionary<string, object> { { "method", "get" }, { "foo_bar", "baz_quux" } };
             AjaxOptions ajaxOptions = new AjaxOptions { UpdateTargetId = "some-id" };
             RouteValueDictionary values = new RouteValueDictionary();
-            StringWriter writer = new StringWriter();
+            StringWriter writer = new StringWriter() { NewLine = "\r\n" };
             ajaxHelper.ViewContext.Writer = writer;
 
             // Act

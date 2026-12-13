@@ -1,0 +1,9 @@
+<Project>
+  <PropertyGroup>
+    <Mvc6GenerateEntryPoint Condition="'$(Mvc6GenerateEntryPoint)' == ''">true</Mvc6GenerateEntryPoint>
+    <!-- 4.8 apps and their libraries use BinaryFormatter (session, cache and DI libraries); it was always on in 4.8. Set false to turn it off. -->
+    <EnableUnsafeBinaryFormatterSerialization Condition="'$(EnableUnsafeBinaryFormatterSerialization)' == ''">true</EnableUnsafeBinaryFormatterSerialization>
+    <!-- MVC 5 code uses System.Web names that collide with .NET's implicit usings; keep them off unless the app asks. -->
+    <ImplicitUsings Condition="'$(ImplicitUsings)' == ''">disable</ImplicitUsings>
+  </PropertyGroup>
+</Project>

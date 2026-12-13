@@ -62,12 +62,13 @@ namespace System.Web.Helpers
                 // Force compile the underlying IQueryable
                 rowData = rowData.ToList();
             }
-            catch (ArgumentException)
+            catch (Exception ex) when (ex is ArgumentException || (ex is InvalidOperationException && ex.InnerException is ArgumentException))
             {
                 // The OrderBy method uses a generic comparer which fails when the collection contains 2 or more 
                 // items that cannot be compared (e.g. DBNulls, mixed types such as strings and ints et al) with the exception
                 // System.ArgumentException: At least one object must implement IComparable.
-                // Silently fail if this exception occurs and declare that the two items are equivalent
+                // Silently fail if this exception occurs and declare that the two items are equivalent.
+                // .NET 10 wraps it in InvalidOperationException ("Failed to compare two elements in the array").
                 rowData = Page(_values.AsQueryable(), pageIndex);
             }
             return rowData.Select((value, index) => new WebGridRow(_grid, value: value, rowIndex: index)).ToList();

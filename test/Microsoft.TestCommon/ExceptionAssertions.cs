@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 using System;
@@ -469,7 +469,7 @@ namespace Microsoft.TestCommon
                         String.Format(CultureReplacer.DefaultCulture, "Value must be less than or equal to {0}.", maxValue), false, actualValue);
         }
 
-#if !NETCOREAPP
+#if true
         /// <summary>
         /// Verifies that the code throws an HttpException (or optionally any exception which derives from it).
         /// </summary>
@@ -586,7 +586,7 @@ namespace Microsoft.TestCommon
 #if NETCOREAPP3_1_OR_GREATER
             return " (Parameter '" + parameterName + "')";
 #else
-            return Environment.NewLine + "Parameter name: " + parameterName;
+            return "\r\n" + "Parameter name: " + parameterName;
 #endif
         }
 
@@ -652,17 +652,26 @@ namespace Microsoft.TestCommon
 
         // Custom ThrowsException so we can filter the stack trace.
         [Serializable]
-        private class ThrowsException : Xunit.Sdk.ThrowsException
+        private class ThrowsException : Xunit.Sdk.XunitException
         {
-            public ThrowsException(Type type) : base(type) { }
+            private readonly string _stackTrace;
 
-            public ThrowsException(Type type, Exception ex) : base(type, ex) { }
+            public ThrowsException(Type type)
+                : base(Xunit.Sdk.ThrowsException.ForNoException(type).Message)
+            {
+            }
+
+            public ThrowsException(Type type, Exception ex)
+                : base(Xunit.Sdk.ThrowsException.ForIncorrectExceptionType(type, ex).Message, ex)
+            {
+                _stackTrace = ex.StackTrace;
+            }
 
             public override string StackTrace
             {
                 get
                 {
-                    return ExceptionUtility.FilterStackTrace(base.StackTrace);
+                    return ExceptionUtility.FilterStackTrace(_stackTrace ?? base.StackTrace);
                 }
             }
         }

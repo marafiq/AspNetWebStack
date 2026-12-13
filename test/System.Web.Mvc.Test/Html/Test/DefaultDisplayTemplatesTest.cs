@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 using System.Collections;
@@ -55,7 +55,7 @@ namespace System.Web.Mvc.Html.Test
         private static string CollectionSpyCallback(HtmlHelper html, ModelMetadata metadata, string htmlFieldName, string templateName, DataBoundControlMode mode, object additionalViewData)
         {
             return String.Format(CultureInfo.InvariantCulture,
-                                 Environment.NewLine + "Model = {0}, ModelType = {1}, PropertyName = {2}, HtmlFieldName = {3}, TemplateName = {4}, Mode = {5}, TemplateInfo.HtmlFieldPrefix = {6}, AdditionalViewData = {7}",
+                                 "\r\n" + "Model = {0}, ModelType = {1}, PropertyName = {2}, HtmlFieldName = {3}, TemplateName = {4}, Mode = {5}, TemplateInfo.HtmlFieldPrefix = {6}, AdditionalViewData = {7}",
                                  metadata.Model ?? "(null)",
                                  metadata.ModelType == null ? "(null)" : metadata.ModelType.FullName,
                                  metadata.PropertyName ?? "(null)",
@@ -104,7 +104,7 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                Environment.NewLine
+                "\r\n"
               + "Model = foo, ModelType = System.String, PropertyName = (null), HtmlFieldName = [0], TemplateName = (null), Mode = ReadOnly, TemplateInfo.HtmlFieldPrefix = , AdditionalViewData = (null)",
                 result);
         }
@@ -121,7 +121,7 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                Environment.NewLine
+                "\r\n"
               + "Model = foo, ModelType = System.String, PropertyName = (null), HtmlFieldName = ModelProperty[0], TemplateName = (null), Mode = ReadOnly, TemplateInfo.HtmlFieldPrefix = , AdditionalViewData = (null)",
                 result);
         }
@@ -138,9 +138,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                Environment.NewLine
-              + "Model = foo, ModelType = System.String, PropertyName = (null), HtmlFieldName = [0], TemplateName = (null), Mode = ReadOnly, TemplateInfo.HtmlFieldPrefix = , AdditionalViewData = (null)" + Environment.NewLine
-              + "Model = bar, ModelType = System.String, PropertyName = (null), HtmlFieldName = [1], TemplateName = (null), Mode = ReadOnly, TemplateInfo.HtmlFieldPrefix = , AdditionalViewData = (null)" + Environment.NewLine
+                "\r\n"
+              + "Model = foo, ModelType = System.String, PropertyName = (null), HtmlFieldName = [0], TemplateName = (null), Mode = ReadOnly, TemplateInfo.HtmlFieldPrefix = , AdditionalViewData = (null)" + "\r\n"
+              + "Model = bar, ModelType = System.String, PropertyName = (null), HtmlFieldName = [1], TemplateName = (null), Mode = ReadOnly, TemplateInfo.HtmlFieldPrefix = , AdditionalViewData = (null)" + "\r\n"
               + "Model = baz, ModelType = System.String, PropertyName = (null), HtmlFieldName = [2], TemplateName = (null), Mode = ReadOnly, TemplateInfo.HtmlFieldPrefix = , AdditionalViewData = (null)",
                 result);
         }
@@ -157,7 +157,7 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                Environment.NewLine
+                "\r\n"
               + "Model = (null), ModelType = System.String, PropertyName = (null), HtmlFieldName = [0], TemplateName = (null), Mode = ReadOnly, TemplateInfo.HtmlFieldPrefix = , AdditionalViewData = (null)",
                 result);
         }
@@ -174,7 +174,7 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                Environment.NewLine
+                "\r\n"
               + "Model = (null), ModelType = System.Web.IHttpHandler, PropertyName = (null), HtmlFieldName = [0], TemplateName = (null), Mode = ReadOnly, TemplateInfo.HtmlFieldPrefix = , AdditionalViewData = (null)",
                 result);
         }
@@ -191,9 +191,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                Environment.NewLine
-              + "Model = 1, ModelType = System.Int32, PropertyName = (null), HtmlFieldName = [0], TemplateName = (null), Mode = ReadOnly, TemplateInfo.HtmlFieldPrefix = , AdditionalViewData = (null)" + Environment.NewLine
-              + "Model = 2.3, ModelType = System.Double, PropertyName = (null), HtmlFieldName = [1], TemplateName = (null), Mode = ReadOnly, TemplateInfo.HtmlFieldPrefix = , AdditionalViewData = (null)" + Environment.NewLine
+                "\r\n"
+              + "Model = 1, ModelType = System.Int32, PropertyName = (null), HtmlFieldName = [0], TemplateName = (null), Mode = ReadOnly, TemplateInfo.HtmlFieldPrefix = , AdditionalViewData = (null)" + "\r\n"
+              + "Model = 2.3, ModelType = System.Double, PropertyName = (null), HtmlFieldName = [1], TemplateName = (null), Mode = ReadOnly, TemplateInfo.HtmlFieldPrefix = , AdditionalViewData = (null)" + "\r\n"
               + "Model = Hello World, ModelType = System.String, PropertyName = (null), HtmlFieldName = [2], TemplateName = (null), Mode = ReadOnly, TemplateInfo.HtmlFieldPrefix = , AdditionalViewData = (null)",
                 result);
         }
@@ -210,9 +210,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                Environment.NewLine
-              + "Model = 1, ModelType = System.Nullable`1[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]], PropertyName = (null), HtmlFieldName = [0], TemplateName = (null), Mode = ReadOnly, TemplateInfo.HtmlFieldPrefix = , AdditionalViewData = (null)" + Environment.NewLine
-              + "Model = (null), ModelType = System.Nullable`1[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]], PropertyName = (null), HtmlFieldName = [1], TemplateName = (null), Mode = ReadOnly, TemplateInfo.HtmlFieldPrefix = , AdditionalViewData = (null)" + Environment.NewLine
+                "\r\n"
+              + "Model = 1, ModelType = System.Nullable`1[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]], PropertyName = (null), HtmlFieldName = [0], TemplateName = (null), Mode = ReadOnly, TemplateInfo.HtmlFieldPrefix = , AdditionalViewData = (null)" + "\r\n"
+              + "Model = (null), ModelType = System.Nullable`1[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]], PropertyName = (null), HtmlFieldName = [1], TemplateName = (null), Mode = ReadOnly, TemplateInfo.HtmlFieldPrefix = , AdditionalViewData = (null)" + "\r\n"
               + "Model = 2, ModelType = System.Nullable`1[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]], PropertyName = (null), HtmlFieldName = [2], TemplateName = (null), Mode = ReadOnly, TemplateInfo.HtmlFieldPrefix = , AdditionalViewData = (null)",
                 result);
         }
@@ -321,10 +321,10 @@ namespace System.Web.Mvc.Html.Test
         public void ObjectTemplateDisplaysSimplePropertiesOnObjectByDefault()
         {
             string expected =
-                "<div class=\"display-label\">Property1</div>" + Environment.NewLine
-              + "<div class=\"display-field\">Model = p1, ModelType = System.String, PropertyName = Property1, HtmlFieldName = Property1, TemplateName = (null), Mode = ReadOnly, AdditionalViewData = (null)</div>" + Environment.NewLine
-              + "<div class=\"display-label\">Property2</div>" + Environment.NewLine
-              + "<div class=\"display-field\">Model = (null), ModelType = System.String, PropertyName = Property2, HtmlFieldName = Property2, TemplateName = (null), Mode = ReadOnly, AdditionalViewData = (null)</div>" + Environment.NewLine;
+                "<div class=\"display-label\">Property1</div>" + "\r\n"
+              + "<div class=\"display-field\">Model = p1, ModelType = System.String, PropertyName = Property1, HtmlFieldName = Property1, TemplateName = (null), Mode = ReadOnly, AdditionalViewData = (null)</div>" + "\r\n"
+              + "<div class=\"display-label\">Property2</div>" + "\r\n"
+              + "<div class=\"display-field\">Model = (null), ModelType = System.String, PropertyName = Property2, HtmlFieldName = Property2, TemplateName = (null), Mode = ReadOnly, AdditionalViewData = (null)</div>" + "\r\n";
 
             // Arrange
             ObjectTemplateModel model = new ObjectTemplateModel { Property1 = "p1", Property2 = null };
@@ -341,9 +341,9 @@ namespace System.Web.Mvc.Html.Test
         public void ObjectTemplateWithDisplayNameMetadata()
         {
             string expected =
-                "<div class=\"display-field\">Model = (null), ModelType = System.String, PropertyName = Property1, HtmlFieldName = Property1, TemplateName = (null), Mode = ReadOnly, AdditionalViewData = (null)</div>" + Environment.NewLine
-              + "<div class=\"display-label\">Custom display name</div>" + Environment.NewLine
-              + "<div class=\"display-field\">Model = (null), ModelType = System.String, PropertyName = Property2, HtmlFieldName = Property2, TemplateName = (null), Mode = ReadOnly, AdditionalViewData = (null)</div>" + Environment.NewLine;
+                "<div class=\"display-field\">Model = (null), ModelType = System.String, PropertyName = Property1, HtmlFieldName = Property1, TemplateName = (null), Mode = ReadOnly, AdditionalViewData = (null)</div>" + "\r\n"
+              + "<div class=\"display-label\">Custom display name</div>" + "\r\n"
+              + "<div class=\"display-field\">Model = (null), ModelType = System.String, PropertyName = Property2, HtmlFieldName = Property2, TemplateName = (null), Mode = ReadOnly, AdditionalViewData = (null)</div>" + "\r\n";
 
             // Arrange
             ObjectTemplateModel model = new ObjectTemplateModel();
@@ -367,8 +367,8 @@ namespace System.Web.Mvc.Html.Test
         public void ObjectTemplateWithShowForDisplayMetadata()
         {
             string expected =
-                "<div class=\"display-label\">Property1</div>" + Environment.NewLine
-              + "<div class=\"display-field\">Model = (null), ModelType = System.String, PropertyName = Property1, HtmlFieldName = Property1, TemplateName = (null), Mode = ReadOnly, AdditionalViewData = (null)</div>" + Environment.NewLine;
+                "<div class=\"display-label\">Property1</div>" + "\r\n"
+              + "<div class=\"display-field\">Model = (null), ModelType = System.String, PropertyName = Property1, HtmlFieldName = Property1, TemplateName = (null), Mode = ReadOnly, AdditionalViewData = (null)</div>" + "\r\n";
 
             // Arrange
             ObjectTemplateModel model = new ObjectTemplateModel();
@@ -392,8 +392,8 @@ namespace System.Web.Mvc.Html.Test
         public void ObjectTemplatePreventsRecursionOnModelValue()
         {
             string expected =
-                "<div class=\"display-label\">Property2</div>" + Environment.NewLine
-              + "<div class=\"display-field\">Model = propValue2, ModelType = System.String, PropertyName = Property2, HtmlFieldName = Property2, TemplateName = (null), Mode = ReadOnly, AdditionalViewData = (null)</div>" + Environment.NewLine;
+                "<div class=\"display-label\">Property2</div>" + "\r\n"
+              + "<div class=\"display-field\">Model = propValue2, ModelType = System.String, PropertyName = Property2, HtmlFieldName = Property2, TemplateName = (null), Mode = ReadOnly, AdditionalViewData = (null)</div>" + "\r\n";
 
             // Arrange
             ObjectTemplateModel model = new ObjectTemplateModel();
@@ -418,8 +418,8 @@ namespace System.Web.Mvc.Html.Test
         public void ObjectTemplatePreventsRecursionOnModelTypeForNullModelValues()
         {
             string expected =
-                "<div class=\"display-label\">Property2</div>" + Environment.NewLine
-              + "<div class=\"display-field\">Model = propValue2, ModelType = System.String, PropertyName = Property2, HtmlFieldName = Property2, TemplateName = (null), Mode = ReadOnly, AdditionalViewData = (null)</div>" + Environment.NewLine;
+                "<div class=\"display-label\">Property2</div>" + "\r\n"
+              + "<div class=\"display-field\">Model = propValue2, ModelType = System.String, PropertyName = Property2, HtmlFieldName = Property2, TemplateName = (null), Mode = ReadOnly, AdditionalViewData = (null)</div>" + "\r\n";
 
             // Arrange
             ObjectTemplateModel model = new ObjectTemplateModel();
@@ -562,7 +562,7 @@ namespace System.Web.Mvc.Html.Test
             viewData.TemplateInfo.FormattedModelValue = formattedModelValue;
             viewData.ModelMetadata = new EmptyModelMetadataProvider().GetMetadataForType(() => model, typeof(TModel));
 
-            ViewContext viewContext = new ViewContext(new ControllerContext(), new DummyView(), viewData, new TempDataDictionary(), new StringWriter());
+            ViewContext viewContext = new ViewContext(new ControllerContext(), new DummyView(), viewData, new TempDataDictionary(), new StringWriter() { NewLine = "\r\n" });
 
             return new HtmlHelper(viewContext, new SimpleViewDataContainer(viewData));
         }

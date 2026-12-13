@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 using System.CodeDom;
@@ -62,12 +62,12 @@ namespace System.Web.WebPages.Razor.Test
         public void PostProcessGeneratedCodeAddsApplicationInstanceProperty()
         {
             string expectedPropertyCode =
-                Environment.NewLine
-              + "protected Foo.Bar ApplicationInstance {" + Environment.NewLine
-              + "    get {" + Environment.NewLine
-              + "        return ((Foo.Bar)(Context.ApplicationInstance));" + Environment.NewLine
-              + "    }" + Environment.NewLine
-              + "}" + Environment.NewLine;
+                "\r\n"
+              + "protected Foo.Bar ApplicationInstance {" + "\r\n"
+              + "    get {" + "\r\n"
+              + "        return ((Foo.Bar)(Context.ApplicationInstance));" + "\r\n"
+              + "    }" + "\r\n"
+              + "}" + "\r\n";
 
             // Arrange
             WebPageRazorHost host = new WebPageRazorHost("Foo.cshtml")
@@ -91,7 +91,7 @@ namespace System.Web.WebPages.Razor.Test
 
             CSharpCodeProvider provider = new CSharpCodeProvider();
             StringBuilder builder = new StringBuilder();
-            using (StringWriter writer = new StringWriter(builder))
+            using (StringWriter writer = new StringWriter(builder) { NewLine = "\r\n" })
             {
                 provider.GenerateCodeFromMember(property, writer, new CodeGeneratorOptions());
             }

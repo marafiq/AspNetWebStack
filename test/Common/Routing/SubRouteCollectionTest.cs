@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 #if !ASPNETWEBAPI
@@ -28,8 +28,8 @@ namespace System.Web.Mvc.Routing
 
             var expectedError =
                 "A route named 'route' is already in the route collection. Route names must be unique.\r\n\r\n" +
-                "Duplicates:" + Environment.NewLine +
-                "api/Car" + Environment.NewLine +
+                "Duplicates:" + "\r\n" +
+                "api/Car" + "\r\n" +
                 "api/Person";
 
             // Act & Assert
@@ -48,8 +48,8 @@ namespace System.Web.Mvc.Routing
 
             var expectedError =
                 "A route named 'route' is already in the route collection. Route names must be unique.\r\n\r\n" +
-                "Duplicates:" + Environment.NewLine +
-                "Person/Index" + Environment.NewLine +
+                "Duplicates:" + "\r\n" +
+                "Person/Index" + "\r\n" +
                 "Home/Index";
 
             // Act & Assert

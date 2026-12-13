@@ -1,16 +1,27 @@
 <Project>
-  <!-- Also stop MsBuild searching parent directories for this file. -->
-
+  <!-- Package metadata for every Mvc6.* package. Assembly names and versions stay those of MVC 5.3 / .NET Framework 4.8,
+       so an app's code, views and web.config bindings see the assemblies they always referenced. -->
   <PropertyGroup>
-    <!-- Require VS2017 so VS builds also use MSBuild v15.0. -->
-    <MinimumVisualStudioVersion>16.0</MinimumVisualStudioVersion>
-    <!--
-      Suppress "MSBUILD : warning : Post-build Code Analysis (FxCopCmd.exe) has been deprecated in favor of FxCop
-      analyzers, which run during build. Refer to https://aka.ms/fxcopanalyzers to migrate to FxCop analyzers."
-    -->
-    <SuppressLegacyCodeAnalysisDeprecatedWarning>true</SuppressLegacyCodeAnalysisDeprecatedWarning>
-    <!-- Workaround continued use of netcoreapp2.1; suppress the NETSDK1138 warning. -->
-    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+    <Mvc6Version Condition="'$(Mvc6Version)' == ''">6.0.0-preview.1</Mvc6Version>
+    <PackageVersion>$(Mvc6Version)</PackageVersion>
+    <Authors>marafiq</Authors>
+    <Company>marafiq</Company>
+    <Product>MVC 6 (ASP.NET MVC 5.3 on .NET 10)</Product>
+    <Copyright>Copyright (c) .NET Foundation and contributors; MVC 6 changes copyright (c) marafiq</Copyright>
+    <PackageLicenseExpression>Apache-2.0 AND MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/marafiq/AspNetWebStack</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/marafiq/AspNetWebStack</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>aspnet;mvc;mvc5;system.web;webpages;razor;net10;migration</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <Description>ASP.NET MVC 5.3, Web Pages 3.3, Razor 3.3 and the System.Web API, running on .NET 10 with the same public API and the same assembly names.</Description>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
+    <IsPackable Condition="$(MSBuildProjectDirectory.Contains('/test/')) or $(MSBuildProjectDirectory.Contains('\test\')) or $(MSBuildProjectDirectory.Contains('/samples/')) or $(MSBuildProjectDirectory.Contains('\samples\'))">false</IsPackable>
   </PropertyGroup>
-
+  <ItemGroup Condition="'$(IsPackable)' != 'false'">
+    <None Include="$(MSBuildThisFileDirectory)README.md" Pack="true" PackagePath="/" Visible="false" />
+  </ItemGroup>
 </Project>

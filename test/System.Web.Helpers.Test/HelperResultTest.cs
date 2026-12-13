@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 using System.IO;
@@ -34,7 +34,7 @@ namespace System.Web.Helpers.Test
             var text = "Hello";
             Action<TextWriter> action = tw => tw.Write(text);
             var helper = new HelperResult(action);
-            var writer = new StringWriter();
+            var writer = new StringWriter() { NewLine = "\r\n" };
             helper.WriteTo(writer);
             Assert.Equal(text, writer.ToString());
         }
@@ -61,7 +61,7 @@ namespace System.Web.Helpers.Test
             string text = "<strong>This is a test & it uses html.</strong>";
             Action<TextWriter> action = writer => writer.Write(text);
             HelperResult helperResult = new HelperResult(action);
-            StringWriter stringWriter = new StringWriter();
+            StringWriter stringWriter = new StringWriter() { NewLine = "\r\n" };
 
             // Act
             string htmlString = helperResult.ToHtmlString();

@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 using System.CodeDom;
@@ -222,6 +222,7 @@ namespace System.Web.WebPages.Razor.Test
         private static object CreateVirtualPath(string path)
         {
             var vPath = typeof(BuildProvider).Assembly.GetType("System.Web.VirtualPath");
+            if (vPath == null) return path;
             var method = vPath.GetMethod("CreateNonRelative", BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public);
             return method.Invoke(null, new object[] { path });
         }

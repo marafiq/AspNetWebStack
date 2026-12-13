@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 using System.Web.Razor.Parser;
@@ -157,11 +157,11 @@ namespace System.Web.Razor.Test.Parser.PartialParsing
         public void ImplicitExpressionAcceptsIdentifierExpansionAtEndOfNonWhitespaceCharacters()
         {
             var factory = SpanFactory.CreateVbHtml();
-            StringTextBuffer changed = new StringTextBuffer("@Code" + Environment.NewLine
-                                                          + "    @food" + Environment.NewLine
+            StringTextBuffer changed = new StringTextBuffer("@Code" + "\r\n"
+                                                          + "    @food" + "\r\n"
                                                           + "End Code");
-            StringTextBuffer old = new StringTextBuffer("@Code" + Environment.NewLine
-                                                      + "    @foo" + Environment.NewLine
+            StringTextBuffer old = new StringTextBuffer("@Code" + "\r\n"
+                                                      + "    @foo" + "\r\n"
                                                       + "End Code");
             RunPartialParseTest(new TextChange(15, 0, old, 1, changed),
                 new MarkupBlock(

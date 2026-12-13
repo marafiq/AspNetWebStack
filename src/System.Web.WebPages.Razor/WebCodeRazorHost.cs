@@ -60,13 +60,13 @@ namespace System.Web.WebPages.Razor
 
         protected override string GetClassName(string virtualPath)
         {
-            return ParserHelpers.SanitizeClassName(Path.GetFileNameWithoutExtension(virtualPath));
+            return ParserHelpers.SanitizeClassName(Path.GetFileNameWithoutExtension(virtualPath.Replace('\\', '/')));
         }
 
         private static string DetermineNamespace(string virtualPath)
         {
             // Normailzize the virtual path
-            virtualPath = virtualPath.Replace(Path.DirectorySeparatorChar, '/');
+            virtualPath = virtualPath.Replace('\\', '/');
 
             // Get the directory
             virtualPath = GetDirectory(virtualPath);

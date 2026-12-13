@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Microsoft.Web.Infrastructure for .NET 10: same identity as the NuGet package's assembly (1.0.0.0, 31bf3856ad364e35).
+       Its types live in our System.Web; this assembly forwards them, so net4x libraries that reference it (Web Optimization,
+       WebActivator and the like) load unchanged. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>99.0.0.0</FileVersion>
+    <SignAssembly>true</SignAssembly>
+    <PublicSign>true</PublicSign>
+    <AssemblyOriginatorKeyFile>$(MSBuildThisFileDirectory)../../keys/35MSSharedLib1024.snk</AssemblyOriginatorKeyFile>
+  </PropertyGroup>
+  <ItemGroup><ProjectReference Include="../System.Web/System.Web.csproj" /></ItemGroup>
+</Project>

@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 using System;
@@ -26,14 +26,14 @@ namespace Microsoft.TestCommon
                 }
             }
 
-            return string.Join(Environment.NewLine, results);
+            return string.Join("\r\n", results);
         }
 
         private static IEnumerable<string> SplitLines(string input)
         {
             while (true)
             {
-                var index = input.IndexOf(Environment.NewLine, StringComparison.Ordinal);
+                var index = input.IndexOf("\r\n", StringComparison.Ordinal);
                 if (index < 0)
                 {
                     yield return input;
@@ -41,7 +41,7 @@ namespace Microsoft.TestCommon
                 }
 
                 yield return input.Substring(0, index);
-                input = input.Substring(index + Environment.NewLine.Length);
+                input = input.Substring(index + "\r\n".Length);
             }
         }
 

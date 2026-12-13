@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 using System.IO;
@@ -88,7 +88,7 @@ namespace System.Web.Mvc.Html.Test
                         callbackTextWriter = textWriter;
                         callbackPreserveForm = preserveForm;
                     });
-            TextWriter stringWriter = new StringWriter();
+            TextWriter stringWriter = new StringWriter() { NewLine = "\r\n" };
 
             // Act
             ChildActionExtensions.ActionHelper(_htmlHelper.Object, "actionName", null /* controllerName */, null /* routeValues */, stringWriter);

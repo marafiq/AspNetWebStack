@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 using System.Threading;
@@ -476,7 +476,7 @@ namespace System.Web.Mvc.Async.Test
                 // Act & assert
                 Assert.Throws<ArgumentException>(
                     delegate { AsyncResultWrapper.End<int>(asyncResult); },
-                    "The provided IAsyncResult is not valid for this method." + Environment.NewLine
+                    "The provided IAsyncResult is not valid for this method." + "\r\n"
                   + "Parameter name: asyncResult");
             }
         }
@@ -505,7 +505,7 @@ namespace System.Web.Mvc.Async.Test
                 // Act & assert
                 Assert.Throws<ArgumentException>(
                     delegate { AsyncResultWrapper.End(asyncResult, "some other tag"); },
-                    "The provided IAsyncResult is not valid for this method." + Environment.NewLine
+                    "The provided IAsyncResult is not valid for this method." + "\r\n"
                   + "Parameter name: asyncResult");
             }
         }
@@ -544,7 +544,7 @@ namespace System.Web.Mvc.Async.Test
                     IAsyncResult asyncResult = AsyncResultWrapper.Begin<object>(
                     callback, null,
                     (innerCallback, callbackState, state) => mockResult,
-                    (ar, state) => { Assert.True(false, "This callback should never execute since we timed out."); },
+                    (ar, state) => { Assert.Fail("This callback should never execute since we timed out."); },
                     null,
                     null, 0);
 

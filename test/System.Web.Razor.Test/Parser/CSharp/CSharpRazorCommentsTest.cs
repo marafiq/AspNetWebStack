@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 using System.Web.Razor.Parser;
@@ -57,8 +57,8 @@ namespace System.Web.Razor.Test.Parser.CSharp
         [Fact]
         public void RazorCommentInImplicitExpressionMethodCall()
         {
-            ParseDocumentTest("@foo(" + Environment.NewLine
-                            + "@**@" + Environment.NewLine,
+            ParseDocumentTest("@foo(" + "\r\n"
+                            + "@**@" + "\r\n",
                 new MarkupBlock(
                     Factory.EmptyHtml(),
                     new ExpressionBlock(
@@ -113,9 +113,9 @@ namespace System.Web.Razor.Test.Parser.CSharp
         [Fact]
         public void RazorCommentInVerbatimBlock()
         {
-            ParseDocumentTest("@{" + Environment.NewLine
-                            + "    <text" + Environment.NewLine
-                            + "    @**@" + Environment.NewLine
+            ParseDocumentTest("@{" + "\r\n"
+                            + "    <text" + "\r\n"
+                            + "    @**@" + "\r\n"
                             + "}",
                 new MarkupBlock(
                     Factory.EmptyHtml(),

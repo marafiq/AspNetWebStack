@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 using System.Web.Hosting;
@@ -34,7 +34,7 @@ namespace System.Web.WebPages
         // Default implementation to generate an HttpBrowserCapabilities object using the current HttpCapabilitiesProvider
         private static HttpBrowserCapabilitiesBase CreateOverriddenBrowser(string userAgent)
         {
-            HttpBrowserCapabilities overriddenBrowser = new HttpContext(new UserAgentWorkerRequest(userAgent)).Request.Browser;
+            HttpBrowserCapabilities overriddenBrowser = Net10BrowserCapabilities.FromUserAgent(userAgent);
             return new HttpBrowserCapabilitiesWrapper(overriddenBrowser);
         }
 

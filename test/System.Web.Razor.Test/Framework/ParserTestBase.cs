@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 //#define PARSER_TRACE
@@ -258,7 +258,7 @@ namespace System.Web.Razor.Test.Framework
                 }
                 else
                 {
-                    Assert.True(false, String.Format("\r\n{0}", collector.Message));
+                    Assert.Fail(String.Format("\r\n{0}", collector.Message));
                 }
             }
         }

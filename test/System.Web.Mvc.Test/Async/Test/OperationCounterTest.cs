@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 using Microsoft.TestCommon;
@@ -18,11 +18,11 @@ namespace System.Web.Mvc.Async.Test
             {
                 if (premature)
                 {
-                    Assert.True(false, "Event fired too early!");
+                    Assert.Fail("Event fired too early!");
                 }
                 if (eventFired)
                 {
-                    Assert.True(false, "Event fired multiple times.");
+                    Assert.Fail("Event fired multiple times.");
                 }
 
                 Assert.Equal(ops, sender);

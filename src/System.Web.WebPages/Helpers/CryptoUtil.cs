@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 using System.Collections.Generic;
@@ -43,7 +43,7 @@ namespace System.Web.Helpers
                     }
                     bw.Flush();
 
-                    using (SHA256Cng sha256 = new SHA256Cng())
+                    using (SHA256 sha256 = SHA256.Create())
                     {
                         byte[] retVal = sha256.ComputeHash(ms.GetBuffer(), 0, checked((int)ms.Length));
                         return retVal;

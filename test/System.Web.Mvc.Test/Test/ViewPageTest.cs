@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 using System.IO;
@@ -94,7 +94,7 @@ namespace System.Web.Mvc.Test
         {
             // Arrange
             ViewPageWithNoProcessRequest viewPage = new ViewPageWithNoProcessRequest();
-            TextWriter writer = new StringWriter();
+            TextWriter writer = new StringWriter() { NewLine = "\r\n" };
 
             Mock<ViewContext> mockViewContext = new Mock<ViewContext>();
             mockViewContext.Setup(c => c.Writer).Returns(writer);
@@ -123,7 +123,7 @@ namespace System.Web.Mvc.Test
         {
             // Arrange
             Mock<ViewContext> mockViewContext = new Mock<ViewContext>();
-            mockViewContext.Setup(c => c.Writer).Returns(new StringWriter());
+            mockViewContext.Setup(c => c.Writer).Returns(new StringWriter() { NewLine = "\r\n" });
             mockViewContext.Setup(c => c.HttpContext.Response.Output).Returns(TextWriter.Null);
             mockViewContext.Setup(c => c.HttpContext.Server).Returns(new Mock<HttpServerUtilityBase>().Object);
 

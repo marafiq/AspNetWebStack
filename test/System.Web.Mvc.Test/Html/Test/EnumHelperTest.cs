@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 using System.Collections.Generic;
@@ -325,7 +325,7 @@ namespace System.Web.Mvc.Html.Test
                 paramName: "value",
                 exceptionMessage: "Invalid value parameter type " +
                 "'System.Web.Mvc.Html.Test.EnumHelperTest+EnumWithDisplay'. Must match type parameter " +
-                "'System.Web.Mvc.Html.Test.EnumHelperTest+EnumWithDuplicates'." + Environment.NewLine +
+                "'System.Web.Mvc.Html.Test.EnumHelperTest+EnumWithDuplicates'." + "\r\n" +
                 "Parameter name: value");
         }
 
@@ -340,7 +340,7 @@ namespace System.Web.Mvc.Html.Test
             Assert.ThrowsArgument(() => EnumHelper.GetSelectList(metadata, EnumWithDisplay.Two), paramName: "value",
                 exceptionMessage: "Invalid value parameter type " +
                 "'System.Web.Mvc.Html.Test.EnumHelperTest+EnumWithDisplay'. Must match type parameter " +
-                "'System.Web.Mvc.Html.Test.EnumHelperTest+EnumWithDuplicates'." + Environment.NewLine +
+                "'System.Web.Mvc.Html.Test.EnumHelperTest+EnumWithDuplicates'." + "\r\n" +
                 "Parameter name: value");
         }
 

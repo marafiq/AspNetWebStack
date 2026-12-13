@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 using System.Threading;
@@ -140,7 +140,7 @@ namespace System.Web.Razor.Test.Editor
                     string generatedCode = capturedArgs.GeneratorResults.GeneratedCode.GenerateCode<CSharpCodeProvider>();
 
                     Assert.Equal(
-                        SimpleCSHTMLDocumentGenerated.ReadAllText(),
+                        MiscUtils.StripRuntimeVersion(SimpleCSHTMLDocumentGenerated.ReadAllText()),
                         MiscUtils.StripRuntimeVersion(generatedCode));
                 }
             }

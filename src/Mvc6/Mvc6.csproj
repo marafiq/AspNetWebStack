@@ -1,0 +1,67 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The Mvc6 package: runs an MVC 5 application on .NET 10 and brings MVC 5.3, Web Pages, Razor, the helpers and System.Web with it.
+       An app references this one package, targets net10.0 and builds as an Exe. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>preview</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>Mvc6.Hosting</AssemblyName>
+    <RootNamespace>Mvc6.Hosting</RootNamespace>
+    <PackageId>Mvc6</PackageId>
+    <NoWarn>$(NoWarn);CS0618;NU5100</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <Using Include="Microsoft.AspNetCore.Builder" />
+    <Using Include="Microsoft.AspNetCore.Hosting" />
+    <Using Include="Microsoft.AspNetCore.Http" />
+    <Using Include="Microsoft.Extensions.DependencyInjection" />
+    <Using Include="Microsoft.Extensions.Hosting" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../adapters/CoreServices/Microsoft.AspNetCore.SystemWebAdapters.CoreServices.csproj" />
+    <ProjectReference Include="../System.Web/System.Web.csproj" />
+    <ProjectReference Include="../System.Net.Http.WebRequest/System.Net.Http.WebRequest.csproj" />
+    <ProjectReference Include="../System.Web.Extensions/System.Web.Extensions.csproj" />
+    <ProjectReference Include="../Microsoft.Web.Infrastructure/Microsoft.Web.Infrastructure.csproj" />
+    <ProjectReference Include="../System.Web.ApplicationServices/System.Web.ApplicationServices.csproj" />
+    <ProjectReference Include="../System.Web.Mvc/System.Web.Mvc.csproj" />
+    <ProjectReference Include="../System.Web.Helpers/System.Web.Helpers.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Mono.Cecil" Version="0.11.6" />
+    <PackageReference Include="System.Data.SqlClient" Version="4.9.1" />
+    <PackageReference Include="System.Security.Permissions" Version="11.0.1" />
+    <PackageReference Include="System.Runtime.Serialization.Formatters" Version="10.0.16" />
+    <!-- Targets of .NET 10's own System.dll, System.Core.dll, System.Data.dll, ... facades that the shared framework leaves out. -->
+    <PackageReference Include="System.Diagnostics.PerformanceCounter" Version="11.0.1" />
+    <PackageReference Include="System.Data.Odbc" Version="11.0.1" />
+    <PackageReference Include="System.Data.OleDb" Version="11.0.1" />
+    <PackageReference Include="System.IO.Ports" Version="11.0.1" />
+    <PackageReference Include="System.Runtime.Serialization.Schema" Version="11.0.1" />
+    <PackageReference Include="System.ServiceModel.Syndication" Version="11.0.1" />
+    <PackageReference Include="System.ServiceProcess.ServiceController" Version="11.0.1" />
+    <PackageReference Include="System.IO.Packaging" Version="11.0.1" />
+  </ItemGroup>
+  <!-- What an app build gets from the package: the entry point, the publish content, the System.Web facade swap, and the rewrite of
+       .NET Framework libraries that call members .NET 10 removed. -->
+  <ItemGroup>
+    <None Include="build/Mvc6.targets" Pack="true" PackagePath="buildTransitive/Mvc6.targets;build/Mvc6.targets" />
+    <None Include="build/Mvc6.props" Pack="true" PackagePath="buildTransitive/Mvc6.props;build/Mvc6.props" />
+    <None Include="build/Mvc6EntryPoint.cs" Pack="true" PackagePath="buildTransitive/Mvc6EntryPoint.cs;build/Mvc6EntryPoint.cs" />
+  </ItemGroup>
+  <!-- The build-time rewriter goes into the package under tools/rewrite. -->
+  <Target Name="Mvc6PackRewriter" BeforeTargets="_GetPackageFiles">
+    <RemoveDir Directories="$(MSBuildProjectDirectory)/obj/rewrite-publish" />
+    <MSBuild Projects="../Mvc6.Rewrite/Mvc6.Rewrite.csproj" Targets="Restore" Properties="Configuration=$(Configuration)" />
+    <MSBuild Projects="../Mvc6.Rewrite/Mvc6.Rewrite.csproj" Targets="Publish" Properties="Configuration=$(Configuration);PublishDir=$(MSBuildProjectDirectory)/obj/rewrite-publish/;NoBuild=false" />
+    <ItemGroup>
+      <_Mvc6RewriterFile Include="$(MSBuildProjectDirectory)/obj/rewrite-publish/**/*">
+        <Pack>true</Pack>
+        <PackagePath>tools/rewrite/%(RecursiveDir)</PackagePath>
+      </_Mvc6RewriterFile>
+      <None Include="@(_Mvc6RewriterFile)" />
+    </ItemGroup>
+  </Target>
+</Project>

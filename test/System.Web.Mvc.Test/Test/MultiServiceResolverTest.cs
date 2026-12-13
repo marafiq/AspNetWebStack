@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 using System.Collections.Generic;
@@ -53,7 +53,7 @@ namespace System.Web.Mvc.Test
                 () => MultiServiceResolver.GetCombined<TestProvider>(null, resolver.Object));
             Assert.Equal(
                 "IDependencyResolver.GetServices(System.Web.Mvc.Test.MultiServiceResolverTest+TestProvider) invocation failed with mock behavior Strict." +
-                Environment.NewLine +
+                "\r\n" +
                 "All invocations on the mock must have a corresponding setup.",
                 ex.Message,
                 ignoreLineEndingDifferences: true);

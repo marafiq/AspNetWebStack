@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 using System.Collections.Generic;
@@ -32,10 +32,10 @@ namespace System.Web.WebPages.Test
 
             // Assert
             Assert.Equal(
-                "<select id=\"foo\" name=\"foo\">" + Environment.NewLine
-              + "<option value=\"A\">Alpha</option>" + Environment.NewLine
-              + "<option value=\"B\">Bravo</option>" + Environment.NewLine
-              + "<option value=\"C\">Charlie</option>" + Environment.NewLine
+                "<select id=\"foo\" name=\"foo\">" + "\r\n"
+              + "<option value=\"A\">Alpha</option>" + "\r\n"
+              + "<option value=\"B\">Bravo</option>" + "\r\n"
+              + "<option value=\"C\">Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -51,11 +51,11 @@ namespace System.Web.WebPages.Test
 
             // Assert
             Assert.Equal(
-                "<select id=\"foo\" name=\"foo\">" + Environment.NewLine
-              + "<option value=\"\">select-one</option>" + Environment.NewLine
-              + "<option value=\"A\">Alpha</option>" + Environment.NewLine
-              + "<option value=\"B\">Bravo</option>" + Environment.NewLine
-              + "<option value=\"C\">Charlie</option>" + Environment.NewLine
+                "<select id=\"foo\" name=\"foo\">" + "\r\n"
+              + "<option value=\"\">select-one</option>" + "\r\n"
+              + "<option value=\"A\">Alpha</option>" + "\r\n"
+              + "<option value=\"B\">Bravo</option>" + "\r\n"
+              + "<option value=\"C\">Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -71,10 +71,10 @@ namespace System.Web.WebPages.Test
 
             // Assert
             Assert.Equal(
-                "<select attr=\"attr-val\" attr2=\"attr-val2\" id=\"foo\" name=\"foo\">" + Environment.NewLine
-              + "<option value=\"A\">Alpha</option>" + Environment.NewLine
-              + "<option value=\"B\">Bravo</option>" + Environment.NewLine
-              + "<option value=\"C\">Charlie</option>" + Environment.NewLine
+                "<select attr=\"attr-val\" attr2=\"attr-val2\" id=\"foo\" name=\"foo\">" + "\r\n"
+              + "<option value=\"A\">Alpha</option>" + "\r\n"
+              + "<option value=\"B\">Bravo</option>" + "\r\n"
+              + "<option value=\"C\">Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -90,10 +90,10 @@ namespace System.Web.WebPages.Test
 
             // Assert
             Assert.Equal(
-                "<select attr=\"attr-val\" id=\"foo\" name=\"foo\">" + Environment.NewLine
-              + "<option value=\"A\">Alpha</option>" + Environment.NewLine
-              + "<option selected=\"selected\" value=\"B\">Bravo</option>" + Environment.NewLine
-              + "<option value=\"C\">Charlie</option>" + Environment.NewLine
+                "<select attr=\"attr-val\" id=\"foo\" name=\"foo\">" + "\r\n"
+              + "<option value=\"A\">Alpha</option>" + "\r\n"
+              + "<option selected=\"selected\" value=\"B\">Bravo</option>" + "\r\n"
+              + "<option value=\"C\">Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -111,10 +111,10 @@ namespace System.Web.WebPages.Test
 
             // Assert
             Assert.Equal(
-                "<select attr=\"attr-val\" id=\"foo\" name=\"foo\">" + Environment.NewLine
-              + "<option value=\"A\">Alpha</option>" + Environment.NewLine
-              + "<option value=\"B\">Bravo</option>" + Environment.NewLine
-              + "<option selected=\"selected\" value=\"C\">Charlie</option>" + Environment.NewLine
+                "<select attr=\"attr-val\" id=\"foo\" name=\"foo\">" + "\r\n"
+              + "<option value=\"A\">Alpha</option>" + "\r\n"
+              + "<option value=\"B\">Bravo</option>" + "\r\n"
+              + "<option selected=\"selected\" value=\"C\">Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -132,10 +132,10 @@ namespace System.Web.WebPages.Test
 
             // Assert
             Assert.Equal(
-                "<select attr=\"attr-val\" id=\"foo\" name=\"foo\">" + Environment.NewLine
-              + "<option value=\"A\">Alpha</option>" + Environment.NewLine
-              + "<option selected=\"selected\" value=\"B\">Bravo</option>" + Environment.NewLine
-              + "<option value=\"C\">Charlie</option>" + Environment.NewLine
+                "<select attr=\"attr-val\" id=\"foo\" name=\"foo\">" + "\r\n"
+              + "<option value=\"A\">Alpha</option>" + "\r\n"
+              + "<option selected=\"selected\" value=\"B\">Bravo</option>" + "\r\n"
+              + "<option value=\"C\">Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -153,10 +153,10 @@ namespace System.Web.WebPages.Test
 
             // Assert
             Assert.Equal(
-                "<select attr=\"attr-val\" id=\"foo\" name=\"foo\">" + Environment.NewLine
-              + "<option value=\"A\">Alpha</option>" + Environment.NewLine
-              + "<option value=\"B\">Bravo</option>" + Environment.NewLine
-              + "<option value=\"C\">Charlie</option>" + Environment.NewLine
+                "<select attr=\"attr-val\" id=\"foo\" name=\"foo\">" + "\r\n"
+              + "<option value=\"A\">Alpha</option>" + "\r\n"
+              + "<option value=\"B\">Bravo</option>" + "\r\n"
+              + "<option value=\"C\">Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -172,10 +172,10 @@ namespace System.Web.WebPages.Test
 
             // Assert
             Assert.Equal(
-                "<select attr=\"attr-val\" id=\"foo\" name=\"foo\">" + Environment.NewLine
-              + "<option value=\"A\">Alpha</option>" + Environment.NewLine
-              + "<option value=\"B\">Bravo</option>" + Environment.NewLine
-              + "<option value=\"C\">Charlie</option>" + Environment.NewLine
+                "<select attr=\"attr-val\" id=\"foo\" name=\"foo\">" + "\r\n"
+              + "<option value=\"A\">Alpha</option>" + "\r\n"
+              + "<option value=\"B\">Bravo</option>" + "\r\n"
+              + "<option value=\"C\">Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -193,10 +193,10 @@ namespace System.Web.WebPages.Test
 
             // Assert
             Assert.Equal(
-                "<select class=\"input-validation-error\" id=\"foo\" name=\"foo\">" + Environment.NewLine
-              + "<option value=\"A\">Alpha</option>" + Environment.NewLine
-              + "<option value=\"B\">Bravo</option>" + Environment.NewLine
-              + "<option value=\"C\">Charlie</option>" + Environment.NewLine
+                "<select class=\"input-validation-error\" id=\"foo\" name=\"foo\">" + "\r\n"
+              + "<option value=\"A\">Alpha</option>" + "\r\n"
+              + "<option value=\"B\">Bravo</option>" + "\r\n"
+              + "<option value=\"C\">Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -214,10 +214,10 @@ namespace System.Web.WebPages.Test
 
             // Assert
             Assert.Equal(
-                "<select class=\"input-validation-error my-class\" id=\"foo\" name=\"foo\">" + Environment.NewLine
-              + "<option value=\"A\">Alpha</option>" + Environment.NewLine
-              + "<option value=\"B\">Bravo</option>" + Environment.NewLine
-              + "<option value=\"C\">Charlie</option>" + Environment.NewLine
+                "<select class=\"input-validation-error my-class\" id=\"foo\" name=\"foo\">" + "\r\n"
+              + "<option value=\"A\">Alpha</option>" + "\r\n"
+              + "<option value=\"B\">Bravo</option>" + "\r\n"
+              + "<option value=\"C\">Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -235,10 +235,10 @@ namespace System.Web.WebPages.Test
 
             // Assert
             Assert.Equal(
-                "<select class=\"input-validation-error my-class\" id=\"foo\" name=\"foo\">" + Environment.NewLine
-              + "<option value=\"A\">Alpha</option>" + Environment.NewLine
-              + "<option value=\"B\">Bravo</option>" + Environment.NewLine
-              + "<option value=\"C\">Charlie</option>" + Environment.NewLine
+                "<select class=\"input-validation-error my-class\" id=\"foo\" name=\"foo\">" + "\r\n"
+              + "<option value=\"A\">Alpha</option>" + "\r\n"
+              + "<option value=\"B\">Bravo</option>" + "\r\n"
+              + "<option value=\"C\">Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -254,11 +254,11 @@ namespace System.Web.WebPages.Test
 
             // Assert
             Assert.Equal(
-                "<select class=\"my-class\" id=\"foo\" name=\"foo\">" + Environment.NewLine
-              + "<option value=\"\">Select One</option>" + Environment.NewLine
-              + "<option value=\"A\">Alpha</option>" + Environment.NewLine
-              + "<option value=\"B\">Bravo</option>" + Environment.NewLine
-              + "<option value=\"C\">Charlie</option>" + Environment.NewLine
+                "<select class=\"my-class\" id=\"foo\" name=\"foo\">" + "\r\n"
+              + "<option value=\"\">Select One</option>" + "\r\n"
+              + "<option value=\"A\">Alpha</option>" + "\r\n"
+              + "<option value=\"B\">Bravo</option>" + "\r\n"
+              + "<option value=\"C\">Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -274,11 +274,11 @@ namespace System.Web.WebPages.Test
 
             // Assert
             Assert.Equal(
-                "<select id=\"foo_bar\" name=\"foo.bar\">" + Environment.NewLine
-              + "<option value=\"\">Select One</option>" + Environment.NewLine
-              + "<option value=\"A\">Alpha</option>" + Environment.NewLine
-              + "<option value=\"B\">Bravo</option>" + Environment.NewLine
-              + "<option value=\"C\">Charlie</option>" + Environment.NewLine
+                "<select id=\"foo_bar\" name=\"foo.bar\">" + "\r\n"
+              + "<option value=\"\">Select One</option>" + "\r\n"
+              + "<option value=\"A\">Alpha</option>" + "\r\n"
+              + "<option value=\"B\">Bravo</option>" + "\r\n"
+              + "<option value=\"C\">Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -299,10 +299,10 @@ namespace System.Web.WebPages.Test
 
             // Assert
             Assert.Equal(
-                "<select data-some-val=\"5\" data-val=\"true\" data-val-length=\"Name cannot exceed 30 characters\" data-val-length-max=\"30\" data-val-required=\"Please specify a valid Name.\" id=\"name\" name=\"name\">" + Environment.NewLine
-              + "<option value=\"A\">Alpha</option>" + Environment.NewLine
-              + "<option value=\"B\">Bravo</option>" + Environment.NewLine
-              + "<option value=\"C\">Charlie</option>" + Environment.NewLine
+                "<select data-some-val=\"5\" data-val=\"true\" data-val-length=\"Name cannot exceed 30 characters\" data-val-length-max=\"30\" data-val-required=\"Please specify a valid Name.\" id=\"name\" name=\"name\">" + "\r\n"
+              + "<option value=\"A\">Alpha</option>" + "\r\n"
+              + "<option value=\"B\">Bravo</option>" + "\r\n"
+              + "<option value=\"C\">Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToString());
         }
@@ -343,10 +343,10 @@ namespace System.Web.WebPages.Test
 
             // Assert
             Assert.Equal(
-                "<select id=\"foo\" name=\"foo\">" + Environment.NewLine
-              + "<option value=\"A\">Alpha</option>" + Environment.NewLine
-              + "<option value=\"B\">Bravo</option>" + Environment.NewLine
-              + "<option value=\"C\">Charlie</option>" + Environment.NewLine
+                "<select id=\"foo\" name=\"foo\">" + "\r\n"
+              + "<option value=\"A\">Alpha</option>" + "\r\n"
+              + "<option value=\"B\">Bravo</option>" + "\r\n"
+              + "<option value=\"C\">Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -362,11 +362,11 @@ namespace System.Web.WebPages.Test
 
             // Assert
             Assert.Equal(
-                "<select id=\"foo\" name=\"foo\">" + Environment.NewLine
-              + "<option value=\"\">select-one</option>" + Environment.NewLine
-              + "<option value=\"A\">Alpha</option>" + Environment.NewLine
-              + "<option value=\"B\">Bravo</option>" + Environment.NewLine
-              + "<option value=\"C\">Charlie</option>" + Environment.NewLine
+                "<select id=\"foo\" name=\"foo\">" + "\r\n"
+              + "<option value=\"\">select-one</option>" + "\r\n"
+              + "<option value=\"A\">Alpha</option>" + "\r\n"
+              + "<option value=\"B\">Bravo</option>" + "\r\n"
+              + "<option value=\"C\">Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -382,10 +382,10 @@ namespace System.Web.WebPages.Test
 
             // Assert
             Assert.Equal(
-                "<select attr=\"attr-val\" attr2=\"attr-val2\" id=\"foo\" name=\"foo\">" + Environment.NewLine
-              + "<option value=\"A\">Alpha</option>" + Environment.NewLine
-              + "<option value=\"B\">Bravo</option>" + Environment.NewLine
-              + "<option value=\"C\">Charlie</option>" + Environment.NewLine
+                "<select attr=\"attr-val\" attr2=\"attr-val2\" id=\"foo\" name=\"foo\">" + "\r\n"
+              + "<option value=\"A\">Alpha</option>" + "\r\n"
+              + "<option value=\"B\">Bravo</option>" + "\r\n"
+              + "<option value=\"C\">Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -401,10 +401,10 @@ namespace System.Web.WebPages.Test
 
             // Assert
             Assert.Equal(
-                "<select attr=\"attr-val\" id=\"foo\" name=\"foo\">" + Environment.NewLine
-              + "<option value=\"A\">Alpha</option>" + Environment.NewLine
-              + "<option selected=\"selected\" value=\"B\">Bravo</option>" + Environment.NewLine
-              + "<option value=\"C\">Charlie</option>" + Environment.NewLine
+                "<select attr=\"attr-val\" id=\"foo\" name=\"foo\">" + "\r\n"
+              + "<option value=\"A\">Alpha</option>" + "\r\n"
+              + "<option selected=\"selected\" value=\"B\">Bravo</option>" + "\r\n"
+              + "<option value=\"C\">Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -422,10 +422,10 @@ namespace System.Web.WebPages.Test
 
             // Assert
             Assert.Equal(
-                "<select attr=\"attr-val\" id=\"foo\" name=\"foo\">" + Environment.NewLine
-              + "<option value=\"A\">Alpha</option>" + Environment.NewLine
-              + "<option value=\"B\">Bravo</option>" + Environment.NewLine
-              + "<option selected=\"selected\" value=\"C\">Charlie</option>" + Environment.NewLine
+                "<select attr=\"attr-val\" id=\"foo\" name=\"foo\">" + "\r\n"
+              + "<option value=\"A\">Alpha</option>" + "\r\n"
+              + "<option value=\"B\">Bravo</option>" + "\r\n"
+              + "<option selected=\"selected\" value=\"C\">Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -441,10 +441,10 @@ namespace System.Web.WebPages.Test
 
             // Assert
             Assert.Equal(
-                "<select attr=\"attr-val\" id=\"foo\" name=\"foo\">" + Environment.NewLine
-              + "<option value=\"A\">Alpha</option>" + Environment.NewLine
-              + "<option selected=\"selected\" value=\"B\">Bravo</option>" + Environment.NewLine
-              + "<option value=\"C\">Charlie</option>" + Environment.NewLine
+                "<select attr=\"attr-val\" id=\"foo\" name=\"foo\">" + "\r\n"
+              + "<option value=\"A\">Alpha</option>" + "\r\n"
+              + "<option selected=\"selected\" value=\"B\">Bravo</option>" + "\r\n"
+              + "<option value=\"C\">Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -460,10 +460,10 @@ namespace System.Web.WebPages.Test
 
             // Assert
             Assert.Equal(
-                "<select id=\"foo\" multiple=\"multiple\" name=\"foo\" size=\"4\">" + Environment.NewLine
-              + "<option value=\"A\">Alpha</option>" + Environment.NewLine
-              + "<option selected=\"selected\" value=\"B\">Bravo</option>" + Environment.NewLine
-              + "<option selected=\"selected\" value=\"C\">Charlie</option>" + Environment.NewLine
+                "<select id=\"foo\" multiple=\"multiple\" name=\"foo\" size=\"4\">" + "\r\n"
+              + "<option value=\"A\">Alpha</option>" + "\r\n"
+              + "<option selected=\"selected\" value=\"B\">Bravo</option>" + "\r\n"
+              + "<option selected=\"selected\" value=\"C\">Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -481,10 +481,10 @@ namespace System.Web.WebPages.Test
 
             // Assert
             Assert.Equal(
-                "<select attr=\"attr-val\" id=\"foo\" name=\"foo\">" + Environment.NewLine
-              + "<option selected=\"selected\" value=\"A\">Alpha</option>" + Environment.NewLine
-              + "<option value=\"B\">Bravo</option>" + Environment.NewLine
-              + "<option value=\"C\">Charlie</option>" + Environment.NewLine
+                "<select attr=\"attr-val\" id=\"foo\" name=\"foo\">" + "\r\n"
+              + "<option selected=\"selected\" value=\"A\">Alpha</option>" + "\r\n"
+              + "<option value=\"B\">Bravo</option>" + "\r\n"
+              + "<option value=\"C\">Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -504,10 +504,10 @@ namespace System.Web.WebPages.Test
 
             // Assert
             Assert.Equal(
-                "<select attr=\"attr-val\" id=\"foo\" name=\"foo\">" + Environment.NewLine
-              + "<option value=\"A\">Alpha</option>" + Environment.NewLine
-              + "<option selected=\"selected\" value=\"B\">Bravo</option>" + Environment.NewLine
-              + "<option value=\"C\">Charlie</option>" + Environment.NewLine
+                "<select attr=\"attr-val\" id=\"foo\" name=\"foo\">" + "\r\n"
+              + "<option value=\"A\">Alpha</option>" + "\r\n"
+              + "<option selected=\"selected\" value=\"B\">Bravo</option>" + "\r\n"
+              + "<option value=\"C\">Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -525,10 +525,10 @@ namespace System.Web.WebPages.Test
 
             // Assert
             Assert.Equal(
-                "<select id=\"foo\" multiple=\"multiple\" name=\"foo\" size=\"4\">" + Environment.NewLine
-              + "<option selected=\"selected\" value=\"A\">Alpha</option>" + Environment.NewLine
-              + "<option value=\"B\">Bravo</option>" + Environment.NewLine
-              + "<option selected=\"selected\" value=\"C\">Charlie</option>" + Environment.NewLine
+                "<select id=\"foo\" multiple=\"multiple\" name=\"foo\" size=\"4\">" + "\r\n"
+              + "<option selected=\"selected\" value=\"A\">Alpha</option>" + "\r\n"
+              + "<option value=\"B\">Bravo</option>" + "\r\n"
+              + "<option selected=\"selected\" value=\"C\">Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -544,10 +544,10 @@ namespace System.Web.WebPages.Test
 
             // Assert
             Assert.Equal(
-                "<select id=\"foo\" multiple=\"multiple\" name=\"foo\" size=\"4\">" + Environment.NewLine
-              + "<option selected=\"selected\" value=\"A\">Alpha</option>" + Environment.NewLine
-              + "<option value=\"B\">Bravo</option>" + Environment.NewLine
-              + "<option selected=\"selected\" value=\"C\">Charlie</option>" + Environment.NewLine
+                "<select id=\"foo\" multiple=\"multiple\" name=\"foo\" size=\"4\">" + "\r\n"
+              + "<option selected=\"selected\" value=\"A\">Alpha</option>" + "\r\n"
+              + "<option value=\"B\">Bravo</option>" + "\r\n"
+              + "<option selected=\"selected\" value=\"C\">Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -565,10 +565,10 @@ namespace System.Web.WebPages.Test
 
             // Assert
             Assert.Equal(
-                "<select id=\"foo\" multiple=\"multiple\" name=\"foo\" size=\"4\">" + Environment.NewLine
-              + "<option selected=\"selected\" value=\"A\">Alpha</option>" + Environment.NewLine
-              + "<option selected=\"selected\" value=\"B\">Bravo</option>" + Environment.NewLine
-              + "<option selected=\"selected\" value=\"C\">Charlie</option>" + Environment.NewLine
+                "<select id=\"foo\" multiple=\"multiple\" name=\"foo\" size=\"4\">" + "\r\n"
+              + "<option selected=\"selected\" value=\"A\">Alpha</option>" + "\r\n"
+              + "<option selected=\"selected\" value=\"B\">Bravo</option>" + "\r\n"
+              + "<option selected=\"selected\" value=\"C\">Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -587,10 +587,10 @@ namespace System.Web.WebPages.Test
 
             // Assert
             Assert.Equal(
-                "<select attr=\"attr-val\" id=\"foo\" name=\"foo\">" + Environment.NewLine
-              + "<option value=\"A\">Alpha</option>" + Environment.NewLine
-              + "<option selected=\"selected\" value=\"B\">Bravo</option>" + Environment.NewLine
-              + "<option value=\"C\">Charlie</option>" + Environment.NewLine
+                "<select attr=\"attr-val\" id=\"foo\" name=\"foo\">" + "\r\n"
+              + "<option value=\"A\">Alpha</option>" + "\r\n"
+              + "<option selected=\"selected\" value=\"B\">Bravo</option>" + "\r\n"
+              + "<option value=\"C\">Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -609,11 +609,11 @@ namespace System.Web.WebPages.Test
 
             // Assert
             Assert.Equal(
-                "<select id=\"foo_bar\" name=\"foo.bar\">" + Environment.NewLine
-              + "<option value=\"\">Select One</option>" + Environment.NewLine
-              + "<option value=\"A\">Alpha</option>" + Environment.NewLine
-              + "<option value=\"B\">Bravo</option>" + Environment.NewLine
-              + "<option value=\"C\">Charlie</option>" + Environment.NewLine
+                "<select id=\"foo_bar\" name=\"foo.bar\">" + "\r\n"
+              + "<option value=\"\">Select One</option>" + "\r\n"
+              + "<option value=\"A\">Alpha</option>" + "\r\n"
+              + "<option value=\"B\">Bravo</option>" + "\r\n"
+              + "<option value=\"C\">Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -631,10 +631,10 @@ namespace System.Web.WebPages.Test
 
             // Assert
             Assert.Equal(
-                "<select attr=\"attr-val\" id=\"foo\" name=\"foo\">" + Environment.NewLine
-              + "<option value=\"A\">Alpha</option>" + Environment.NewLine
-              + "<option value=\"B\">Bravo</option>" + Environment.NewLine
-              + "<option value=\"C\">Charlie</option>" + Environment.NewLine
+                "<select attr=\"attr-val\" id=\"foo\" name=\"foo\">" + "\r\n"
+              + "<option value=\"A\">Alpha</option>" + "\r\n"
+              + "<option value=\"B\">Bravo</option>" + "\r\n"
+              + "<option value=\"C\">Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -650,10 +650,10 @@ namespace System.Web.WebPages.Test
 
             // Assert
             Assert.Equal(
-                "<select attr=\"attr-val\" id=\"foo\" name=\"foo\">" + Environment.NewLine
-              + "<option value=\"A\">Alpha</option>" + Environment.NewLine
-              + "<option value=\"B\">Bravo</option>" + Environment.NewLine
-              + "<option value=\"C\">Charlie</option>" + Environment.NewLine
+                "<select attr=\"attr-val\" id=\"foo\" name=\"foo\">" + "\r\n"
+              + "<option value=\"A\">Alpha</option>" + "\r\n"
+              + "<option value=\"B\">Bravo</option>" + "\r\n"
+              + "<option value=\"C\">Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -671,10 +671,10 @@ namespace System.Web.WebPages.Test
 
             // Assert
             Assert.Equal(
-                "<select class=\"input-validation-error\" id=\"foo\" name=\"foo\">" + Environment.NewLine
-              + "<option value=\"A\">Alpha</option>" + Environment.NewLine
-              + "<option value=\"B\">Bravo</option>" + Environment.NewLine
-              + "<option value=\"C\">Charlie</option>" + Environment.NewLine
+                "<select class=\"input-validation-error\" id=\"foo\" name=\"foo\">" + "\r\n"
+              + "<option value=\"A\">Alpha</option>" + "\r\n"
+              + "<option value=\"B\">Bravo</option>" + "\r\n"
+              + "<option value=\"C\">Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -692,10 +692,10 @@ namespace System.Web.WebPages.Test
 
             // Assert
             Assert.Equal(
-                "<select class=\"input-validation-error my-class\" id=\"foo\" name=\"foo\">" + Environment.NewLine
-              + "<option value=\"A\">Alpha</option>" + Environment.NewLine
-              + "<option value=\"B\">Bravo</option>" + Environment.NewLine
-              + "<option value=\"C\">Charlie</option>" + Environment.NewLine
+                "<select class=\"input-validation-error my-class\" id=\"foo\" name=\"foo\">" + "\r\n"
+              + "<option value=\"A\">Alpha</option>" + "\r\n"
+              + "<option value=\"B\">Bravo</option>" + "\r\n"
+              + "<option value=\"C\">Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -713,10 +713,10 @@ namespace System.Web.WebPages.Test
 
             // Assert
             Assert.Equal(
-                "<select class=\"input-validation-error my-class\" id=\"foo\" name=\"foo\">" + Environment.NewLine
-              + "<option value=\"A\">Alpha</option>" + Environment.NewLine
-              + "<option value=\"B\">Bravo</option>" + Environment.NewLine
-              + "<option value=\"C\">Charlie</option>" + Environment.NewLine
+                "<select class=\"input-validation-error my-class\" id=\"foo\" name=\"foo\">" + "\r\n"
+              + "<option value=\"A\">Alpha</option>" + "\r\n"
+              + "<option value=\"B\">Bravo</option>" + "\r\n"
+              + "<option value=\"C\">Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -732,11 +732,11 @@ namespace System.Web.WebPages.Test
 
             // Assert
             Assert.Equal(
-                "<select class=\"my-class\" id=\"foo\" name=\"foo\">" + Environment.NewLine
-              + "<option value=\"\">Select One</option>" + Environment.NewLine
-              + "<option value=\"A\">Alpha</option>" + Environment.NewLine
-              + "<option value=\"B\">Bravo</option>" + Environment.NewLine
-              + "<option value=\"C\">Charlie</option>" + Environment.NewLine
+                "<select class=\"my-class\" id=\"foo\" name=\"foo\">" + "\r\n"
+              + "<option value=\"\">Select One</option>" + "\r\n"
+              + "<option value=\"A\">Alpha</option>" + "\r\n"
+              + "<option value=\"B\">Bravo</option>" + "\r\n"
+              + "<option value=\"C\">Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -752,11 +752,11 @@ namespace System.Web.WebPages.Test
 
             // Assert
             Assert.Equal(
-                "<select id=\"foo_bar\" name=\"foo.bar\">" + Environment.NewLine
-              + "<option value=\"\">Select One</option>" + Environment.NewLine
-              + "<option value=\"A\">Alpha</option>" + Environment.NewLine
-              + "<option value=\"B\">Bravo</option>" + Environment.NewLine
-              + "<option value=\"C\">Charlie</option>" + Environment.NewLine
+                "<select id=\"foo_bar\" name=\"foo.bar\">" + "\r\n"
+              + "<option value=\"\">Select One</option>" + "\r\n"
+              + "<option value=\"A\">Alpha</option>" + "\r\n"
+              + "<option value=\"B\">Bravo</option>" + "\r\n"
+              + "<option value=\"C\">Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -777,10 +777,10 @@ namespace System.Web.WebPages.Test
 
             // Assert
             Assert.Equal(
-                "<select data-some-val=\"5\" data-val=\"true\" data-val-length=\"Name cannot exceed 30 characters\" data-val-length-max=\"30\" data-val-required=\"Please specify a valid Name.\" id=\"name\" name=\"name\">" + Environment.NewLine
-              + "<option value=\"A\">Alpha</option>" + Environment.NewLine
-              + "<option value=\"B\">Bravo</option>" + Environment.NewLine
-              + "<option value=\"C\">Charlie</option>" + Environment.NewLine
+                "<select data-some-val=\"5\" data-val=\"true\" data-val-length=\"Name cannot exceed 30 characters\" data-val-length-max=\"30\" data-val-required=\"Please specify a valid Name.\" id=\"name\" name=\"name\">" + "\r\n"
+              + "<option value=\"A\">Alpha</option>" + "\r\n"
+              + "<option value=\"B\">Bravo</option>" + "\r\n"
+              + "<option value=\"C\">Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToString());
         }

@@ -29,7 +29,7 @@ namespace System.Web.WebPages
                     }
                     return path.Substring(current);
                 }
-                if (ch == Path.DirectorySeparatorChar || ch == Path.AltDirectorySeparatorChar)
+                if (ch == '\\' || ch == '/')
                 {
                     break;
                 }

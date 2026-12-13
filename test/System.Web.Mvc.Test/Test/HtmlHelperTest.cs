@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 using System.Collections.Generic;
@@ -379,8 +379,8 @@ namespace System.Web.Mvc.Test
             // Act & Assert
             Assert.Throws<InvalidOperationException>(
                 () => helper.RenderPartialInternal("partial-view", null /* viewData */, null /* model */, TextWriter.Null, engine.Object),
-                "The partial view 'partial-view' was not found or no view engine supports the searched locations. The following locations were searched:" + Environment.NewLine
-              + "location1" + Environment.NewLine
+                "The partial view 'partial-view' was not found or no view engine supports the searched locations. The following locations were searched:" + "\r\n"
+              + "location1" + "\r\n"
               + "location2");
 
             engine.Verify();
@@ -547,27 +547,27 @@ namespace System.Web.Mvc.Test
                 );
             Assert.Throws<ArgumentException>(
                 () => htmlHelper.HttpMethodOverride((HttpVerbs)10000),
-                "The specified HttpVerbs value is not supported. The supported values are Delete, Head, Put, Options, and Patch." + Environment.NewLine
+                "The specified HttpVerbs value is not supported. The supported values are Delete, Head, Put, Options, and Patch." + "\r\n"
               + "Parameter name: httpVerb"
                 );
             Assert.Throws<ArgumentException>(
                 () => htmlHelper.HttpMethodOverride(HttpVerbs.Get),
-                "The specified HttpVerbs value is not supported. The supported values are Delete, Head, Put, Options, and Patch." + Environment.NewLine
+                "The specified HttpVerbs value is not supported. The supported values are Delete, Head, Put, Options, and Patch." + "\r\n"
               + "Parameter name: httpVerb"
                 );
             Assert.Throws<ArgumentException>(
                 () => htmlHelper.HttpMethodOverride(HttpVerbs.Post),
-                "The specified HttpVerbs value is not supported. The supported values are Delete, Head, Put, Options, and Patch." + Environment.NewLine
+                "The specified HttpVerbs value is not supported. The supported values are Delete, Head, Put, Options, and Patch." + "\r\n"
               + "Parameter name: httpVerb"
                 );
             Assert.Throws<ArgumentException>(
                 () => htmlHelper.HttpMethodOverride("gEt"),
-                "The GET and POST HTTP methods are not supported." + Environment.NewLine
+                "The GET and POST HTTP methods are not supported." + "\r\n"
               + "Parameter name: httpMethod"
                 );
             Assert.Throws<ArgumentException>(
                 () => htmlHelper.HttpMethodOverride("pOsT"),
-                "The GET and POST HTTP methods are not supported." + Environment.NewLine
+                "The GET and POST HTTP methods are not supported." + "\r\n"
               + "Parameter name: httpMethod"
                 );
         }
@@ -1178,7 +1178,7 @@ namespace System.Web.Mvc.Test
                 mockViewContext.SetupGet(c => c.TempData).Returns(new TempDataDictionary());
                 mockViewContext.SetupGet(c => c.View).Returns(Mock.Of<IView>());
                 mockViewContext.Setup(c => c.ViewData).Returns(viewData);
-                mockViewContext.Setup(c => c.Writer).Returns(new StringWriter());
+                mockViewContext.Setup(c => c.Writer).Returns(new StringWriter() { NewLine = "\r\n" });
 
                 Mock<IViewDataContainer> container = new Mock<IViewDataContainer>();
                 container.Setup(c => c.ViewData).Returns(viewData);

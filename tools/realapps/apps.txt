@@ -1,0 +1,71 @@
+Apress_pro-asp.net-mvc-5-platform/Chapter 02/SimpleApp/SimpleApp
+Apress_pro-asp.net-mvc-5-platform/Chapter 03/SimpleApp/SimpleApp
+Apress_pro-asp.net-mvc-5-platform/Chapter 04/SimpleApp/SimpleApp
+Apress_pro-asp.net-mvc-5-platform/Chapter 05/SimpleApp/SimpleApp
+Apress_pro-asp.net-mvc-5-platform/Chapter 06/RequestFlow/RequestFlow
+Apress_pro-asp.net-mvc-5-platform/Chapter 07/Mobile/Mobile
+Apress_pro-asp.net-mvc-5-platform/Chapter 08/Mobile/Mobile
+Apress_pro-asp.net-mvc-5-platform/Chapter 09/ConfigFiles/ConfigFiles
+Apress_pro-asp.net-mvc-5-platform/Chapter 10/StateData/StateData
+Apress_pro-asp.net-mvc-5-platform/Chapter 11/StateData/StateData
+Apress_pro-asp.net-mvc-5-platform/Chapter 12/ContentCache/ContentCache
+Apress_pro-asp.net-mvc-5-platform/Chapter 13/Users/Users
+Apress_pro-asp.net-mvc-5-platform/Chapter 14/Users/Users
+Apress_pro-asp.net-mvc-5-platform/Chapter 15/Users/Users
+Apress_pro-asp.net-mvc-5/Chapter 02/PartyInvites/PartyInvites
+Apress_pro-asp.net-mvc-5/Chapter 03/TestingDemo/TestingDemo
+Apress_pro-asp.net-mvc-5/Chapter 04/LanguageFeatures/LanguageFeatures
+Apress_pro-asp.net-mvc-5/Chapter 05/Razor/Razor
+Apress_pro-asp.net-mvc-5/Chapter 06/EssentialTools/EssentialTools
+Apress_pro-asp.net-mvc-5/Chapter 07/SportsStore/SportsStore.WebUI
+Apress_pro-asp.net-mvc-5/Chapter 08/SportsStore/SportsStore.WebUI
+Apress_pro-asp.net-mvc-5/Chapter 09/SportsStore/SportsStore.WebUI
+Apress_pro-asp.net-mvc-5/Chapter 10/SportsStore/SportsStore.WebUI
+Apress_pro-asp.net-mvc-5/Chapter 11/SportsStore/SportsStore.WebUI
+Apress_pro-asp.net-mvc-5/Chapter 12/SportsStore/SportsStore.WebUI
+Apress_pro-asp.net-mvc-5/Chapter 13/SportsStore/SportsStore.WebUI
+Apress_pro-asp.net-mvc-5/Chapter 14/DebuggingDemo/DebuggingDemo
+Apress_pro-asp.net-mvc-5/Chapter 14/ProjectTemplates/MyEmptyApplication
+Apress_pro-asp.net-mvc-5/Chapter 14/ProjectTemplates/MyMvcApplication
+Apress_pro-asp.net-mvc-5/Chapter 15/UrlsAndRoutes/UrlsAndRoutes
+Apress_pro-asp.net-mvc-5/Chapter 16/UrlsAndRoutes/UrlsAndRoutes
+Apress_pro-asp.net-mvc-5/Chapter 17/ControllersAndActions/ControllersAndActions
+Apress_pro-asp.net-mvc-5/Chapter 18/Filters/Filters
+Apress_pro-asp.net-mvc-5/Chapter 19/ControllerExtensibility/ControllerExtensibility
+Apress_pro-asp.net-mvc-5/Chapter 20/Views/Views
+Apress_pro-asp.net-mvc-5/Chapter 20/WorkingWithRazor/WorkingWithRazor
+Apress_pro-asp.net-mvc-5/Chapter 21/HelperMethods/HelperMethods
+Apress_pro-asp.net-mvc-5/Chapter 22/HelperMethods/HelperMethods
+Apress_pro-asp.net-mvc-5/Chapter 23/HelperMethods/HelperMethods
+Apress_pro-asp.net-mvc-5/Chapter 24/MvcModels/MvcModels
+Apress_pro-asp.net-mvc-5/Chapter 25/ModelValidation/ModelValidation
+Apress_pro-asp.net-mvc-5/Chapter 26/ClientFeatures/ClientFeatures
+Apress_pro-asp.net-mvc-5/Chapter 27/WebServices/WebServices
+aspnet_samples/samples/aspnet/Identity/ChangePK/PrimaryKeysConfigTest
+aspnet_samples/samples/aspnet/Identity/CustomMembershipSample/CustomMembershipSample
+aspnet_samples/samples/aspnet/Identity/Identity-PasswordPolicy/Identity-PasswordPolicy
+aspnet_samples/samples/aspnet/Identity/SQLMembership-Identity-OWIN/SQLMembership-Identity-OWIN
+aspnet_samples/samples/aspnet/Identity/SimpleMembershipMigration/SimpleMembershipMigration
+aspnet_samples/samples/aspnet/Identity/SimpleMembershipSchemeUpdateMigration/SimpleMembershipSchemeUpdateMigration
+aspnet_samples/samples/aspnet/Identity/SingleSignOutSample/SingleSignOutSample
+aspnet_samples/samples/aspnet/Identity/UnitTestAccountController/UnitTestAccountController
+aspnet_samples/samples/aspnet/Katana/AspNetRoutes
+aspnet_samples/samples/aspnet/MVC/AttributeRoutingSample/AttributeRoutingSample
+aspnet_samples/samples/aspnet/MVC/BasicAuthentication/BasicAuthentication
+aspnet_samples/samples/aspnet/MVC/EnumSample/EnumSample
+aspnet_samples/samples/aspnet/WebApi/ActionResults/ActionResults
+aspnet_samples/samples/aspnet/WebApi/BSONSample/BSONSample
+aspnet_samples/samples/aspnet/WebApi/BasicAuthentication/BasicAuthentication
+aspnet_samples/samples/aspnet/WebApi/BatchSample/BatchSample
+aspnet_samples/samples/aspnet/WebApi/ContentControllerSample/Net40/ContentController
+aspnet_samples/samples/aspnet/WebApi/ContentControllerSample/Net45/ContentController
+aspnet_samples/samples/aspnet/WebApi/CustomActionSelector/CustomActionSelector.Server
+aspnet_samples/samples/aspnet/WebApi/CustomMediaTypeFormatterSample/CustomMediaTypeFormatter
+aspnet_samples/samples/aspnet/WebApi/DeltaJsonDeserialization/DeltaJsonDeserialization.Server
+aspnet_samples/samples/aspnet/WebApi/Elmah/Elmah.Server
+aspnet_samples/samples/aspnet/WebApi/EntityFrameworkCodeFirstSample/TouristAttractions
+aspnet_samples/samples/aspnet/WebApi/HostedClientCertificateSample/Server
+aspnet_samples/samples/aspnet/WebApi/PushContentControllerSample/PushContentController
+aspnet_samples/samples/aspnet/WebApi/RouteConstraintsAndModelBindersSample/RouteConstraintsAndModelBindersSample.Server
+aspnet_samples/samples/aspnet/WebApi/RoutingConstraintsSample/RoutingConstraints.Server
+aspnet_samples/samples/aspnet/WebApi/WebApiAttributeRoutingSample/WebApiAttributeRoutingSample

@@ -52,7 +52,9 @@ namespace System.Web.Mvc.Routing.Constraints
 
                 float result;
                 string valueString = Convert.ToString(value, CultureInfo.InvariantCulture);
-                return Single.TryParse(valueString, NumberStyles.Float | NumberStyles.AllowThousands, CultureInfo.InvariantCulture, out result);
+                // .NET Core 3.0+ parses an out-of-range number as infinity; .NET Framework rejected it, so keep rejecting it.
+                return Single.TryParse(valueString, NumberStyles.Float | NumberStyles.AllowThousands, CultureInfo.InvariantCulture, out result) &&
+                    (!Single.IsInfinity(result) || valueString.IndexOf("Infinity", StringComparison.OrdinalIgnoreCase) >= 0);
             }
             return false;
         }

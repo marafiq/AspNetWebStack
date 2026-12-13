@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 using System.Collections.Generic;
@@ -126,11 +126,11 @@ namespace System.Web.WebPages.Test
 
             // Assert
             Assert.Equal(
-                "<div class=\"validation-summary-errors\" data-valmsg-summary=\"true\"><ul>" + Environment.NewLine
-              + "<li>foo error &lt;1&gt;</li>" + Environment.NewLine
-              + "<li>foo error &lt;2&gt;</li>" + Environment.NewLine
-              + "<li>bar error &lt;1&gt;</li>" + Environment.NewLine
-              + "<li>bar error &lt;2&gt;</li>" + Environment.NewLine
+                "<div class=\"validation-summary-errors\" data-valmsg-summary=\"true\"><ul>" + "\r\n"
+              + "<li>foo error &lt;1&gt;</li>" + "\r\n"
+              + "<li>foo error &lt;2&gt;</li>" + "\r\n"
+              + "<li>bar error &lt;1&gt;</li>" + "\r\n"
+              + "<li>bar error &lt;2&gt;</li>" + "\r\n"
               + "</ul></div>",
                 html.ToHtmlString());
         }
@@ -146,12 +146,12 @@ namespace System.Web.WebPages.Test
 
             // Assert
             Assert.Equal(
-                "<div class=\"validation-summary-errors\" data-valmsg-summary=\"true\"><span>test message</span>" + Environment.NewLine
-              + "<ul>" + Environment.NewLine
-              + "<li>foo error &lt;1&gt;</li>" + Environment.NewLine
-              + "<li>foo error &lt;2&gt;</li>" + Environment.NewLine
-              + "<li>bar error &lt;1&gt;</li>" + Environment.NewLine
-              + "<li>bar error &lt;2&gt;</li>" + Environment.NewLine
+                "<div class=\"validation-summary-errors\" data-valmsg-summary=\"true\"><span>test message</span>" + "\r\n"
+              + "<ul>" + "\r\n"
+              + "<li>foo error &lt;1&gt;</li>" + "\r\n"
+              + "<li>foo error &lt;2&gt;</li>" + "\r\n"
+              + "<li>bar error &lt;1&gt;</li>" + "\r\n"
+              + "<li>bar error &lt;2&gt;</li>" + "\r\n"
               + "</ul></div>",
                 html.ToHtmlString());
         }
@@ -167,13 +167,13 @@ namespace System.Web.WebPages.Test
 
             // Assert
             Assert.Equal(
-                "<div class=\"validation-summary-errors\" data-valmsg-summary=\"true\"><ul>" + Environment.NewLine
-              + "<li>foo error &lt;1&gt;</li>" + Environment.NewLine
-              + "<li>foo error &lt;2&gt;</li>" + Environment.NewLine
-              + "<li>bar error &lt;1&gt;</li>" + Environment.NewLine
-              + "<li>bar error &lt;2&gt;</li>" + Environment.NewLine
-              + "<li>some form error &lt;1&gt;</li>" + Environment.NewLine
-              + "<li>some form error &lt;2&gt;</li>" + Environment.NewLine
+                "<div class=\"validation-summary-errors\" data-valmsg-summary=\"true\"><ul>" + "\r\n"
+              + "<li>foo error &lt;1&gt;</li>" + "\r\n"
+              + "<li>foo error &lt;2&gt;</li>" + "\r\n"
+              + "<li>bar error &lt;1&gt;</li>" + "\r\n"
+              + "<li>bar error &lt;2&gt;</li>" + "\r\n"
+              + "<li>some form error &lt;1&gt;</li>" + "\r\n"
+              + "<li>some form error &lt;2&gt;</li>" + "\r\n"
               + "</ul></div>",
                 html.ToHtmlString());
         }
@@ -189,9 +189,9 @@ namespace System.Web.WebPages.Test
 
             // Assert
             Assert.Equal(
-                "<div class=\"validation-summary-errors\"><ul>" + Environment.NewLine
-              + "<li>some form error &lt;1&gt;</li>" + Environment.NewLine
-              + "<li>some form error &lt;2&gt;</li>" + Environment.NewLine
+                "<div class=\"validation-summary-errors\"><ul>" + "\r\n"
+              + "<li>some form error &lt;1&gt;</li>" + "\r\n"
+              + "<li>some form error &lt;2&gt;</li>" + "\r\n"
               + "</ul></div>",
                 html.ToHtmlString());
         }
@@ -207,11 +207,11 @@ namespace System.Web.WebPages.Test
 
             // Assert
             Assert.Equal(
-                "<div attr=\"attr-value\" class=\"validation-summary-errors my-class\" data-valmsg-summary=\"true\"><ul>" + Environment.NewLine
-              + "<li>foo error &lt;1&gt;</li>" + Environment.NewLine
-              + "<li>foo error &lt;2&gt;</li>" + Environment.NewLine
-              + "<li>bar error &lt;1&gt;</li>" + Environment.NewLine
-              + "<li>bar error &lt;2&gt;</li>" + Environment.NewLine
+                "<div attr=\"attr-value\" class=\"validation-summary-errors my-class\" data-valmsg-summary=\"true\"><ul>" + "\r\n"
+              + "<li>foo error &lt;1&gt;</li>" + "\r\n"
+              + "<li>foo error &lt;2&gt;</li>" + "\r\n"
+              + "<li>bar error &lt;1&gt;</li>" + "\r\n"
+              + "<li>bar error &lt;2&gt;</li>" + "\r\n"
               + "</ul></div>",
                 html.ToHtmlString());
         }
@@ -227,11 +227,11 @@ namespace System.Web.WebPages.Test
 
             // Assert
             Assert.Equal(
-                "<div attr=\"attr-value\" class=\"validation-summary-errors my-class\" data-valmsg-summary=\"true\"><ul>" + Environment.NewLine
-              + "<li>foo error &lt;1&gt;</li>" + Environment.NewLine
-              + "<li>foo error &lt;2&gt;</li>" + Environment.NewLine
-              + "<li>bar error &lt;1&gt;</li>" + Environment.NewLine
-              + "<li>bar error &lt;2&gt;</li>" + Environment.NewLine
+                "<div attr=\"attr-value\" class=\"validation-summary-errors my-class\" data-valmsg-summary=\"true\"><ul>" + "\r\n"
+              + "<li>foo error &lt;1&gt;</li>" + "\r\n"
+              + "<li>foo error &lt;2&gt;</li>" + "\r\n"
+              + "<li>bar error &lt;1&gt;</li>" + "\r\n"
+              + "<li>bar error &lt;2&gt;</li>" + "\r\n"
               + "</ul></div>",
                 html.ToHtmlString());
         }
@@ -246,12 +246,12 @@ namespace System.Web.WebPages.Test
 
             // Assert
             Assert.Equal(
-                "<div attr=\"attr-value\" class=\"validation-summary-errors my-class\" data-valmsg-summary=\"true\"><span>This is a message.</span>" + Environment.NewLine
-              + "<ul>" + Environment.NewLine
-              + "<li>foo error &lt;1&gt;</li>" + Environment.NewLine
-              + "<li>foo error &lt;2&gt;</li>" + Environment.NewLine
-              + "<li>bar error &lt;1&gt;</li>" + Environment.NewLine
-              + "<li>bar error &lt;2&gt;</li>" + Environment.NewLine
+                "<div attr=\"attr-value\" class=\"validation-summary-errors my-class\" data-valmsg-summary=\"true\"><span>This is a message.</span>" + "\r\n"
+              + "<ul>" + "\r\n"
+              + "<li>foo error &lt;1&gt;</li>" + "\r\n"
+              + "<li>foo error &lt;2&gt;</li>" + "\r\n"
+              + "<li>bar error &lt;1&gt;</li>" + "\r\n"
+              + "<li>bar error &lt;2&gt;</li>" + "\r\n"
               + "</ul></div>",
                 html.ToHtmlString());
         }
@@ -268,12 +268,12 @@ namespace System.Web.WebPages.Test
 
             // Assert
             Assert.Equal(
-                "<div attr=\"attr-value\" class=\"my-val-class my-class\" data-valmsg-summary=\"true\"><span>This is a message.</span>" + Environment.NewLine
-              + "<ul>" + Environment.NewLine
-              + "<li>foo error &lt;1&gt;</li>" + Environment.NewLine
-              + "<li>foo error &lt;2&gt;</li>" + Environment.NewLine
-              + "<li>bar error &lt;1&gt;</li>" + Environment.NewLine
-              + "<li>bar error &lt;2&gt;</li>" + Environment.NewLine
+                "<div attr=\"attr-value\" class=\"my-val-class my-class\" data-valmsg-summary=\"true\"><span>This is a message.</span>" + "\r\n"
+              + "<ul>" + "\r\n"
+              + "<li>foo error &lt;1&gt;</li>" + "\r\n"
+              + "<li>foo error &lt;2&gt;</li>" + "\r\n"
+              + "<li>bar error &lt;1&gt;</li>" + "\r\n"
+              + "<li>bar error &lt;2&gt;</li>" + "\r\n"
               + "</ul></div>",
                 html.ToHtmlString());
         }
@@ -289,7 +289,7 @@ namespace System.Web.WebPages.Test
 
             // Assert
             Assert.Equal(
-                "<div class=\"validation-summary-valid\" data-valmsg-summary=\"true\"><ul>" + Environment.NewLine
+                "<div class=\"validation-summary-valid\" data-valmsg-summary=\"true\"><ul>" + "\r\n"
               + "</ul></div>",
                 html.ToString());
         }
@@ -339,9 +339,9 @@ namespace System.Web.WebPages.Test
 
             // Assert
             Assert.Equal(
-                "<div class=\"validation-summary-errors\"><ul>" + Environment.NewLine
-              + "<li>error &lt;1&gt;</li>" + Environment.NewLine
-              + "<li>error &lt;2&gt;</li>" + Environment.NewLine
+                "<div class=\"validation-summary-errors\"><ul>" + "\r\n"
+              + "<li>error &lt;1&gt;</li>" + "\r\n"
+              + "<li>error &lt;2&gt;</li>" + "\r\n"
               + "</ul></div>",
                 html.ToHtmlString());
         }

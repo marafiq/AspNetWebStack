@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 using System.Collections;
@@ -512,7 +512,7 @@ namespace System.Web.TestUtil
                 foreach (var entry in clonedControlDictionary)
                 {
                     var key = entry.Key;
-                    Assert.True(false, String.Format("Test dictionary did not contain key '{0}'.", key));
+                    Assert.Fail(String.Format("Test dictionary did not contain key '{0}'.", key));
                 }
             }
         }

@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 using System.Collections;
@@ -456,7 +456,7 @@ window.mvcClientValidationMetadata.push({""Fields"":[],""FormId"":""form_id"",""
             mockViewContext.Setup(c => c.HttpContext.Items).Returns(new Hashtable());
             mockViewContext.Setup(c => c.HttpContext.GetService(It.IsAny<Type>())).Returns(null);
 
-            writer = new StringWriter();
+            writer = new StringWriter() { NewLine = "\r\n" };
             mockViewContext.Setup(c => c.Writer).Returns(writer);
 
             mockViewContext.Setup(c => c.HttpContext.Response.ApplyAppPathModifier(It.IsAny<string>())).Returns<string>(r => MvcHelper.AppPathModifier + r);

@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 using System.Collections.Generic;
@@ -17,7 +17,7 @@ namespace System.Web.WebPages.Test
             IDictionary<string, object> dictValues = TypeHelper.ObjectToDictionary(dict);
 
             Assert.NotNull(dictValues);
-            Assert.Equal(0, dictValues.Count);
+            Assert.Empty(dictValues);
         }
 
         [Fact]
@@ -31,7 +31,7 @@ namespace System.Web.WebPages.Test
 
             // Assert
             Assert.NotNull(dictValues);
-            Assert.Equal(0, dictValues.Count);
+            Assert.Empty(dictValues);
         }
 
         [Fact]
@@ -45,7 +45,7 @@ namespace System.Web.WebPages.Test
 
             // Assert
             Assert.NotNull(dictValues);
-            Assert.Equal(1, dictValues.Count);
+            Assert.Single(dictValues);
             Assert.Equal(4, dictValues["Length"]);
         }
 

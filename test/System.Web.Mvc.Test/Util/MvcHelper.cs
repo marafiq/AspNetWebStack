@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 using System;
@@ -179,7 +179,7 @@ namespace Microsoft.Web.UnitTestUtil
             Mock<ViewContext> mockViewContext = new Mock<ViewContext>() { DefaultValue = DefaultValue.Mock };
             mockViewContext.Setup(c => c.HttpContext).Returns(httpContext);
             mockViewContext.Setup(c => c.ViewData).Returns(viewData);
-            mockViewContext.Setup(c => c.Writer).Returns(new StringWriter());
+            mockViewContext.Setup(c => c.Writer).Returns(new StringWriter() { NewLine = "\r\n" });
             return mockViewContext.Object;
         }
 

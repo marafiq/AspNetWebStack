@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- System.Data.Linq for .NET 10: same identity as the 4.8 assembly (4.0.0.0, b77a5c561934e089), carrying
+       the type MVC and Web Pages use from it (Binary). LINQ to SQL itself is not part of this port. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyVersion>4.0.0.0</AssemblyVersion>
+    <FileVersion>99.0.0.0</FileVersion>
+    <Nullable>disable</Nullable>
+    <SignAssembly>true</SignAssembly>
+    <PublicSign>true</PublicSign>
+    <AssemblyOriginatorKeyFile>$(MSBuildThisFileDirectory)../../keys/ecma-sdl.snk</AssemblyOriginatorKeyFile>
+  </PropertyGroup>
+</Project>

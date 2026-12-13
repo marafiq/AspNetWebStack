@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 using System.Collections;
@@ -189,9 +189,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select id=\"foo\" name=\"foo\"><option value=\"A\">Alpha</option>" + Environment.NewLine
-              + "<option value=\"B\">Bravo</option>" + Environment.NewLine
-              + "<option selected=\"selected\" value=\"C\">Charlie</option>" + Environment.NewLine
+                "<select id=\"foo\" name=\"foo\"><option value=\"A\">Alpha</option>" + "\r\n"
+              + "<option value=\"B\">Bravo</option>" + "\r\n"
+              + "<option selected=\"selected\" value=\"C\">Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -212,9 +212,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select data-val=\"true\" data-val-type=\"error\" id=\"foo\" name=\"foo\"><option value=\"A\">Alpha</option>" + Environment.NewLine
-              + "<option value=\"B\">Bravo</option>" + Environment.NewLine
-              + "<option selected=\"selected\" value=\"C\">Charlie</option>" + Environment.NewLine
+                "<select data-val=\"true\" data-val-type=\"error\" id=\"foo\" name=\"foo\"><option value=\"A\">Alpha</option>" + "\r\n"
+              + "<option value=\"B\">Bravo</option>" + "\r\n"
+              + "<option selected=\"selected\" value=\"C\">Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -231,9 +231,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select id=\"foo\" name=\"foo\"><option>Alpha</option>" + Environment.NewLine
-              + "<option selected=\"selected\">Bravo</option>" + Environment.NewLine
-              + "<option>Charlie</option>" + Environment.NewLine
+                "<select id=\"foo\" name=\"foo\"><option>Alpha</option>" + "\r\n"
+              + "<option selected=\"selected\">Bravo</option>" + "\r\n"
+              + "<option>Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -250,9 +250,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select id=\"foo\" name=\"foo\"><option>Alpha</option>" + Environment.NewLine
-              + "<option selected=\"selected\">Bravo</option>" + Environment.NewLine
-              + "<option>Charlie</option>" + Environment.NewLine
+                "<select id=\"foo\" name=\"foo\"><option>Alpha</option>" + "\r\n"
+              + "<option selected=\"selected\">Bravo</option>" + "\r\n"
+              + "<option>Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -269,9 +269,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select baz=\"BazValue\" id=\"foo\" name=\"foo\"><option>Alpha</option>" + Environment.NewLine
-              + "<option>Bravo</option>" + Environment.NewLine
-              + "<option>Charlie</option>" + Environment.NewLine
+                "<select baz=\"BazValue\" id=\"foo\" name=\"foo\"><option>Alpha</option>" + "\r\n"
+              + "<option>Bravo</option>" + "\r\n"
+              + "<option>Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -301,9 +301,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select baz=\"BazObjValue\" class=\"input-validation-error\" id=\"foo\" name=\"foo\"><option>Alpha</option>" + Environment.NewLine
-              + "<option selected=\"selected\">Bravo</option>" + Environment.NewLine
-              + "<option>Charlie</option>" + Environment.NewLine
+                "<select baz=\"BazObjValue\" class=\"input-validation-error\" id=\"foo\" name=\"foo\"><option>Alpha</option>" + "\r\n"
+              + "<option selected=\"selected\">Bravo</option>" + "\r\n"
+              + "<option>Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -321,9 +321,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select class=\"input-validation-error foo-class\" id=\"foo\" name=\"foo\"><option>Alpha</option>" + Environment.NewLine
-              + "<option selected=\"selected\">Bravo</option>" + Environment.NewLine
-              + "<option>Charlie</option>" + Environment.NewLine
+                "<select class=\"input-validation-error foo-class\" id=\"foo\" name=\"foo\"><option>Alpha</option>" + "\r\n"
+              + "<option selected=\"selected\">Bravo</option>" + "\r\n"
+              + "<option>Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -352,9 +352,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select id=\"foo\" name=\"foo\"><option>Alpha</option>" + Environment.NewLine
-              + "<option>Bravo</option>" + Environment.NewLine
-              + "<option selected=\"selected\">Charlie</option>" + Environment.NewLine
+                "<select id=\"foo\" name=\"foo\"><option>Alpha</option>" + "\r\n"
+              + "<option>Bravo</option>" + "\r\n"
+              + "<option selected=\"selected\">Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -372,9 +372,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select baz=\"BazObjValue\" id=\"foo\" name=\"foo\"><option>Alpha</option>" + Environment.NewLine
-              + "<option>Bravo</option>" + Environment.NewLine
-              + "<option>Charlie</option>" + Environment.NewLine
+                "<select baz=\"BazObjValue\" id=\"foo\" name=\"foo\"><option>Alpha</option>" + "\r\n"
+              + "<option>Bravo</option>" + "\r\n"
+              + "<option>Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -392,9 +392,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select foo-baz=\"BazObjValue\" id=\"foo\" name=\"foo\"><option>Alpha</option>" + Environment.NewLine
-              + "<option>Bravo</option>" + Environment.NewLine
-              + "<option>Charlie</option>" + Environment.NewLine
+                "<select foo-baz=\"BazObjValue\" id=\"foo\" name=\"foo\"><option>Alpha</option>" + "\r\n"
+              + "<option>Bravo</option>" + "\r\n"
+              + "<option>Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -411,9 +411,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select baz=\"BazObjValue\" id=\"foo\" name=\"foo\"><option>Alpha</option>" + Environment.NewLine
-              + "<option>Bravo</option>" + Environment.NewLine
-              + "<option>Charlie</option>" + Environment.NewLine
+                "<select baz=\"BazObjValue\" id=\"foo\" name=\"foo\"><option>Alpha</option>" + "\r\n"
+              + "<option>Bravo</option>" + "\r\n"
+              + "<option>Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -430,9 +430,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select baz=\"BazObjValue\" id=\"foo\" name=\"foo\"><option>Alpha</option>" + Environment.NewLine
-              + "<option>Bravo</option>" + Environment.NewLine
-              + "<option>Charlie</option>" + Environment.NewLine
+                "<select baz=\"BazObjValue\" id=\"foo\" name=\"foo\"><option>Alpha</option>" + "\r\n"
+              + "<option>Bravo</option>" + "\r\n"
+              + "<option>Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -449,9 +449,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select foo-baz=\"BazObjValue\" id=\"foo\" name=\"foo\"><option>Alpha</option>" + Environment.NewLine
-              + "<option>Bravo</option>" + Environment.NewLine
-              + "<option>Charlie</option>" + Environment.NewLine
+                "<select foo-baz=\"BazObjValue\" id=\"foo\" name=\"foo\"><option>Alpha</option>" + "\r\n"
+              + "<option>Bravo</option>" + "\r\n"
+              + "<option>Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -468,10 +468,10 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select baz=\"BazObjValue\" id=\"foo\" name=\"foo\"><option value=\"\"></option>" + Environment.NewLine
-              + "<option>Alpha</option>" + Environment.NewLine
-              + "<option>Bravo</option>" + Environment.NewLine
-              + "<option>Charlie</option>" + Environment.NewLine
+                "<select baz=\"BazObjValue\" id=\"foo\" name=\"foo\"><option value=\"\"></option>" + "\r\n"
+              + "<option>Alpha</option>" + "\r\n"
+              + "<option>Bravo</option>" + "\r\n"
+              + "<option>Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -488,10 +488,10 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select baz=\"BazObjValue\" id=\"foo\" name=\"foo\"><option value=\"\">[Select Something]</option>" + Environment.NewLine
-              + "<option>Alpha</option>" + Environment.NewLine
-              + "<option>Bravo</option>" + Environment.NewLine
-              + "<option>Charlie</option>" + Environment.NewLine
+                "<select baz=\"BazObjValue\" id=\"foo\" name=\"foo\"><option value=\"\">[Select Something]</option>" + "\r\n"
+              + "<option>Alpha</option>" + "\r\n"
+              + "<option>Bravo</option>" + "\r\n"
+              + "<option>Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -507,9 +507,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select id=\"foo\" name=\"foo\"><option value=\"A\">Alpha</option>" + Environment.NewLine
-              + "<option value=\"B\">Bravo</option>" + Environment.NewLine
-              + "<option selected=\"selected\" value=\"C\">Charlie</option>" + Environment.NewLine
+                "<select id=\"foo\" name=\"foo\"><option value=\"A\">Alpha</option>" + "\r\n"
+              + "<option value=\"B\">Bravo</option>" + "\r\n"
+              + "<option selected=\"selected\" value=\"C\">Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -528,9 +528,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select class=\"input-validation-error\" id=\"foo\" name=\"foo\"><option>Alpha</option>" + Environment.NewLine
-              + "<option selected=\"selected\">Bravo</option>" + Environment.NewLine
-              + "<option>Charlie</option>" + Environment.NewLine
+                "<select class=\"input-validation-error\" id=\"foo\" name=\"foo\"><option>Alpha</option>" + "\r\n"
+              + "<option selected=\"selected\">Bravo</option>" + "\r\n"
+              + "<option>Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -546,9 +546,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select id=\"foo\" name=\"foo\"><option value=\"A\">Alpha</option>" + Environment.NewLine
-              + "<option value=\"B\">Bravo</option>" + Environment.NewLine
-              + "<option selected=\"selected\" value=\"C\">Charlie</option>" + Environment.NewLine
+                "<select id=\"foo\" name=\"foo\"><option value=\"A\">Alpha</option>" + "\r\n"
+              + "<option value=\"B\">Bravo</option>" + "\r\n"
+              + "<option selected=\"selected\" value=\"C\">Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -564,9 +564,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select id=\"foo_bar\" name=\"foo.bar\"><option value=\"A\">Alpha</option>" + Environment.NewLine
-              + "<option value=\"B\">Bravo</option>" + Environment.NewLine
-              + "<option selected=\"selected\" value=\"C\">Charlie</option>" + Environment.NewLine
+                "<select id=\"foo_bar\" name=\"foo.bar\"><option value=\"A\">Alpha</option>" + "\r\n"
+              + "<option value=\"B\">Bravo</option>" + "\r\n"
+              + "<option selected=\"selected\" value=\"C\">Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -583,9 +583,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select id=\"foo\" name=\"foo\"><option value=\"123456789\">John</option>" + Environment.NewLine
-              + "<option value=\"987654321\">Jane</option>" + Environment.NewLine
-              + "<option selected=\"selected\" value=\"111111111\">Joe</option>" + Environment.NewLine
+                "<select id=\"foo\" name=\"foo\"><option value=\"123456789\">John</option>" + "\r\n"
+              + "<option value=\"987654321\">Jane</option>" + "\r\n"
+              + "<option selected=\"selected\" value=\"111111111\">Joe</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -602,9 +602,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select id=\"foo\" name=\"foo\"><option selected=\"selected\" value=\"123456789\">John</option>" + Environment.NewLine
-              + "<option value=\"987654321\">Jane</option>" + Environment.NewLine
-              + "<option value=\"111111111\">Joe</option>" + Environment.NewLine
+                "<select id=\"foo\" name=\"foo\"><option selected=\"selected\" value=\"123456789\">John</option>" + "\r\n"
+              + "<option value=\"987654321\">Jane</option>" + "\r\n"
+              + "<option value=\"111111111\">Joe</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -626,10 +626,10 @@ namespace System.Web.Mvc.Html.Test
             // Assert
             Assert.Equal(
                 "<select id=\"foo\" name=\"foo\">" +
-                "<option value=\"Zero\">Zero</option>" + Environment.NewLine +
-                "<option value=\"One\">One</option>" + Environment.NewLine +
-                "<option value=\"Two\">Two</option>" + Environment.NewLine +
-                "<option selected=\"selected\" value=\"Three\">Three</option>" + Environment.NewLine +
+                "<option value=\"Zero\">Zero</option>" + "\r\n" +
+                "<option value=\"One\">One</option>" + "\r\n" +
+                "<option value=\"Two\">Two</option>" + "\r\n" +
+                "<option selected=\"selected\" value=\"Three\">Three</option>" + "\r\n" +
                 "</select>",
                 html.ToHtmlString());
         }
@@ -651,10 +651,10 @@ namespace System.Web.Mvc.Html.Test
             // Assert
             Assert.Equal(
                 "<select id=\"foo\" name=\"foo\">" +
-                "<option value=\"0\">Zero</option>" + Environment.NewLine +
-                "<option value=\"1\">One</option>" + Environment.NewLine +
-                "<option value=\"2\">Two</option>" + Environment.NewLine +
-                "<option selected=\"selected\" value=\"3\">Three</option>" + Environment.NewLine +
+                "<option value=\"0\">Zero</option>" + "\r\n" +
+                "<option value=\"1\">One</option>" + "\r\n" +
+                "<option value=\"2\">Two</option>" + "\r\n" +
+                "<option selected=\"selected\" value=\"3\">Three</option>" + "\r\n" +
                 "</select>",
                 html.ToHtmlString());
         }
@@ -671,9 +671,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select id=\"foo\" name=\"foo\"><option selected=\"selected\" value=\"123456789\">John</option>" + Environment.NewLine
-              + "<option value=\"987654321\">Jane</option>" + Environment.NewLine
-              + "<option value=\"111111111\">Joe</option>" + Environment.NewLine
+                "<select id=\"foo\" name=\"foo\"><option selected=\"selected\" value=\"123456789\">John</option>" + "\r\n"
+              + "<option value=\"987654321\">Jane</option>" + "\r\n"
+              + "<option value=\"111111111\">Joe</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -690,9 +690,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select id=\"foo\" name=\"foo\"><option value=\"123456789\">John</option>" + Environment.NewLine
-              + "<option value=\"987654321\">Jane</option>" + Environment.NewLine
-              + "<option selected=\"selected\" value=\"111111111\">Joe</option>" + Environment.NewLine
+                "<select id=\"foo\" name=\"foo\"><option value=\"123456789\">John</option>" + "\r\n"
+              + "<option value=\"987654321\">Jane</option>" + "\r\n"
+              + "<option selected=\"selected\" value=\"111111111\">Joe</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -734,9 +734,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select baz=\"BazObjValue\" id=\"MyPrefix_foo\" name=\"MyPrefix.foo\"><option>Alpha</option>" + Environment.NewLine
-              + "<option>Bravo</option>" + Environment.NewLine
-              + "<option>Charlie</option>" + Environment.NewLine
+                "<select baz=\"BazObjValue\" id=\"MyPrefix_foo\" name=\"MyPrefix.foo\"><option>Alpha</option>" + "\r\n"
+              + "<option>Bravo</option>" + "\r\n"
+              + "<option>Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -754,9 +754,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select baz=\"BazObjValue\" id=\"MyPrefix\" name=\"MyPrefix\"><option>Alpha</option>" + Environment.NewLine
-              + "<option>Bravo</option>" + Environment.NewLine
-              + "<option>Charlie</option>" + Environment.NewLine
+                "<select baz=\"BazObjValue\" id=\"MyPrefix\" name=\"MyPrefix\"><option>Alpha</option>" + "\r\n"
+              + "<option>Bravo</option>" + "\r\n"
+              + "<option>Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -774,9 +774,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select id=\"MyPrefix_foo\" name=\"MyPrefix.foo\"><option>Alpha</option>" + Environment.NewLine
-              + "<option>Bravo</option>" + Environment.NewLine
-              + "<option selected=\"selected\">Charlie</option>" + Environment.NewLine
+                "<select id=\"MyPrefix_foo\" name=\"MyPrefix.foo\"><option>Alpha</option>" + "\r\n"
+              + "<option>Bravo</option>" + "\r\n"
+              + "<option selected=\"selected\">Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -802,7 +802,7 @@ namespace System.Web.Mvc.Html.Test
                 "<select attribute=\"" +
                     encodedText +
                     "\" id=\"name\" name=\"name\"><option>text</option>" +
-                    Environment.NewLine +
+                    "\r\n" +
                     "</select>",
                 result);
         }
@@ -829,7 +829,7 @@ namespace System.Web.Mvc.Html.Test
                 "<select id=\"id\" name=\"" +
                     encodedText +
                     "\"><option>text</option>" +
-                    Environment.NewLine +
+                    "\r\n" +
                     "</select>",
                 result);
         }
@@ -853,11 +853,11 @@ namespace System.Web.Mvc.Html.Test
                 "<select id=\"name\" name=\"name\"><optgroup label=\"" +
                     encodedText +
                     "\">" +
-                    Environment.NewLine +
+                    "\r\n" +
                     "<option>text</option>" +
-                    Environment.NewLine +
+                    "\r\n" +
                     "</optgroup>" +
-                    Environment.NewLine +
+                    "\r\n" +
                     "</select>",
                 result);
         }
@@ -881,9 +881,9 @@ namespace System.Web.Mvc.Html.Test
                 "<select id=\"name\" name=\"name\"><option value=\"\">" +
                     encodedText +
                     "</option>" +
-                    Environment.NewLine +
+                    "\r\n" +
                     "<option>text</option>" +
-                    Environment.NewLine +
+                    "\r\n" +
                     "</select>",
                 result);
         }
@@ -912,7 +912,7 @@ namespace System.Web.Mvc.Html.Test
                 "<select id=\"id\" name=\"" +
                     encodedText +
                     "\"><option>text</option>" +
-                    Environment.NewLine +
+                    "\r\n" +
                     "</select>",
                 result);
         }
@@ -936,7 +936,7 @@ namespace System.Web.Mvc.Html.Test
                 "<select id=\"name\" name=\"name\"><option>" +
                     encodedText +
                     "</option>" +
-                    Environment.NewLine +
+                    "\r\n" +
                     "</select>",
                 result);
         }
@@ -960,7 +960,7 @@ namespace System.Web.Mvc.Html.Test
                 "<select id=\"name\" name=\"name\"><option value=\"" +
                     encodedText +
                     "\">text</option>" +
-                    Environment.NewLine +
+                    "\r\n" +
                     "</select>",
                 result);
         }
@@ -1079,9 +1079,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select id=\"foo\" name=\"foo\"><option value=\"A\">Alpha</option>" + Environment.NewLine
-              + "<option value=\"B\">Bravo</option>" + Environment.NewLine
-              + "<option selected=\"selected\" value=\"C\">Charlie</option>" + Environment.NewLine
+                "<select id=\"foo\" name=\"foo\"><option value=\"A\">Alpha</option>" + "\r\n"
+              + "<option value=\"B\">Bravo</option>" + "\r\n"
+              + "<option selected=\"selected\" value=\"C\">Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -1102,9 +1102,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select data-val=\"true\" data-val-type=\"error\" id=\"foo\" name=\"foo\"><option value=\"A\">Alpha</option>" + Environment.NewLine
-              + "<option value=\"B\">Bravo</option>" + Environment.NewLine
-              + "<option selected=\"selected\" value=\"C\">Charlie</option>" + Environment.NewLine
+                "<select data-val=\"true\" data-val-type=\"error\" id=\"foo\" name=\"foo\"><option value=\"A\">Alpha</option>" + "\r\n"
+              + "<option value=\"B\">Bravo</option>" + "\r\n"
+              + "<option selected=\"selected\" value=\"C\">Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -1128,9 +1128,9 @@ namespace System.Web.Mvc.Html.Test
 
                 // Assert
                 Assert.Equal(
-                    "<select data-val=\"true\" data-val-required=\"The foo field is required.\" id=\"MyPrefix_foo\" name=\"MyPrefix.foo\"><option value=\"A\">Alpha</option>" + Environment.NewLine
-                  + "<option value=\"B\">Bravo</option>" + Environment.NewLine
-                  + "<option selected=\"selected\" value=\"C\">Charlie</option>" + Environment.NewLine
+                    "<select data-val=\"true\" data-val-required=\"The foo field is required.\" id=\"MyPrefix_foo\" name=\"MyPrefix.foo\"><option value=\"A\">Alpha</option>" + "\r\n"
+                  + "<option value=\"B\">Bravo</option>" + "\r\n"
+                  + "<option selected=\"selected\" value=\"C\">Charlie</option>" + "\r\n"
                   + "</select>",
                     html.ToHtmlString());
             }
@@ -1148,9 +1148,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select id=\"foo\" name=\"foo\"><option>Alpha</option>" + Environment.NewLine
-              + "<option selected=\"selected\">Bravo</option>" + Environment.NewLine
-              + "<option>Charlie</option>" + Environment.NewLine
+                "<select id=\"foo\" name=\"foo\"><option>Alpha</option>" + "\r\n"
+              + "<option selected=\"selected\">Bravo</option>" + "\r\n"
+              + "<option>Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -1167,9 +1167,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select id=\"foo\" name=\"foo\"><option>Alpha</option>" + Environment.NewLine
-              + "<option selected=\"selected\">Bravo</option>" + Environment.NewLine
-              + "<option>Charlie</option>" + Environment.NewLine
+                "<select id=\"foo\" name=\"foo\"><option>Alpha</option>" + "\r\n"
+              + "<option selected=\"selected\">Bravo</option>" + "\r\n"
+              + "<option>Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -1186,9 +1186,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select id=\"foo\" name=\"foo\"><option>Alpha</option>" + Environment.NewLine
-              + "<option selected=\"selected\">Bravo</option>" + Environment.NewLine
-              + "<option>Charlie</option>" + Environment.NewLine
+                "<select id=\"foo\" name=\"foo\"><option>Alpha</option>" + "\r\n"
+              + "<option selected=\"selected\">Bravo</option>" + "\r\n"
+              + "<option>Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -1208,9 +1208,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select id=\"foo\" name=\"foo\"><option>Alpha</option>" + Environment.NewLine
-              + "<option selected=\"selected\">Bravo</option>" + Environment.NewLine
-              + "<option>Charlie</option>" + Environment.NewLine
+                "<select id=\"foo\" name=\"foo\"><option>Alpha</option>" + "\r\n"
+              + "<option selected=\"selected\">Bravo</option>" + "\r\n"
+              + "<option>Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -1228,9 +1228,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select id=\"inner_foo\" name=\"inner.foo\"><option>Alpha</option>" + Environment.NewLine
-              + "<option selected=\"selected\">Bravo</option>" + Environment.NewLine
-              + "<option>Charlie</option>" + Environment.NewLine
+                "<select id=\"inner_foo\" name=\"inner.foo\"><option>Alpha</option>" + "\r\n"
+              + "<option selected=\"selected\">Bravo</option>" + "\r\n"
+              + "<option>Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -1251,9 +1251,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select id=\"foo\" name=\"foo\"><option>Alpha</option>" + Environment.NewLine
-              + "<option selected=\"selected\">Bravo</option>" + Environment.NewLine
-              + "<option>Charlie</option>" + Environment.NewLine
+                "<select id=\"foo\" name=\"foo\"><option>Alpha</option>" + "\r\n"
+              + "<option selected=\"selected\">Bravo</option>" + "\r\n"
+              + "<option>Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -1278,9 +1278,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select id=\"inner_foo\" name=\"inner.foo\"><option>Alpha</option>" + Environment.NewLine
-              + "<option selected=\"selected\">Bravo</option>" + Environment.NewLine
-              + "<option>Charlie</option>" + Environment.NewLine
+                "<select id=\"inner_foo\" name=\"inner.foo\"><option>Alpha</option>" + "\r\n"
+              + "<option selected=\"selected\">Bravo</option>" + "\r\n"
+              + "<option>Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -1297,9 +1297,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select baz=\"BazValue\" id=\"foo\" name=\"foo\"><option>Alpha</option>" + Environment.NewLine
-              + "<option>Bravo</option>" + Environment.NewLine
-              + "<option>Charlie</option>" + Environment.NewLine
+                "<select baz=\"BazValue\" id=\"foo\" name=\"foo\"><option>Alpha</option>" + "\r\n"
+              + "<option>Bravo</option>" + "\r\n"
+              + "<option>Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -1316,9 +1316,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select baz=\"BazObjValue\" class=\"input-validation-error\" id=\"foo\" name=\"foo\"><option>Alpha</option>" + Environment.NewLine
-              + "<option selected=\"selected\">Bravo</option>" + Environment.NewLine
-              + "<option>Charlie</option>" + Environment.NewLine
+                "<select baz=\"BazObjValue\" class=\"input-validation-error\" id=\"foo\" name=\"foo\"><option>Alpha</option>" + "\r\n"
+              + "<option selected=\"selected\">Bravo</option>" + "\r\n"
+              + "<option>Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -1335,9 +1335,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select class=\"input-validation-error foo-class\" id=\"foo\" name=\"foo\"><option>Alpha</option>" + Environment.NewLine
-              + "<option selected=\"selected\">Bravo</option>" + Environment.NewLine
-              + "<option>Charlie</option>" + Environment.NewLine
+                "<select class=\"input-validation-error foo-class\" id=\"foo\" name=\"foo\"><option>Alpha</option>" + "\r\n"
+              + "<option selected=\"selected\">Bravo</option>" + "\r\n"
+              + "<option>Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -1354,9 +1354,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select baz=\"BazObjValue\" id=\"foo\" name=\"foo\"><option>Alpha</option>" + Environment.NewLine
-              + "<option>Bravo</option>" + Environment.NewLine
-              + "<option>Charlie</option>" + Environment.NewLine
+                "<select baz=\"BazObjValue\" id=\"foo\" name=\"foo\"><option>Alpha</option>" + "\r\n"
+              + "<option>Bravo</option>" + "\r\n"
+              + "<option>Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -1373,9 +1373,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select foo-baz=\"BazObjValue\" id=\"foo\" name=\"foo\"><option>Alpha</option>" + Environment.NewLine
-              + "<option>Bravo</option>" + Environment.NewLine
-              + "<option>Charlie</option>" + Environment.NewLine
+                "<select foo-baz=\"BazObjValue\" id=\"foo\" name=\"foo\"><option>Alpha</option>" + "\r\n"
+              + "<option>Bravo</option>" + "\r\n"
+              + "<option>Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -1392,9 +1392,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select baz=\"BazObjValue\" id=\"foo\" name=\"foo\"><option>Alpha</option>" + Environment.NewLine
-              + "<option>Bravo</option>" + Environment.NewLine
-              + "<option>Charlie</option>" + Environment.NewLine
+                "<select baz=\"BazObjValue\" id=\"foo\" name=\"foo\"><option>Alpha</option>" + "\r\n"
+              + "<option>Bravo</option>" + "\r\n"
+              + "<option>Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -1411,9 +1411,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select foo-baz=\"BazObjValue\" id=\"foo\" name=\"foo\"><option>Alpha</option>" + Environment.NewLine
-              + "<option>Bravo</option>" + Environment.NewLine
-              + "<option>Charlie</option>" + Environment.NewLine
+                "<select foo-baz=\"BazObjValue\" id=\"foo\" name=\"foo\"><option>Alpha</option>" + "\r\n"
+              + "<option>Bravo</option>" + "\r\n"
+              + "<option>Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -1430,10 +1430,10 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select baz=\"BazObjValue\" id=\"foo\" name=\"foo\"><option value=\"\"></option>" + Environment.NewLine
-              + "<option>Alpha</option>" + Environment.NewLine
-              + "<option>Bravo</option>" + Environment.NewLine
-              + "<option>Charlie</option>" + Environment.NewLine
+                "<select baz=\"BazObjValue\" id=\"foo\" name=\"foo\"><option value=\"\"></option>" + "\r\n"
+              + "<option>Alpha</option>" + "\r\n"
+              + "<option>Bravo</option>" + "\r\n"
+              + "<option>Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -1450,10 +1450,10 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select baz=\"BazObjValue\" id=\"foo\" name=\"foo\"><option value=\"\">[Select Something]</option>" + Environment.NewLine
-              + "<option>Alpha</option>" + Environment.NewLine
-              + "<option>Bravo</option>" + Environment.NewLine
-              + "<option>Charlie</option>" + Environment.NewLine
+                "<select baz=\"BazObjValue\" id=\"foo\" name=\"foo\"><option value=\"\">[Select Something]</option>" + "\r\n"
+              + "<option>Alpha</option>" + "\r\n"
+              + "<option>Bravo</option>" + "\r\n"
+              + "<option>Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -1470,9 +1470,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select id=\"foo\" name=\"foo\"><option selected=\"selected\" value=\"123456789\">John</option>" + Environment.NewLine
-              + "<option value=\"987654321\">Jane</option>" + Environment.NewLine
-              + "<option value=\"111111111\">Joe</option>" + Environment.NewLine
+                "<select id=\"foo\" name=\"foo\"><option selected=\"selected\" value=\"123456789\">John</option>" + "\r\n"
+              + "<option value=\"987654321\">Jane</option>" + "\r\n"
+              + "<option value=\"111111111\">Joe</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -1489,9 +1489,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select id=\"foo\" name=\"foo\"><option selected=\"selected\" value=\"123456789\">John</option>" + Environment.NewLine
-              + "<option value=\"987654321\">Jane</option>" + Environment.NewLine
-              + "<option value=\"111111111\">Joe</option>" + Environment.NewLine
+                "<select id=\"foo\" name=\"foo\"><option selected=\"selected\" value=\"123456789\">John</option>" + "\r\n"
+              + "<option value=\"987654321\">Jane</option>" + "\r\n"
+              + "<option value=\"111111111\">Joe</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -1509,9 +1509,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select baz=\"BazObjValue\" id=\"MyPrefix_foo\" name=\"MyPrefix.foo\"><option>Alpha</option>" + Environment.NewLine
-              + "<option>Bravo</option>" + Environment.NewLine
-              + "<option>Charlie</option>" + Environment.NewLine
+                "<select baz=\"BazObjValue\" id=\"MyPrefix_foo\" name=\"MyPrefix.foo\"><option>Alpha</option>" + "\r\n"
+              + "<option>Bravo</option>" + "\r\n"
+              + "<option>Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -1529,9 +1529,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select baz=\"BazObjValue\" id=\"MyPrefix\" name=\"MyPrefix\"><option>Alpha</option>" + Environment.NewLine
-              + "<option>Bravo</option>" + Environment.NewLine
-              + "<option>Charlie</option>" + Environment.NewLine
+                "<select baz=\"BazObjValue\" id=\"MyPrefix\" name=\"MyPrefix\"><option>Alpha</option>" + "\r\n"
+              + "<option>Bravo</option>" + "\r\n"
+              + "<option>Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -1549,9 +1549,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select id=\"MyPrefix_foo\" name=\"MyPrefix.foo\"><option selected=\"selected\" value=\"123456789\">John</option>" + Environment.NewLine
-              + "<option value=\"987654321\">Jane</option>" + Environment.NewLine
-              + "<option value=\"111111111\">Joe</option>" + Environment.NewLine
+                "<select id=\"MyPrefix_foo\" name=\"MyPrefix.foo\"><option selected=\"selected\" value=\"123456789\">John</option>" + "\r\n"
+              + "<option value=\"987654321\">Jane</option>" + "\r\n"
+              + "<option value=\"111111111\">Joe</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -1600,7 +1600,7 @@ namespace System.Web.Mvc.Html.Test
 
             // Act & Assert
             Assert.ThrowsArgument(() => helper.EnumDropDownListFor(model => model), paramName: "expression",
-                exceptionMessage: "Return type 'System.Int32' is not supported." + Environment.NewLine +
+                exceptionMessage: "Return type 'System.Int32' is not supported." + "\r\n" +
                 "Parameter name: expression");
         }
 
@@ -1617,7 +1617,7 @@ namespace System.Web.Mvc.Html.Test
             // Act & Assert
             Assert.ThrowsArgument(() => helper.EnumDropDownListFor(model => model), paramName: "expression",
                 exceptionMessage: "Return type 'System.Web.Mvc.Html.Test.SelectExtensionsTest+EnumWithFlags' is not " +
-                "supported. Type must not have a 'Flags' attribute." + Environment.NewLine +
+                "supported. Type must not have a 'Flags' attribute." + "\r\n" +
                 "Parameter name: expression");
         }
 
@@ -1631,7 +1631,7 @@ namespace System.Web.Mvc.Html.Test
             // Act & Assert
             Assert.ThrowsArgument(() => helper.EnumDropDownListFor(m => m.WithFlags), paramName: "expression",
                 exceptionMessage: "Return type 'System.Web.Mvc.Html.Test.SelectExtensionsTest+EnumWithFlags' is not " +
-                "supported. Type must not have a 'Flags' attribute." + Environment.NewLine +
+                "supported. Type must not have a 'Flags' attribute." + "\r\n" +
                 "Parameter name: expression");
         }
 
@@ -1651,10 +1651,10 @@ namespace System.Web.Mvc.Html.Test
             // Assert
             Assert.Equal(
                 "<select id=\"MyExpression\" name=\"MyExpression\">" +
-                "<option selected=\"selected\" value=\"0\">First</option>" + Environment.NewLine +
-                "<option value=\"1\">Second</option>" + Environment.NewLine +
-                "<option value=\"2\">Third</option>" + Environment.NewLine +
-                "<option value=\"3\">Fourth</option>" + Environment.NewLine +
+                "<option selected=\"selected\" value=\"0\">First</option>" + "\r\n" +
+                "<option value=\"1\">Second</option>" + "\r\n" +
+                "<option value=\"2\">Third</option>" + "\r\n" +
+                "<option value=\"3\">Fourth</option>" + "\r\n" +
                 "</select>",
                 html.ToHtmlString());
         }
@@ -1675,7 +1675,7 @@ namespace System.Web.Mvc.Html.Test
             // Assert
             Assert.Equal(
                 "<select id=\"MyExpression\" name=\"MyExpression\">" +
-                "<option selected=\"selected\" value=\"0\"></option>" + Environment.NewLine +
+                "<option selected=\"selected\" value=\"0\"></option>" + "\r\n" +
                 "</select>",
                 html.ToHtmlString());
         }
@@ -1696,10 +1696,10 @@ namespace System.Web.Mvc.Html.Test
             // Assert
             Assert.Equal(
                 "<select id=\"MyExpression\" name=\"MyExpression\">" +
-                "<option value=\"0\">First</option>" + Environment.NewLine +
-                "<option value=\"1\">Second</option>" + Environment.NewLine +
-                "<option selected=\"selected\" value=\"2\">Third</option>" + Environment.NewLine +
-                "<option value=\"3\">Fourth</option>" + Environment.NewLine +
+                "<option value=\"0\">First</option>" + "\r\n" +
+                "<option value=\"1\">Second</option>" + "\r\n" +
+                "<option selected=\"selected\" value=\"2\">Third</option>" + "\r\n" +
+                "<option value=\"3\">Fourth</option>" + "\r\n" +
                 "</select>",
                 html.ToHtmlString());
         }
@@ -1718,10 +1718,10 @@ namespace System.Web.Mvc.Html.Test
             // Assert
             Assert.Equal(
                 "<select id=\"WithDisplay\" name=\"WithDisplay\">" +
-                "<option value=\"0\">First</option>" + Environment.NewLine +
-                "<option value=\"1\">Second</option>" + Environment.NewLine +
-                "<option selected=\"selected\" value=\"2\">Third</option>" + Environment.NewLine +
-                "<option value=\"3\">Fourth</option>" + Environment.NewLine +
+                "<option value=\"0\">First</option>" + "\r\n" +
+                "<option value=\"1\">Second</option>" + "\r\n" +
+                "<option selected=\"selected\" value=\"2\">Third</option>" + "\r\n" +
+                "<option value=\"3\">Fourth</option>" + "\r\n" +
                 "</select>",
                 html.ToHtmlString());
         }
@@ -1740,7 +1740,7 @@ namespace System.Web.Mvc.Html.Test
             // Assert
             Assert.Equal(
                 "<select id=\"WithoutAnything\" name=\"WithoutAnything\">" +
-                "<option selected=\"selected\" value=\"23\">My Label</option>" + Environment.NewLine +
+                "<option selected=\"selected\" value=\"23\">My Label</option>" + "\r\n" +
                 "</select>",
                 html.ToHtmlString());
         }
@@ -1763,10 +1763,10 @@ namespace System.Web.Mvc.Html.Test
             // Assert
             Assert.Equal(
                 "<select data-val=\"true\" data-val-type=\"error\" id=\"WithDisplay\" name=\"WithDisplay\">" +
-                "<option value=\"0\">First</option>" + Environment.NewLine +
-                "<option value=\"1\">Second</option>" + Environment.NewLine +
-                "<option selected=\"selected\" value=\"2\">Third</option>" + Environment.NewLine +
-                "<option value=\"3\">Fourth</option>" + Environment.NewLine +
+                "<option value=\"0\">First</option>" + "\r\n" +
+                "<option value=\"1\">Second</option>" + "\r\n" +
+                "<option selected=\"selected\" value=\"2\">Third</option>" + "\r\n" +
+                "<option value=\"3\">Fourth</option>" + "\r\n" +
                 "</select>",
                 html.ToHtmlString());
         }
@@ -1783,10 +1783,10 @@ namespace System.Web.Mvc.Html.Test
             // Assert
             Assert.Equal(
                 "<select id=\"WithDisplay\" name=\"WithDisplay\">" +
-                "<option value=\"0\">First</option>" + Environment.NewLine +
-                "<option value=\"1\">Second</option>" + Environment.NewLine +
-                "<option selected=\"selected\" value=\"2\">Third</option>" + Environment.NewLine +
-                "<option value=\"3\">Fourth</option>" + Environment.NewLine +
+                "<option value=\"0\">First</option>" + "\r\n" +
+                "<option value=\"1\">Second</option>" + "\r\n" +
+                "<option selected=\"selected\" value=\"2\">Third</option>" + "\r\n" +
+                "<option value=\"3\">Fourth</option>" + "\r\n" +
                 "</select>",
                 html.ToHtmlString());
         }
@@ -1804,10 +1804,10 @@ namespace System.Web.Mvc.Html.Test
             // TODO: https://aspnetwebstack.codeplex.com/workitem/1349 covers incorrect multi-select in this case
             Assert.Equal(
                 "<select id=\"WithDuplicates\" name=\"WithDuplicates\">" +
-                "<option value=\"0\">First</option>" + Environment.NewLine +
-                "<option selected=\"selected\" value=\"1\">Second</option>" + Environment.NewLine +
-                "<option selected=\"selected\" value=\"1\">Third</option>" + Environment.NewLine +
-                "<option value=\"2\">Fourth</option>" + Environment.NewLine +
+                "<option value=\"0\">First</option>" + "\r\n" +
+                "<option selected=\"selected\" value=\"1\">Second</option>" + "\r\n" +
+                "<option selected=\"selected\" value=\"1\">Third</option>" + "\r\n" +
+                "<option value=\"2\">Fourth</option>" + "\r\n" +
                 "</select>",
                 html.ToHtmlString());
         }
@@ -1826,11 +1826,11 @@ namespace System.Web.Mvc.Html.Test
             // Assert
             Assert.Equal(
                 "<select id=\"WithDisplay\" name=\"WithDisplay\">" +
-                "<option selected=\"selected\" value=\"34\"></option>" + Environment.NewLine +
-                "<option value=\"0\">First</option>" + Environment.NewLine +
-                "<option value=\"1\">Second</option>" + Environment.NewLine +
-                "<option value=\"2\">Third</option>" + Environment.NewLine +
-                "<option value=\"3\">Fourth</option>" + Environment.NewLine +
+                "<option selected=\"selected\" value=\"34\"></option>" + "\r\n" +
+                "<option value=\"0\">First</option>" + "\r\n" +
+                "<option value=\"1\">Second</option>" + "\r\n" +
+                "<option value=\"2\">Third</option>" + "\r\n" +
+                "<option value=\"3\">Fourth</option>" + "\r\n" +
                 "</select>",
                 html.ToHtmlString());
         }
@@ -1847,11 +1847,11 @@ namespace System.Web.Mvc.Html.Test
             // Assert
             Assert.Equal(
                 "<select id=\"WithNullable\" name=\"WithNullable\">" +
-                "<option selected=\"selected\" value=\"\"></option>" + Environment.NewLine +
-                "<option value=\"0\">First</option>" + Environment.NewLine +
-                "<option value=\"1\">Second</option>" + Environment.NewLine +
-                "<option value=\"2\">Third</option>" + Environment.NewLine +
-                "<option value=\"3\">Fourth</option>" + Environment.NewLine +
+                "<option selected=\"selected\" value=\"\"></option>" + "\r\n" +
+                "<option value=\"0\">First</option>" + "\r\n" +
+                "<option value=\"1\">Second</option>" + "\r\n" +
+                "<option value=\"2\">Third</option>" + "\r\n" +
+                "<option value=\"3\">Fourth</option>" + "\r\n" +
                 "</select>",
                 html.ToHtmlString());
         }
@@ -1870,11 +1870,11 @@ namespace System.Web.Mvc.Html.Test
             // Assert
             Assert.Equal(
                 "<select id=\"WithNullable\" name=\"WithNullable\">" +
-                "<option value=\"\"></option>" + Environment.NewLine +
-                "<option value=\"0\">First</option>" + Environment.NewLine +
-                "<option value=\"1\">Second</option>" + Environment.NewLine +
-                "<option value=\"2\">Third</option>" + Environment.NewLine +
-                "<option selected=\"selected\" value=\"3\">Fourth</option>" + Environment.NewLine +
+                "<option value=\"\"></option>" + "\r\n" +
+                "<option value=\"0\">First</option>" + "\r\n" +
+                "<option value=\"1\">Second</option>" + "\r\n" +
+                "<option value=\"2\">Third</option>" + "\r\n" +
+                "<option selected=\"selected\" value=\"3\">Fourth</option>" + "\r\n" +
                 "</select>",
                 html.ToHtmlString());
         }
@@ -1893,11 +1893,11 @@ namespace System.Web.Mvc.Html.Test
             // Assert
             Assert.Equal(
                 "<select id=\"WithNullable\" name=\"WithNullable\">" +
-                "<option selected=\"selected\" value=\"34\"></option>" + Environment.NewLine +
-                "<option value=\"0\">First</option>" + Environment.NewLine +
-                "<option value=\"1\">Second</option>" + Environment.NewLine +
-                "<option value=\"2\">Third</option>" + Environment.NewLine +
-                "<option value=\"3\">Fourth</option>" + Environment.NewLine +
+                "<option selected=\"selected\" value=\"34\"></option>" + "\r\n" +
+                "<option value=\"0\">First</option>" + "\r\n" +
+                "<option value=\"1\">Second</option>" + "\r\n" +
+                "<option value=\"2\">Third</option>" + "\r\n" +
+                "<option value=\"3\">Fourth</option>" + "\r\n" +
                 "</select>",
                 html.ToHtmlString());
         }
@@ -1914,10 +1914,10 @@ namespace System.Web.Mvc.Html.Test
             // Assert
             Assert.Equal(
                 "<select id=\"WithDisplay\" name=\"WithDisplay\">" +
-                "<option value=\"0\">First</option>" + Environment.NewLine +
-                "<option value=\"1\">Second</option>" + Environment.NewLine +
-                "<option selected=\"selected\" value=\"2\">Third</option>" + Environment.NewLine +
-                "<option value=\"3\">Fourth</option>" + Environment.NewLine +
+                "<option value=\"0\">First</option>" + "\r\n" +
+                "<option value=\"1\">Second</option>" + "\r\n" +
+                "<option selected=\"selected\" value=\"2\">Third</option>" + "\r\n" +
+                "<option value=\"3\">Fourth</option>" + "\r\n" +
                 "</select>",
                 html.ToHtmlString());
         }
@@ -1934,11 +1934,11 @@ namespace System.Web.Mvc.Html.Test
             // Assert
             Assert.Equal(
                 "<select id=\"WithDisplay\" name=\"WithDisplay\">" +
-                "<option value=\"\">[Select Something]</option>" + Environment.NewLine +
-                "<option value=\"0\">First</option>" + Environment.NewLine +
-                "<option value=\"1\">Second</option>" + Environment.NewLine +
-                "<option selected=\"selected\" value=\"2\">Third</option>" + Environment.NewLine +
-                "<option value=\"3\">Fourth</option>" + Environment.NewLine +
+                "<option value=\"\">[Select Something]</option>" + "\r\n" +
+                "<option value=\"0\">First</option>" + "\r\n" +
+                "<option value=\"1\">Second</option>" + "\r\n" +
+                "<option selected=\"selected\" value=\"2\">Third</option>" + "\r\n" +
+                "<option value=\"3\">Fourth</option>" + "\r\n" +
                 "</select>",
                 html.ToHtmlString());
         }
@@ -1957,11 +1957,11 @@ namespace System.Web.Mvc.Html.Test
             // Assert
             Assert.Equal(
                 "<select id=\"WithDisplay\" name=\"WithDisplay\">" +
-                "<option selected=\"selected\" value=\"34\">[Select Something]</option>" + Environment.NewLine +
-                "<option value=\"0\">First</option>" + Environment.NewLine +
-                "<option value=\"1\">Second</option>" + Environment.NewLine +
-                "<option value=\"2\">Third</option>" + Environment.NewLine +
-                "<option value=\"3\">Fourth</option>" + Environment.NewLine +
+                "<option selected=\"selected\" value=\"34\">[Select Something]</option>" + "\r\n" +
+                "<option value=\"0\">First</option>" + "\r\n" +
+                "<option value=\"1\">Second</option>" + "\r\n" +
+                "<option value=\"2\">Third</option>" + "\r\n" +
+                "<option value=\"3\">Fourth</option>" + "\r\n" +
                 "</select>",
                 html.ToHtmlString());
         }
@@ -1978,11 +1978,11 @@ namespace System.Web.Mvc.Html.Test
             // Assert
             Assert.Equal(
                 "<select id=\"WithNullable\" name=\"WithNullable\">" +
-                "<option selected=\"selected\" value=\"\">[Select Something]</option>" + Environment.NewLine +
-                "<option value=\"0\">First</option>" + Environment.NewLine +
-                "<option value=\"1\">Second</option>" + Environment.NewLine +
-                "<option value=\"2\">Third</option>" + Environment.NewLine +
-                "<option value=\"3\">Fourth</option>" + Environment.NewLine +
+                "<option selected=\"selected\" value=\"\">[Select Something]</option>" + "\r\n" +
+                "<option value=\"0\">First</option>" + "\r\n" +
+                "<option value=\"1\">Second</option>" + "\r\n" +
+                "<option value=\"2\">Third</option>" + "\r\n" +
+                "<option value=\"3\">Fourth</option>" + "\r\n" +
                 "</select>",
                 html.ToHtmlString());
         }
@@ -2001,11 +2001,11 @@ namespace System.Web.Mvc.Html.Test
             // Assert
             Assert.Equal(
                 "<select id=\"WithNullable\" name=\"WithNullable\">" +
-                "<option value=\"\">[Select Something]</option>" + Environment.NewLine +
-                "<option value=\"0\">First</option>" + Environment.NewLine +
-                "<option value=\"1\">Second</option>" + Environment.NewLine +
-                "<option value=\"2\">Third</option>" + Environment.NewLine +
-                "<option selected=\"selected\" value=\"3\">Fourth</option>" + Environment.NewLine +
+                "<option value=\"\">[Select Something]</option>" + "\r\n" +
+                "<option value=\"0\">First</option>" + "\r\n" +
+                "<option value=\"1\">Second</option>" + "\r\n" +
+                "<option value=\"2\">Third</option>" + "\r\n" +
+                "<option selected=\"selected\" value=\"3\">Fourth</option>" + "\r\n" +
                 "</select>",
                 html.ToHtmlString());
         }
@@ -2024,11 +2024,11 @@ namespace System.Web.Mvc.Html.Test
             // Assert
             Assert.Equal(
                 "<select id=\"WithNullable\" name=\"WithNullable\">" +
-                "<option selected=\"selected\" value=\"34\">[Select Something]</option>" + Environment.NewLine +
-                "<option value=\"0\">First</option>" + Environment.NewLine +
-                "<option value=\"1\">Second</option>" + Environment.NewLine +
-                "<option value=\"2\">Third</option>" + Environment.NewLine +
-                "<option value=\"3\">Fourth</option>" + Environment.NewLine +
+                "<option selected=\"selected\" value=\"34\">[Select Something]</option>" + "\r\n" +
+                "<option value=\"0\">First</option>" + "\r\n" +
+                "<option value=\"1\">Second</option>" + "\r\n" +
+                "<option value=\"2\">Third</option>" + "\r\n" +
+                "<option value=\"3\">Fourth</option>" + "\r\n" +
                 "</select>",
                 html.ToHtmlString());
         }
@@ -2046,10 +2046,10 @@ namespace System.Web.Mvc.Html.Test
             // Assert
             Assert.Equal(
                 "<select baz=\"BazValue\" id=\"WithDisplay\" name=\"WithDisplay\">" +
-                "<option value=\"0\">First</option>" + Environment.NewLine +
-                "<option value=\"1\">Second</option>" + Environment.NewLine +
-                "<option selected=\"selected\" value=\"2\">Third</option>" + Environment.NewLine +
-                "<option value=\"3\">Fourth</option>" + Environment.NewLine +
+                "<option value=\"0\">First</option>" + "\r\n" +
+                "<option value=\"1\">Second</option>" + "\r\n" +
+                "<option selected=\"selected\" value=\"2\">Third</option>" + "\r\n" +
+                "<option value=\"3\">Fourth</option>" + "\r\n" +
                 "</select>",
                 html.ToHtmlString());
         }
@@ -2067,11 +2067,11 @@ namespace System.Web.Mvc.Html.Test
             // Assert
             Assert.Equal(
                 "<select baz=\"BazValue\" id=\"WithDisplay\" name=\"WithDisplay\">" +
-                "<option value=\"\">[Select Something]</option>" + Environment.NewLine +
-                "<option value=\"0\">First</option>" + Environment.NewLine +
-                "<option value=\"1\">Second</option>" + Environment.NewLine +
-                "<option selected=\"selected\" value=\"2\">Third</option>" + Environment.NewLine +
-                "<option value=\"3\">Fourth</option>" + Environment.NewLine +
+                "<option value=\"\">[Select Something]</option>" + "\r\n" +
+                "<option value=\"0\">First</option>" + "\r\n" +
+                "<option value=\"1\">Second</option>" + "\r\n" +
+                "<option selected=\"selected\" value=\"2\">Third</option>" + "\r\n" +
+                "<option value=\"3\">Fourth</option>" + "\r\n" +
                 "</select>",
                 html.ToHtmlString());
         }
@@ -2096,10 +2096,10 @@ namespace System.Web.Mvc.Html.Test
             // Assert
             Assert.Equal(
                 "<select baz=\"BazObjValue\" class=\"input-validation-error\" id=\"WithDisplay\" name=\"WithDisplay\">" +
-                "<option value=\"0\">First</option>" + Environment.NewLine +
-                "<option value=\"1\">Second</option>" + Environment.NewLine +
-                "<option selected=\"selected\" value=\"2\">Third</option>" + Environment.NewLine +
-                "<option value=\"3\">Fourth</option>" + Environment.NewLine +
+                "<option value=\"0\">First</option>" + "\r\n" +
+                "<option value=\"1\">Second</option>" + "\r\n" +
+                "<option selected=\"selected\" value=\"2\">Third</option>" + "\r\n" +
+                "<option value=\"3\">Fourth</option>" + "\r\n" +
                 "</select>",
                 html.ToHtmlString());
         }
@@ -2125,10 +2125,10 @@ namespace System.Web.Mvc.Html.Test
             // Assert
             Assert.Equal(
                 "<select baz=\"BazObjValue\" class=\"input-validation-error\" id=\"WithDisplay\" name=\"WithDisplay\">" +
-                "<option value=\"0\">First</option>" + Environment.NewLine +
-                "<option selected=\"selected\" value=\"1\">Second</option>" + Environment.NewLine +
-                "<option value=\"2\">Third</option>" + Environment.NewLine +
-                "<option value=\"3\">Fourth</option>" + Environment.NewLine +
+                "<option value=\"0\">First</option>" + "\r\n" +
+                "<option selected=\"selected\" value=\"1\">Second</option>" + "\r\n" +
+                "<option value=\"2\">Third</option>" + "\r\n" +
+                "<option value=\"3\">Fourth</option>" + "\r\n" +
                 "</select>",
                 html.ToHtmlString());
         }
@@ -2146,10 +2146,10 @@ namespace System.Web.Mvc.Html.Test
             // Assert
             Assert.Equal(
                 "<select foo-baz=\"BazObjValue\" id=\"WithDisplay\" name=\"WithDisplay\">" +
-                "<option value=\"0\">First</option>" + Environment.NewLine +
-                "<option value=\"1\">Second</option>" + Environment.NewLine +
-                "<option selected=\"selected\" value=\"2\">Third</option>" + Environment.NewLine +
-                "<option value=\"3\">Fourth</option>" + Environment.NewLine +
+                "<option value=\"0\">First</option>" + "\r\n" +
+                "<option value=\"1\">Second</option>" + "\r\n" +
+                "<option selected=\"selected\" value=\"2\">Third</option>" + "\r\n" +
+                "<option value=\"3\">Fourth</option>" + "\r\n" +
                 "</select>",
                 html.ToHtmlString());
         }
@@ -2167,10 +2167,10 @@ namespace System.Web.Mvc.Html.Test
             // Assert
             Assert.Equal(
                 "<select foo-baz=\"BazObjValue\" id=\"WithDisplay\" name=\"WithDisplay\">" +
-                "<option value=\"0\">First</option>" + Environment.NewLine +
-                "<option value=\"1\">Second</option>" + Environment.NewLine +
-                "<option selected=\"selected\" value=\"2\">Third</option>" + Environment.NewLine +
-                "<option value=\"3\">Fourth</option>" + Environment.NewLine +
+                "<option value=\"0\">First</option>" + "\r\n" +
+                "<option value=\"1\">Second</option>" + "\r\n" +
+                "<option selected=\"selected\" value=\"2\">Third</option>" + "\r\n" +
+                "<option value=\"3\">Fourth</option>" + "\r\n" +
                 "</select>",
                 html.ToHtmlString());
         }
@@ -2188,11 +2188,11 @@ namespace System.Web.Mvc.Html.Test
             // Assert
             Assert.Equal(
                 "<select baz=\"BazObjValue\" id=\"WithDisplay\" name=\"WithDisplay\">" +
-                "<option value=\"\"></option>" + Environment.NewLine +
-                "<option value=\"0\">First</option>" + Environment.NewLine +
-                "<option value=\"1\">Second</option>" + Environment.NewLine +
-                "<option selected=\"selected\" value=\"2\">Third</option>" + Environment.NewLine +
-                "<option value=\"3\">Fourth</option>" + Environment.NewLine +
+                "<option value=\"\"></option>" + "\r\n" +
+                "<option value=\"0\">First</option>" + "\r\n" +
+                "<option value=\"1\">Second</option>" + "\r\n" +
+                "<option selected=\"selected\" value=\"2\">Third</option>" + "\r\n" +
+                "<option value=\"3\">Fourth</option>" + "\r\n" +
                 "</select>",
                 html.ToHtmlString());
         }
@@ -2210,11 +2210,11 @@ namespace System.Web.Mvc.Html.Test
             // Assert
             Assert.Equal(
                 "<select baz=\"BazObjValue\" id=\"WithDisplay\" name=\"WithDisplay\">" +
-                "<option value=\"\">[Select Something]</option>" + Environment.NewLine +
-                "<option value=\"0\">First</option>" + Environment.NewLine +
-                "<option value=\"1\">Second</option>" + Environment.NewLine +
-                "<option selected=\"selected\" value=\"2\">Third</option>" + Environment.NewLine +
-                "<option value=\"3\">Fourth</option>" + Environment.NewLine +
+                "<option value=\"\">[Select Something]</option>" + "\r\n" +
+                "<option value=\"0\">First</option>" + "\r\n" +
+                "<option value=\"1\">Second</option>" + "\r\n" +
+                "<option selected=\"selected\" value=\"2\">Third</option>" + "\r\n" +
+                "<option value=\"3\">Fourth</option>" + "\r\n" +
                 "</select>",
                 html.ToHtmlString());
         }
@@ -2236,10 +2236,10 @@ namespace System.Web.Mvc.Html.Test
             // Assert
             Assert.Equal(
                 "<select baz=\"BazObjValue\" id=\"MyPrefix_WithDisplay\" name=\"MyPrefix.WithDisplay\">" +
-                "<option value=\"0\">First</option>" + Environment.NewLine +
-                "<option value=\"1\">Second</option>" + Environment.NewLine +
-                "<option selected=\"selected\" value=\"2\">Third</option>" + Environment.NewLine +
-                "<option value=\"3\">Fourth</option>" + Environment.NewLine +
+                "<option value=\"0\">First</option>" + "\r\n" +
+                "<option value=\"1\">Second</option>" + "\r\n" +
+                "<option selected=\"selected\" value=\"2\">Third</option>" + "\r\n" +
+                "<option value=\"3\">Fourth</option>" + "\r\n" +
                 "</select>",
                 html.ToHtmlString());
         }
@@ -2261,10 +2261,10 @@ namespace System.Web.Mvc.Html.Test
             // Assert
             Assert.Equal(
                 "<select baz=\"BazObjValue\" id=\"MyPrefix\" name=\"MyPrefix\">" +
-                "<option value=\"0\">First</option>" + Environment.NewLine +
-                "<option value=\"1\">Second</option>" + Environment.NewLine +
-                "<option selected=\"selected\" value=\"2\">Third</option>" + Environment.NewLine +
-                "<option value=\"3\">Fourth</option>" + Environment.NewLine +
+                "<option value=\"0\">First</option>" + "\r\n" +
+                "<option value=\"1\">Second</option>" + "\r\n" +
+                "<option selected=\"selected\" value=\"2\">Third</option>" + "\r\n" +
+                "<option value=\"3\">Fourth</option>" + "\r\n" +
                 "</select>",
                 html.ToHtmlString());
         }
@@ -2360,9 +2360,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select id=\"foo\" multiple=\"multiple\" name=\"foo\"><option selected=\"selected\" value=\"A\">Alpha</option>" + Environment.NewLine
-              + "<option value=\"B\">Bravo</option>" + Environment.NewLine
-              + "<option selected=\"selected\" value=\"C\">Charlie</option>" + Environment.NewLine
+                "<select id=\"foo\" multiple=\"multiple\" name=\"foo\"><option selected=\"selected\" value=\"A\">Alpha</option>" + "\r\n"
+              + "<option value=\"B\">Bravo</option>" + "\r\n"
+              + "<option selected=\"selected\" value=\"C\">Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -2383,9 +2383,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select data-val=\"true\" data-val-type=\"error\" id=\"foo\" multiple=\"multiple\" name=\"foo\"><option selected=\"selected\" value=\"A\">Alpha</option>" + Environment.NewLine
-              + "<option value=\"B\">Bravo</option>" + Environment.NewLine
-              + "<option selected=\"selected\" value=\"C\">Charlie</option>" + Environment.NewLine
+                "<select data-val=\"true\" data-val-type=\"error\" id=\"foo\" multiple=\"multiple\" name=\"foo\"><option selected=\"selected\" value=\"A\">Alpha</option>" + "\r\n"
+              + "<option value=\"B\">Bravo</option>" + "\r\n"
+              + "<option selected=\"selected\" value=\"C\">Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -2402,9 +2402,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select id=\"foo\" multiple=\"multiple\" name=\"foo\"><option>Alpha</option>" + Environment.NewLine
-              + "<option selected=\"selected\">Bravo</option>" + Environment.NewLine
-              + "<option>Charlie</option>" + Environment.NewLine
+                "<select id=\"foo\" multiple=\"multiple\" name=\"foo\"><option>Alpha</option>" + "\r\n"
+              + "<option selected=\"selected\">Bravo</option>" + "\r\n"
+              + "<option>Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -2422,9 +2422,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select class=\"input-validation-error\" id=\"foo\" multiple=\"multiple\" name=\"foo\"><option>Alpha</option>" + Environment.NewLine
-              + "<option selected=\"selected\">Bravo</option>" + Environment.NewLine
-              + "<option selected=\"selected\">Charlie</option>" + Environment.NewLine
+                "<select class=\"input-validation-error\" id=\"foo\" multiple=\"multiple\" name=\"foo\"><option>Alpha</option>" + "\r\n"
+              + "<option selected=\"selected\">Bravo</option>" + "\r\n"
+              + "<option selected=\"selected\">Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -2442,9 +2442,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select class=\"input-validation-error foo-class\" id=\"foo\" multiple=\"multiple\" name=\"foo\"><option>Alpha</option>" + Environment.NewLine
-              + "<option selected=\"selected\">Bravo</option>" + Environment.NewLine
-              + "<option selected=\"selected\">Charlie</option>" + Environment.NewLine
+                "<select class=\"input-validation-error foo-class\" id=\"foo\" multiple=\"multiple\" name=\"foo\"><option>Alpha</option>" + "\r\n"
+              + "<option selected=\"selected\">Bravo</option>" + "\r\n"
+              + "<option selected=\"selected\">Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -2461,9 +2461,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select id=\"foo\" multiple=\"multiple\" name=\"foo\"><option>Alpha</option>" + Environment.NewLine
-              + "<option>Bravo</option>" + Environment.NewLine
-              + "<option selected=\"selected\">Charlie</option>" + Environment.NewLine
+                "<select id=\"foo\" multiple=\"multiple\" name=\"foo\"><option>Alpha</option>" + "\r\n"
+              + "<option>Bravo</option>" + "\r\n"
+              + "<option selected=\"selected\">Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -2482,9 +2482,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select baz=\"BazValue\" id=\"foo\" multiple=\"multiple\" name=\"foo\"><option>Alpha</option>" + Environment.NewLine
-              + "<option>Bravo</option>" + Environment.NewLine
-              + "<option>Charlie</option>" + Environment.NewLine
+                "<select baz=\"BazValue\" id=\"foo\" multiple=\"multiple\" name=\"foo\"><option>Alpha</option>" + "\r\n"
+              + "<option>Bravo</option>" + "\r\n"
+              + "<option>Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -2501,9 +2501,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select baz=\"BazValue\" id=\"foo\" multiple=\"multiple\" name=\"foo\"><option>Alpha</option>" + Environment.NewLine
-              + "<option>Bravo</option>" + Environment.NewLine
-              + "<option>Charlie</option>" + Environment.NewLine
+                "<select baz=\"BazValue\" id=\"foo\" multiple=\"multiple\" name=\"foo\"><option>Alpha</option>" + "\r\n"
+              + "<option>Bravo</option>" + "\r\n"
+              + "<option>Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -2524,9 +2524,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select id=\"foo\" multiple=\"multiple\" myAttr=\"myValue\" name=\"foo\"><option>Alpha</option>" + Environment.NewLine
-              + "<option>Bravo</option>" + Environment.NewLine
-              + "<option>Charlie</option>" + Environment.NewLine
+                "<select id=\"foo\" multiple=\"multiple\" myAttr=\"myValue\" name=\"foo\"><option>Alpha</option>" + "\r\n"
+              + "<option>Bravo</option>" + "\r\n"
+              + "<option>Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -2567,9 +2567,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select id=\"foo\" multiple=\"multiple\" name=\"foo\"><option>Alpha</option>" + Environment.NewLine
-              + "<option>Bravo</option>" + Environment.NewLine
-              + "<option selected=\"selected\">Charlie</option>" + Environment.NewLine
+                "<select id=\"foo\" multiple=\"multiple\" name=\"foo\"><option>Alpha</option>" + "\r\n"
+              + "<option>Bravo</option>" + "\r\n"
+              + "<option selected=\"selected\">Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -2586,9 +2586,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select baz=\"BazObjValue\" id=\"foo\" multiple=\"multiple\" name=\"foo\"><option>Alpha</option>" + Environment.NewLine
-              + "<option>Bravo</option>" + Environment.NewLine
-              + "<option>Charlie</option>" + Environment.NewLine
+                "<select baz=\"BazObjValue\" id=\"foo\" multiple=\"multiple\" name=\"foo\"><option>Alpha</option>" + "\r\n"
+              + "<option>Bravo</option>" + "\r\n"
+              + "<option>Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -2605,9 +2605,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select foo-baz=\"BazObjValue\" id=\"foo\" multiple=\"multiple\" name=\"foo\"><option>Alpha</option>" + Environment.NewLine
-              + "<option>Bravo</option>" + Environment.NewLine
-              + "<option>Charlie</option>" + Environment.NewLine
+                "<select foo-baz=\"BazObjValue\" id=\"foo\" multiple=\"multiple\" name=\"foo\"><option>Alpha</option>" + "\r\n"
+              + "<option>Bravo</option>" + "\r\n"
+              + "<option>Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -2624,9 +2624,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select id=\"foo\" multiple=\"multiple\" name=\"foo\"><option value=\"123456789\">John</option>" + Environment.NewLine
-              + "<option value=\"987654321\">Jane</option>" + Environment.NewLine
-              + "<option selected=\"selected\" value=\"111111111\">Joe</option>" + Environment.NewLine
+                "<select id=\"foo\" multiple=\"multiple\" name=\"foo\"><option value=\"123456789\">John</option>" + "\r\n"
+              + "<option value=\"987654321\">Jane</option>" + "\r\n"
+              + "<option selected=\"selected\" value=\"111111111\">Joe</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -2648,11 +2648,11 @@ namespace System.Web.Mvc.Html.Test
             // Assert
             Assert.Equal(
                 "<select id=\"foo\" multiple=\"multiple\" name=\"foo\">" +
-                "<option selected=\"selected\" value=\"\"></option>" + Environment.NewLine +
-                "<option value=\"Zero\">Zero</option>" + Environment.NewLine +
-                "<option selected=\"selected\" value=\"One\">One</option>" + Environment.NewLine +
-                "<option value=\"Two\">Two</option>" + Environment.NewLine +
-                "<option selected=\"selected\" value=\"Three\">Three</option>" + Environment.NewLine +
+                "<option selected=\"selected\" value=\"\"></option>" + "\r\n" +
+                "<option value=\"Zero\">Zero</option>" + "\r\n" +
+                "<option selected=\"selected\" value=\"One\">One</option>" + "\r\n" +
+                "<option value=\"Two\">Two</option>" + "\r\n" +
+                "<option selected=\"selected\" value=\"Three\">Three</option>" + "\r\n" +
                 "</select>",
                 html.ToHtmlString());
         }
@@ -2674,11 +2674,11 @@ namespace System.Web.Mvc.Html.Test
             // Assert
             Assert.Equal(
                 "<select id=\"foo\" multiple=\"multiple\" name=\"foo\">" +
-                "<option selected=\"selected\" value=\"\"></option>" + Environment.NewLine +
-                "<option value=\"0\">Zero</option>" + Environment.NewLine +
-                "<option selected=\"selected\" value=\"1\">One</option>" + Environment.NewLine +
-                "<option value=\"2\">Two</option>" + Environment.NewLine +
-                "<option selected=\"selected\" value=\"3\">Three</option>" + Environment.NewLine +
+                "<option selected=\"selected\" value=\"\"></option>" + "\r\n" +
+                "<option value=\"0\">Zero</option>" + "\r\n" +
+                "<option selected=\"selected\" value=\"1\">One</option>" + "\r\n" +
+                "<option value=\"2\">Two</option>" + "\r\n" +
+                "<option selected=\"selected\" value=\"3\">Three</option>" + "\r\n" +
                 "</select>",
                 html.ToHtmlString());
         }
@@ -2723,9 +2723,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select id=\"foo\" multiple=\"multiple\" name=\"foo\"><option selected=\"selected\" value=\"123456789\">John</option>" + Environment.NewLine
-              + "<option value=\"987654321\">Jane</option>" + Environment.NewLine
-              + "<option selected=\"selected\" value=\"111111111\">Joe</option>" + Environment.NewLine
+                "<select id=\"foo\" multiple=\"multiple\" name=\"foo\"><option selected=\"selected\" value=\"123456789\">John</option>" + "\r\n"
+              + "<option value=\"987654321\">Jane</option>" + "\r\n"
+              + "<option selected=\"selected\" value=\"111111111\">Joe</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -2742,9 +2742,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select id=\"foo\" multiple=\"multiple\" name=\"foo\"><option value=\"123456789\">John</option>" + Environment.NewLine
-              + "<option value=\"987654321\">Jane</option>" + Environment.NewLine
-              + "<option selected=\"selected\" value=\"111111111\">Joe</option>" + Environment.NewLine
+                "<select id=\"foo\" multiple=\"multiple\" name=\"foo\"><option value=\"123456789\">John</option>" + "\r\n"
+              + "<option value=\"987654321\">Jane</option>" + "\r\n"
+              + "<option selected=\"selected\" value=\"111111111\">Joe</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -2762,9 +2762,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select baz=\"BazObjValue\" id=\"MyPrefix_foo\" multiple=\"multiple\" name=\"MyPrefix.foo\"><option>Alpha</option>" + Environment.NewLine
-              + "<option>Bravo</option>" + Environment.NewLine
-              + "<option>Charlie</option>" + Environment.NewLine
+                "<select baz=\"BazObjValue\" id=\"MyPrefix_foo\" multiple=\"multiple\" name=\"MyPrefix.foo\"><option>Alpha</option>" + "\r\n"
+              + "<option>Bravo</option>" + "\r\n"
+              + "<option>Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -2782,9 +2782,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select baz=\"BazObjValue\" id=\"MyPrefix\" multiple=\"multiple\" name=\"MyPrefix\"><option>Alpha</option>" + Environment.NewLine
-              + "<option>Bravo</option>" + Environment.NewLine
-              + "<option>Charlie</option>" + Environment.NewLine
+                "<select baz=\"BazObjValue\" id=\"MyPrefix\" multiple=\"multiple\" name=\"MyPrefix\"><option>Alpha</option>" + "\r\n"
+              + "<option>Bravo</option>" + "\r\n"
+              + "<option>Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -2802,9 +2802,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select id=\"MyPrefix_foo\" multiple=\"multiple\" name=\"MyPrefix.foo\"><option>Alpha</option>" + Environment.NewLine
-              + "<option>Bravo</option>" + Environment.NewLine
-              + "<option selected=\"selected\">Charlie</option>" + Environment.NewLine
+                "<select id=\"MyPrefix_foo\" multiple=\"multiple\" name=\"MyPrefix.foo\"><option>Alpha</option>" + "\r\n"
+              + "<option>Bravo</option>" + "\r\n"
+              + "<option selected=\"selected\">Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -2918,9 +2918,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select id=\"foo\" multiple=\"multiple\" name=\"foo\"><option selected=\"selected\" value=\"A\">Alpha</option>" + Environment.NewLine
-              + "<option value=\"B\">Bravo</option>" + Environment.NewLine
-              + "<option selected=\"selected\" value=\"C\">Charlie</option>" + Environment.NewLine
+                "<select id=\"foo\" multiple=\"multiple\" name=\"foo\"><option selected=\"selected\" value=\"A\">Alpha</option>" + "\r\n"
+              + "<option value=\"B\">Bravo</option>" + "\r\n"
+              + "<option selected=\"selected\" value=\"C\">Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -2941,9 +2941,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select data-val=\"true\" data-val-type=\"error\" id=\"foo\" multiple=\"multiple\" name=\"foo\"><option selected=\"selected\" value=\"A\">Alpha</option>" + Environment.NewLine
-              + "<option value=\"B\">Bravo</option>" + Environment.NewLine
-              + "<option selected=\"selected\" value=\"C\">Charlie</option>" + Environment.NewLine
+                "<select data-val=\"true\" data-val-type=\"error\" id=\"foo\" multiple=\"multiple\" name=\"foo\"><option selected=\"selected\" value=\"A\">Alpha</option>" + "\r\n"
+              + "<option value=\"B\">Bravo</option>" + "\r\n"
+              + "<option selected=\"selected\" value=\"C\">Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -2967,9 +2967,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select data-val=\"true\" data-val-required=\"The foo field is required.\" id=\"MyPrefix_foo\" multiple=\"multiple\" name=\"MyPrefix.foo\"><option value=\"A\">Alpha</option>" + Environment.NewLine
-              + "<option value=\"B\">Bravo</option>" + Environment.NewLine
-              + "<option selected=\"selected\" value=\"C\">Charlie</option>" + Environment.NewLine
+                "<select data-val=\"true\" data-val-required=\"The foo field is required.\" id=\"MyPrefix_foo\" multiple=\"multiple\" name=\"MyPrefix.foo\"><option value=\"A\">Alpha</option>" + "\r\n"
+              + "<option value=\"B\">Bravo</option>" + "\r\n"
+              + "<option selected=\"selected\" value=\"C\">Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -2986,9 +2986,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select id=\"foo\" multiple=\"multiple\" name=\"foo\"><option>Alpha</option>" + Environment.NewLine
-              + "<option selected=\"selected\">Bravo</option>" + Environment.NewLine
-              + "<option>Charlie</option>" + Environment.NewLine
+                "<select id=\"foo\" multiple=\"multiple\" name=\"foo\"><option>Alpha</option>" + "\r\n"
+              + "<option selected=\"selected\">Bravo</option>" + "\r\n"
+              + "<option>Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -3006,9 +3006,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select id=\"foo\" multiple=\"multiple\" name=\"foo\"><option>Alpha</option>" + Environment.NewLine
-              + "<option selected=\"selected\">Bravo</option>" + Environment.NewLine
-              + "<option>Charlie</option>" + Environment.NewLine
+                "<select id=\"foo\" multiple=\"multiple\" name=\"foo\"><option>Alpha</option>" + "\r\n"
+              + "<option selected=\"selected\">Bravo</option>" + "\r\n"
+              + "<option>Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -3029,9 +3029,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select id=\"foo\" multiple=\"multiple\" name=\"foo\"><option>Alpha</option>" + Environment.NewLine
-              + "<option selected=\"selected\">Bravo</option>" + Environment.NewLine
-              + "<option>Charlie</option>" + Environment.NewLine
+                "<select id=\"foo\" multiple=\"multiple\" name=\"foo\"><option>Alpha</option>" + "\r\n"
+              + "<option selected=\"selected\">Bravo</option>" + "\r\n"
+              + "<option>Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -3048,9 +3048,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select class=\"input-validation-error\" id=\"foo\" multiple=\"multiple\" name=\"foo\"><option>Alpha</option>" + Environment.NewLine
-              + "<option selected=\"selected\">Bravo</option>" + Environment.NewLine
-              + "<option selected=\"selected\">Charlie</option>" + Environment.NewLine
+                "<select class=\"input-validation-error\" id=\"foo\" multiple=\"multiple\" name=\"foo\"><option>Alpha</option>" + "\r\n"
+              + "<option selected=\"selected\">Bravo</option>" + "\r\n"
+              + "<option selected=\"selected\">Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -3067,9 +3067,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select class=\"input-validation-error foo-class\" id=\"foo\" multiple=\"multiple\" name=\"foo\"><option>Alpha</option>" + Environment.NewLine
-              + "<option selected=\"selected\">Bravo</option>" + Environment.NewLine
-              + "<option selected=\"selected\">Charlie</option>" + Environment.NewLine
+                "<select class=\"input-validation-error foo-class\" id=\"foo\" multiple=\"multiple\" name=\"foo\"><option>Alpha</option>" + "\r\n"
+              + "<option selected=\"selected\">Bravo</option>" + "\r\n"
+              + "<option selected=\"selected\">Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -3086,9 +3086,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select baz=\"BazValue\" id=\"foo\" multiple=\"multiple\" name=\"foo\"><option>Alpha</option>" + Environment.NewLine
-              + "<option>Bravo</option>" + Environment.NewLine
-              + "<option>Charlie</option>" + Environment.NewLine
+                "<select baz=\"BazValue\" id=\"foo\" multiple=\"multiple\" name=\"foo\"><option>Alpha</option>" + "\r\n"
+              + "<option>Bravo</option>" + "\r\n"
+              + "<option>Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -3108,9 +3108,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select id=\"foo\" multiple=\"multiple\" myAttr=\"myValue\" name=\"foo\"><option>Alpha</option>" + Environment.NewLine
-              + "<option>Bravo</option>" + Environment.NewLine
-              + "<option>Charlie</option>" + Environment.NewLine
+                "<select id=\"foo\" multiple=\"multiple\" myAttr=\"myValue\" name=\"foo\"><option>Alpha</option>" + "\r\n"
+              + "<option>Bravo</option>" + "\r\n"
+              + "<option>Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -3127,9 +3127,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select id=\"foo\" multiple=\"multiple\" name=\"foo\"><option>Alpha</option>" + Environment.NewLine
-              + "<option>Bravo</option>" + Environment.NewLine
-              + "<option selected=\"selected\">Charlie</option>" + Environment.NewLine
+                "<select id=\"foo\" multiple=\"multiple\" name=\"foo\"><option>Alpha</option>" + "\r\n"
+              + "<option>Bravo</option>" + "\r\n"
+              + "<option selected=\"selected\">Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -3146,9 +3146,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select baz=\"BazObjValue\" id=\"foo\" multiple=\"multiple\" name=\"foo\"><option>Alpha</option>" + Environment.NewLine
-              + "<option>Bravo</option>" + Environment.NewLine
-              + "<option>Charlie</option>" + Environment.NewLine
+                "<select baz=\"BazObjValue\" id=\"foo\" multiple=\"multiple\" name=\"foo\"><option>Alpha</option>" + "\r\n"
+              + "<option>Bravo</option>" + "\r\n"
+              + "<option>Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -3165,9 +3165,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select foo-baz=\"BazObjValue\" id=\"foo\" multiple=\"multiple\" name=\"foo\"><option>Alpha</option>" + Environment.NewLine
-              + "<option>Bravo</option>" + Environment.NewLine
-              + "<option>Charlie</option>" + Environment.NewLine
+                "<select foo-baz=\"BazObjValue\" id=\"foo\" multiple=\"multiple\" name=\"foo\"><option>Alpha</option>" + "\r\n"
+              + "<option>Bravo</option>" + "\r\n"
+              + "<option>Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -3184,9 +3184,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select id=\"foo\" multiple=\"multiple\" name=\"foo\"><option value=\"123456789\">John</option>" + Environment.NewLine
-              + "<option value=\"987654321\">Jane</option>" + Environment.NewLine
-              + "<option selected=\"selected\" value=\"111111111\">Joe</option>" + Environment.NewLine
+                "<select id=\"foo\" multiple=\"multiple\" name=\"foo\"><option value=\"123456789\">John</option>" + "\r\n"
+              + "<option value=\"987654321\">Jane</option>" + "\r\n"
+              + "<option selected=\"selected\" value=\"111111111\">Joe</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -3231,9 +3231,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select id=\"foo\" multiple=\"multiple\" name=\"foo\"><option selected=\"selected\" value=\"123456789\">John</option>" + Environment.NewLine
-              + "<option value=\"987654321\">Jane</option>" + Environment.NewLine
-              + "<option selected=\"selected\" value=\"111111111\">Joe</option>" + Environment.NewLine
+                "<select id=\"foo\" multiple=\"multiple\" name=\"foo\"><option selected=\"selected\" value=\"123456789\">John</option>" + "\r\n"
+              + "<option value=\"987654321\">Jane</option>" + "\r\n"
+              + "<option selected=\"selected\" value=\"111111111\">Joe</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -3250,9 +3250,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select id=\"foo\" multiple=\"multiple\" name=\"foo\"><option value=\"123456789\">John</option>" + Environment.NewLine
-              + "<option value=\"987654321\">Jane</option>" + Environment.NewLine
-              + "<option selected=\"selected\" value=\"111111111\">Joe</option>" + Environment.NewLine
+                "<select id=\"foo\" multiple=\"multiple\" name=\"foo\"><option value=\"123456789\">John</option>" + "\r\n"
+              + "<option value=\"987654321\">Jane</option>" + "\r\n"
+              + "<option selected=\"selected\" value=\"111111111\">Joe</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -3270,9 +3270,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select baz=\"BazObjValue\" id=\"MyPrefix_foo\" multiple=\"multiple\" name=\"MyPrefix.foo\"><option>Alpha</option>" + Environment.NewLine
-              + "<option>Bravo</option>" + Environment.NewLine
-              + "<option>Charlie</option>" + Environment.NewLine
+                "<select baz=\"BazObjValue\" id=\"MyPrefix_foo\" multiple=\"multiple\" name=\"MyPrefix.foo\"><option>Alpha</option>" + "\r\n"
+              + "<option>Bravo</option>" + "\r\n"
+              + "<option>Charlie</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -3290,9 +3290,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                "<select id=\"MyPrefix_foo\" multiple=\"multiple\" name=\"MyPrefix.foo\"><option selected=\"selected\" value=\"123456789\">John</option>" + Environment.NewLine
-              + "<option value=\"987654321\">Jane</option>" + Environment.NewLine
-              + "<option selected=\"selected\" value=\"111111111\">Joe</option>" + Environment.NewLine
+                "<select id=\"MyPrefix_foo\" multiple=\"multiple\" name=\"MyPrefix.foo\"><option selected=\"selected\" value=\"123456789\">John</option>" + "\r\n"
+              + "<option value=\"987654321\">Jane</option>" + "\r\n"
+              + "<option selected=\"selected\" value=\"111111111\">Joe</option>" + "\r\n"
               + "</select>",
                 html.ToHtmlString());
         }
@@ -3317,36 +3317,36 @@ namespace System.Web.Mvc.Html.Test
                 // DropDownList(name, selectList, optionLabel)
                 new
                 {
-                    Html = "<select id=\"foo\" name=\"foo\"><option selected=\"selected\" value=\"01/01/1900 00:00:00\">Alpha</option>" + Environment.NewLine
-                         + "<option value=\"01/01/1900 00:00:01\">Bravo</option>" + Environment.NewLine
-                         + "<option value=\"01/01/1900 00:00:02\">Charlie</option>" + Environment.NewLine
+                    Html = "<select id=\"foo\" name=\"foo\"><option selected=\"selected\" value=\"01/01/1900 00:00:00\">Alpha</option>" + "\r\n"
+                         + "<option value=\"01/01/1900 00:00:01\">Bravo</option>" + "\r\n"
+                         + "<option value=\"01/01/1900 00:00:02\">Charlie</option>" + "\r\n"
                          + "</select>",
                     Action = new Func<MvcHtmlString>(() => helper.DropDownList("foo", selectList, (string)null))
                 },
                 // DropDownList(name, selectList, optionLabel) (With default value selected from ViewData)
                 new
                 {
-                    Html = "<select id=\"bar\" name=\"bar\"><option value=\"01/01/1900 00:00:00\">Alpha</option>" + Environment.NewLine
-                         + "<option selected=\"selected\" value=\"01/01/1900 00:00:01\">Bravo</option>" + Environment.NewLine
-                         + "<option value=\"01/01/1900 00:00:02\">Charlie</option>" + Environment.NewLine
+                    Html = "<select id=\"bar\" name=\"bar\"><option value=\"01/01/1900 00:00:00\">Alpha</option>" + "\r\n"
+                         + "<option selected=\"selected\" value=\"01/01/1900 00:00:01\">Bravo</option>" + "\r\n"
+                         + "<option value=\"01/01/1900 00:00:02\">Charlie</option>" + "\r\n"
                          + "</select>",
                     Action = new Func<MvcHtmlString>(() => defaultValueHelper.DropDownList("bar", selectList, (string)null))
                 },
                 // ListBox(name, selectList)
                 new
                 {
-                    Html = "<select id=\"foo\" multiple=\"multiple\" name=\"foo\"><option selected=\"selected\" value=\"01/01/1900 00:00:00\">Alpha</option>" + Environment.NewLine
-                         + "<option value=\"01/01/1900 00:00:01\">Bravo</option>" + Environment.NewLine
-                         + "<option value=\"01/01/1900 00:00:02\">Charlie</option>" + Environment.NewLine
+                    Html = "<select id=\"foo\" multiple=\"multiple\" name=\"foo\"><option selected=\"selected\" value=\"01/01/1900 00:00:00\">Alpha</option>" + "\r\n"
+                         + "<option value=\"01/01/1900 00:00:01\">Bravo</option>" + "\r\n"
+                         + "<option value=\"01/01/1900 00:00:02\">Charlie</option>" + "\r\n"
                          + "</select>",
                     Action = new Func<MvcHtmlString>(() => helper.ListBox("foo", selectList))
                 },
                 // ListBox(name, selectList) (With default value selected from ViewData)
                 new
                 {
-                    Html = "<select id=\"foo\" multiple=\"multiple\" name=\"foo\"><option value=\"01/01/1900 00:00:00\">Alpha</option>" + Environment.NewLine
-                         + "<option selected=\"selected\" value=\"01/01/1900 00:00:01\">Bravo</option>" + Environment.NewLine
-                         + "<option value=\"01/01/1900 00:00:02\">Charlie</option>" + Environment.NewLine
+                    Html = "<select id=\"foo\" multiple=\"multiple\" name=\"foo\"><option value=\"01/01/1900 00:00:00\">Alpha</option>" + "\r\n"
+                         + "<option selected=\"selected\" value=\"01/01/1900 00:00:01\">Bravo</option>" + "\r\n"
+                         + "<option value=\"01/01/1900 00:00:02\">Charlie</option>" + "\r\n"
                          + "</select>",
                     Action = new Func<MvcHtmlString>(() => defaultValueHelper.ListBox("foo", selectList))
                 }

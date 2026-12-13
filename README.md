@@ -1,29 +1,83 @@
-# ASP.NET MVC, Web API, Web Pages, and Razor
+# MVC 6: ASP.NET MVC 5.3 on .NET 10
 
-## Note: This repo is for ASP.NET MVC 5.x, Web API 2.x, and Web Pages 3.x. For ASP.NET Core MVC, check the [AspNetCore repo](https://github.com/aspnet/AspNetCore).
+ASP.NET MVC 5.3, Web Pages 3, Razor 3, the Ajax helpers and the `System.Web` API under them, built for .NET 10.
+An MVC 5 app keeps its controllers, views, `Global.asax`, `web.config`, filters, model binders and Ajax forms.
+It targets `net10.0`, references the `Mvc6` package in place of `Microsoft.AspNet.Mvc`, rebuilds and runs as an ordinary .NET 10 app on Kestrel.
 
-ASP.NET MVC is a web framework that gives you a powerful, patterns-based way to build dynamic websites and Web APIs. ASP.NET MVC enables a clean separation of concerns and gives you full control over markup.
+The public API keeps MVC 5.3's and .NET Framework 4.8's names, namespaces and assembly names, so app code and third-party
+MVC 5 libraries compile and load without changes. What does change is listed in [BREAKING-CHANGES.md](BREAKING-CHANGES.md).
 
-This repo includes:
+## Move an app
 
-* ASP.NET MVC 5.x
-* ASP.NET Web API 2.x
-* ASP.NET Web Pages 3.x
-* ASP.NET Razor 3.x
+```
+dotnet tool install -g Mvc6.Upgrade --prerelease
+mvc6-upgrade path/to/MyApp.csproj
+cd path/to/MyApp
+dotnet run
+```
 
-### Contributing
+`mvc6-upgrade` rewrites the project as an SDK-style `net10.0` project (it keeps the original as `MyApp.csproj.net48`):
 
-Check out the [contributing](CONTRIBUTING.md) page to see the best places to log issues and start discussions.
+- `packages.config` becomes `PackageReference`; MVC, Web Pages, Razor and the old compiler packages give way to `Mvc6`.
+- Project references are upgraded the same way.
+- Web Forms code-behind and Glimpse are left out, and each removal is reported.
+- `web.config` keeps working as it is; only `webpages:Version` is set to 3.0.0.0.
 
-### Tags and releases
+Or by hand:
 
-Git tag or branch|Other products|MVC package versions|Web API package (product) versions|Web Pages package versions
---------|--------------|------------|------------|------------
-[v2.0.4](https://github.com/aspnet/AspNetWebStack/tree/v2.0.4)||4.0.40804|4.0.30506|2.0.30506
-[v2.1](https://github.com/aspnet/AspNetWebStack/tree/v2.1)|ASP.NET and Web Tools 2012.2, VS 2012 Update 2 (not on http://nuget.org)|v4 2012.2 Update RTM|v1 2012.2 Update RTM|v2 2012.2 Update RTM
-[v3.0.2](https://github.com/aspnet/AspNetWebStack/tree/v3.0.2)||5.0.2|5.0.1 (2.0.1)|3.0.1
-[v3.1.3](https://github.com/aspnet/AspNetWebStack/tree/v3.1.3)||5.1.3|5.1.2 (2.1.2)|3.1.2
-[v3.2.6](https://github.com/aspnet/AspNetWebStack/tree/v3.2.6)||5.2.6|5.2.6|3.2.6
-[v3.2.7](https://github.com/aspnet/AspNetWebStack/tree/v3.2.7)||5.2.7|5.2.7|3.2.7
-[v3.2.8](https://github.com/aspnet/AspNetWebStack/tree/v3.2.8)||5.2.8|5.2.8|3.2.8
-[main](https://github.com/aspnet/AspNetWebStack/tree/main)|New work e.g. MVC 5.2.9-preview1||||
+```xml
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Mvc6" Version="6.0.0-preview.1" />
+  </ItemGroup>
+</Project>
+```
+
+The package adds the entry point (`Global.asax` starts the app as before), publishes `Views`, `Content`, `Scripts`, `web.config`
+and the rest of the site with `dotnet publish`, and at build time patches .NET Framework libraries from NuGet that call members
+.NET 10 removed (for example `AppDomain.RelativeSearchPath`). Kestrel serves the app; `--urls` and `ASPNETCORE_URLS` set the address.
+
+## Packages
+
+| Package | Assembly |
+|---|---|
+| `Mvc6` | the app-facing package: hosting, entry point, build targets; depends on all of the below |
+| `Mvc6.System.Web.Mvc` | System.Web.Mvc 5.3 |
+| `Mvc6.System.Web` | System.Web, with 4.8's public API |
+| `Mvc6.System.Web.Razor`, `Mvc6.System.Web.WebPages`, `Mvc6.System.Web.WebPages.Razor`, `Mvc6.System.Web.WebPages.Deployment`, `Mvc6.System.Web.Helpers` | Razor 3 and Web Pages 3 |
+| `Mvc6.System.Web.Extensions`, `Mvc6.System.Web.ApplicationServices`, `Mvc6.System.Net.Http.WebRequest`, `Mvc6.System.Data.Linq`, `Mvc6.Microsoft.Web.Infrastructure` | the rest of the 4.8 surface MVC apps reference |
+| `Mvc6.SystemWebAdapters`, `Mvc6.SystemWebAdapters.Abstractions`, `Mvc6.SystemWebAdapters.CoreServices` | Microsoft's System.Web adapters 2.3.0, changed to behave as 4.8 |
+| `Mvc6.Upgrade` | the `mvc6-upgrade` tool |
+
+## How it is checked
+
+- **Real apps:** 71 open-source MVC 5 apps (the Apress *Pro ASP.NET MVC 5* books and `aspnet/samples`), upgraded with `mvc6-upgrade`,
+  built against these packages and crawled page by page and form by form. All 71 build. 54 run clean and 14 fail only on pages that
+  need their SQL Server database. Of the other 3, one calls a web site, one page has no view in the book's own code (it fails on 4.8
+  too), and one uses .NET Framework's Entity Framework 4. `tools/realapps` runs it.
+- **End to end:** 63 of 63 checks on the sample app in `samples/Contoso` (auth, roles, session, profile, caches, config, resources,
+  sockets, errors, flushing, handlers, request collections), 5 of 5 Ajax checks with `jquery.unobtrusive-ajax` in a browser DOM, and a clean
+  shutdown. `tools/run.sh`, `tools/verify.sh`, `tools/e2e`, `tools/shutdown-check.sh`.
+- **Load:** 500 users × 20 rounds, 45,183 requests, 0 failures. `tools/loadtest`.
+- **MVC 5.3's own tests:** 8,150 of 8,352 pass on .NET 10. The rest need GDI+ (WebImage), test the Web Forms view engine, use
+  `Thread.Abort` or `BinaryFormatter`, or expect .NET Framework's exact exception wording, type names or culture data.
+
+## Build
+
+```
+dotnet build Mvc6.slnx -c Release
+dotnet test Mvc6.slnx -c Release
+dotnet pack Mvc6.slnx -c Release -o artifacts/packages
+```
+
+Pushing a `v*` tag builds, tests and publishes the packages to nuget.org (`.github/workflows`).
+
+## Sources
+
+MVC 5.3.1 and its tests come from [aspnet/AspNetWebStack](https://github.com/aspnet/AspNetWebStack), `System.Web` from the
+[.NET Framework reference source](https://github.com/microsoft/referencesource), and the adapters from
+[dotnet/systemweb-adapters](https://github.com/dotnet/systemweb-adapters). Licensed under Apache 2.0 and MIT, as those are.

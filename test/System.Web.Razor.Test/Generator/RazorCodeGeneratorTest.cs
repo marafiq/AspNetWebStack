@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 //#define GENERATE_BASELINES
@@ -152,7 +152,7 @@ namespace System.Web.Razor.Test.Generator
             options.IndentString = String.Empty;
 
             StringBuilder output = new StringBuilder();
-            using (StringWriter writer = new StringWriter(output))
+            using (StringWriter writer = new StringWriter(output) { NewLine = "\r\n" })
             {
                 codeProvider.GenerateCodeFromCompileUnit(ccu, writer, options);
             }
@@ -163,7 +163,7 @@ namespace System.Web.Razor.Test.Generator
             string textOutput = MiscUtils.StripRuntimeVersion(output.ToString());
 
             //// Verify code against baseline
-            Assert.Equal(expectedOutput, textOutput);
+            Assert.Equal(MiscUtils.StripRuntimeVersion(expectedOutput).Replace("\r\n", "\n"), textOutput.Replace("\r\n", "\n"));
 #endif
 
             IEnumerable<Span> generatedSpans = results.Document.Flatten();

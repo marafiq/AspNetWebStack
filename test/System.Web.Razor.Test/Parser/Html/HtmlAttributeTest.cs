@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 using System.Web.Razor.Editor;
@@ -178,7 +178,7 @@ namespace System.Web.Razor.Test.Parser.Html
             rewritten = new MarkupCollapser(new HtmlMarkupParser().BuildSpan).Rewrite(rewritten);
 
             // Assert
-            Assert.Equal(0, results.ParserErrors.Count);
+            Assert.Empty(results.ParserErrors);
             EvaluateParseTree(rewritten,
                 new MarkupBlock(
                     Factory.Markup("<a"),
@@ -262,7 +262,7 @@ namespace System.Web.Razor.Test.Parser.Html
             rewritten = new MarkupCollapser(new HtmlMarkupParser().BuildSpan).Rewrite(rewritten);
 
             // Assert
-            Assert.Equal(0, results.ParserErrors.Count);
+            Assert.Empty(results.ParserErrors);
             EvaluateParseTree(rewritten, new MarkupBlock(Factory.Markup(code)));
         }
 

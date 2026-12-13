@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 using System.Collections.Generic;
@@ -94,8 +94,8 @@ namespace System.Web.Mvc.Test
             // Act & Assert
             Assert.Throws<InvalidOperationException>(
                 () => result.ExecuteResult(context),
-                "The partial view '" + _viewName + "' was not found or no view engine supports the searched locations. The following locations were searched:" + Environment.NewLine
-              + "location1" + Environment.NewLine
+                "The partial view '" + _viewName + "' was not found or no view engine supports the searched locations. The following locations were searched:" + "\r\n"
+              + "location1" + "\r\n"
               + "location2");
 
             viewEngine.Verify();

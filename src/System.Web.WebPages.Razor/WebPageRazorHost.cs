@@ -222,7 +222,7 @@ namespace System.Web.WebPages.Razor
         {
             if (!_isSpecialPage.HasValue)
             {
-                string fileName = Path.GetFileNameWithoutExtension(VirtualPath);
+                string fileName = Path.GetFileNameWithoutExtension(VirtualPath.Replace('\\', '/'));
                 string baseType;
                 if (_specialFileBaseTypes.TryGetValue(fileName, out baseType))
                 {

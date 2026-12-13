@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 using System.Collections.Generic;
@@ -18,7 +18,7 @@ namespace System.Web.WebPages.Test.Instrumentation
             dynamic listener1 = CreateListener();
             dynamic listener2 = CreateListener();
             InstrumentationService inst = CreateInstrumentationService(listener1, listener2);
-            TextWriter mockWriter = new StringWriter();
+            TextWriter mockWriter = new StringWriter() { NewLine = "\r\n" };
 
             // Act
             inst.BeginContext(null, "Foo.cshtml", mockWriter, 42, 24, isLiteral: false);
@@ -40,7 +40,7 @@ namespace System.Web.WebPages.Test.Instrumentation
             dynamic listener1 = CreateListener();
             dynamic listener2 = CreateListener();
             InstrumentationService inst = CreateInstrumentationService(listener1, listener2);
-            TextWriter mockWriter = new StringWriter();
+            TextWriter mockWriter = new StringWriter() { NewLine = "\r\n" };
 
             // Act
             inst.EndContext(null, "Foo.cshtml", mockWriter, 42, 24, isLiteral: false);

@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 using System.Collections;
@@ -41,23 +41,23 @@ namespace System.Web.Mvc.Html.Test
             // Nullable<Boolean> values
 
             Assert.Equal(
-                "<select class=\"list-box tri-state\" id=\"FieldPrefix\" name=\"FieldPrefix\"><option value=\"\">Not Set</option>" + Environment.NewLine
-              + "<option selected=\"selected\" value=\"true\">True</option>" + Environment.NewLine
-              + "<option value=\"false\">False</option>" + Environment.NewLine
+                "<select class=\"list-box tri-state\" id=\"FieldPrefix\" name=\"FieldPrefix\"><option value=\"\">Not Set</option>" + "\r\n"
+              + "<option selected=\"selected\" value=\"true\">True</option>" + "\r\n"
+              + "<option value=\"false\">False</option>" + "\r\n"
               + "</select>",
                 DefaultEditorTemplates.BooleanTemplate(MakeHtmlHelper<Nullable<bool>>(true)));
 
             Assert.Equal(
-                "<select class=\"list-box tri-state\" id=\"FieldPrefix\" name=\"FieldPrefix\"><option value=\"\">Not Set</option>" + Environment.NewLine
-              + "<option value=\"true\">True</option>" + Environment.NewLine
-              + "<option selected=\"selected\" value=\"false\">False</option>" + Environment.NewLine
+                "<select class=\"list-box tri-state\" id=\"FieldPrefix\" name=\"FieldPrefix\"><option value=\"\">Not Set</option>" + "\r\n"
+              + "<option value=\"true\">True</option>" + "\r\n"
+              + "<option selected=\"selected\" value=\"false\">False</option>" + "\r\n"
               + "</select>",
                 DefaultEditorTemplates.BooleanTemplate(MakeHtmlHelper<Nullable<bool>>(false)));
 
             Assert.Equal(
-                "<select class=\"list-box tri-state\" id=\"FieldPrefix\" name=\"FieldPrefix\"><option selected=\"selected\" value=\"\">Not Set</option>" + Environment.NewLine
-              + "<option value=\"true\">True</option>" + Environment.NewLine
-              + "<option value=\"false\">False</option>" + Environment.NewLine
+                "<select class=\"list-box tri-state\" id=\"FieldPrefix\" name=\"FieldPrefix\"><option selected=\"selected\" value=\"\">Not Set</option>" + "\r\n"
+              + "<option value=\"true\">True</option>" + "\r\n"
+              + "<option value=\"false\">False</option>" + "\r\n"
               + "</select>",
                 DefaultEditorTemplates.BooleanTemplate(MakeHtmlHelper<Nullable<bool>>(null)));
         }
@@ -107,7 +107,7 @@ namespace System.Web.Mvc.Html.Test
         private static string CollectionSpyCallback(HtmlHelper html, ModelMetadata metadata, string htmlFieldName, string templateName, DataBoundControlMode mode, object additionalViewData)
         {
             return String.Format(CultureInfo.InvariantCulture,
-                                 Environment.NewLine + "Model = {0}, ModelType = {1}, PropertyName = {2}, HtmlFieldName = {3}, TemplateName = {4}, Mode = {5}, TemplateInfo.HtmlFieldPrefix = {6}, AdditionalViewData = {7}",
+                                 "\r\n" + "Model = {0}, ModelType = {1}, PropertyName = {2}, HtmlFieldName = {3}, TemplateName = {4}, Mode = {5}, TemplateInfo.HtmlFieldPrefix = {6}, AdditionalViewData = {7}",
                                  metadata.Model ?? "(null)",
                                  metadata.ModelType == null ? "(null)" : metadata.ModelType.FullName,
                                  metadata.PropertyName ?? "(null)",
@@ -156,7 +156,7 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                Environment.NewLine
+                "\r\n"
               + "Model = foo, ModelType = System.String, PropertyName = (null), HtmlFieldName = [0], TemplateName = (null), Mode = Edit, TemplateInfo.HtmlFieldPrefix = , AdditionalViewData = (null)",
                 result);
         }
@@ -173,7 +173,7 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                Environment.NewLine
+                "\r\n"
               + "Model = foo, ModelType = System.String, PropertyName = (null), HtmlFieldName = ModelProperty[0], TemplateName = (null), Mode = Edit, TemplateInfo.HtmlFieldPrefix = , AdditionalViewData = (null)",
                 result);
         }
@@ -190,9 +190,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                Environment.NewLine
-              + "Model = foo, ModelType = System.String, PropertyName = (null), HtmlFieldName = [0], TemplateName = (null), Mode = Edit, TemplateInfo.HtmlFieldPrefix = , AdditionalViewData = (null)" + Environment.NewLine
-              + "Model = bar, ModelType = System.String, PropertyName = (null), HtmlFieldName = [1], TemplateName = (null), Mode = Edit, TemplateInfo.HtmlFieldPrefix = , AdditionalViewData = (null)" + Environment.NewLine
+                "\r\n"
+              + "Model = foo, ModelType = System.String, PropertyName = (null), HtmlFieldName = [0], TemplateName = (null), Mode = Edit, TemplateInfo.HtmlFieldPrefix = , AdditionalViewData = (null)" + "\r\n"
+              + "Model = bar, ModelType = System.String, PropertyName = (null), HtmlFieldName = [1], TemplateName = (null), Mode = Edit, TemplateInfo.HtmlFieldPrefix = , AdditionalViewData = (null)" + "\r\n"
               + "Model = baz, ModelType = System.String, PropertyName = (null), HtmlFieldName = [2], TemplateName = (null), Mode = Edit, TemplateInfo.HtmlFieldPrefix = , AdditionalViewData = (null)",
                 result);
         }
@@ -209,7 +209,7 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                Environment.NewLine
+                "\r\n"
               + "Model = (null), ModelType = System.String, PropertyName = (null), HtmlFieldName = [0], TemplateName = (null), Mode = Edit, TemplateInfo.HtmlFieldPrefix = , AdditionalViewData = (null)",
                 result);
         }
@@ -226,7 +226,7 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                Environment.NewLine
+                "\r\n"
               + "Model = (null), ModelType = System.Web.IHttpHandler, PropertyName = (null), HtmlFieldName = [0], TemplateName = (null), Mode = Edit, TemplateInfo.HtmlFieldPrefix = , AdditionalViewData = (null)",
                 result);
         }
@@ -243,9 +243,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                Environment.NewLine
-              + "Model = 1, ModelType = System.Int32, PropertyName = (null), HtmlFieldName = [0], TemplateName = (null), Mode = Edit, TemplateInfo.HtmlFieldPrefix = , AdditionalViewData = (null)" + Environment.NewLine
-              + "Model = 2.3, ModelType = System.Double, PropertyName = (null), HtmlFieldName = [1], TemplateName = (null), Mode = Edit, TemplateInfo.HtmlFieldPrefix = , AdditionalViewData = (null)" + Environment.NewLine
+                "\r\n"
+              + "Model = 1, ModelType = System.Int32, PropertyName = (null), HtmlFieldName = [0], TemplateName = (null), Mode = Edit, TemplateInfo.HtmlFieldPrefix = , AdditionalViewData = (null)" + "\r\n"
+              + "Model = 2.3, ModelType = System.Double, PropertyName = (null), HtmlFieldName = [1], TemplateName = (null), Mode = Edit, TemplateInfo.HtmlFieldPrefix = , AdditionalViewData = (null)" + "\r\n"
               + "Model = Hello World, ModelType = System.String, PropertyName = (null), HtmlFieldName = [2], TemplateName = (null), Mode = Edit, TemplateInfo.HtmlFieldPrefix = , AdditionalViewData = (null)",
                 result);
         }
@@ -262,9 +262,9 @@ namespace System.Web.Mvc.Html.Test
 
             // Assert
             Assert.Equal(
-                Environment.NewLine
-              + "Model = 1, ModelType = System.Nullable`1[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]], PropertyName = (null), HtmlFieldName = [0], TemplateName = (null), Mode = Edit, TemplateInfo.HtmlFieldPrefix = , AdditionalViewData = (null)" + Environment.NewLine
-              + "Model = (null), ModelType = System.Nullable`1[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]], PropertyName = (null), HtmlFieldName = [1], TemplateName = (null), Mode = Edit, TemplateInfo.HtmlFieldPrefix = , AdditionalViewData = (null)" + Environment.NewLine
+                "\r\n"
+              + "Model = 1, ModelType = System.Nullable`1[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]], PropertyName = (null), HtmlFieldName = [0], TemplateName = (null), Mode = Edit, TemplateInfo.HtmlFieldPrefix = , AdditionalViewData = (null)" + "\r\n"
+              + "Model = (null), ModelType = System.Nullable`1[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]], PropertyName = (null), HtmlFieldName = [1], TemplateName = (null), Mode = Edit, TemplateInfo.HtmlFieldPrefix = , AdditionalViewData = (null)" + "\r\n"
               + "Model = 2, ModelType = System.Nullable`1[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]], PropertyName = (null), HtmlFieldName = [2], TemplateName = (null), Mode = Edit, TemplateInfo.HtmlFieldPrefix = , AdditionalViewData = (null)",
                 result);
         }
@@ -428,14 +428,14 @@ namespace System.Web.Mvc.Html.Test
         public void MultilineTextTemplateTests()
         {
             Assert.Equal(
-                "<textarea class=\"text-box multi-line\" id=\"FieldPrefix\" name=\"FieldPrefix\">" + Environment.NewLine
-              + "Multiple" + Environment.NewLine
-              + "Line" + Environment.NewLine
+                "<textarea class=\"text-box multi-line\" id=\"FieldPrefix\" name=\"FieldPrefix\">" + "\r\n"
+              + "Multiple" + "\r\n"
+              + "Line" + "\r\n"
               + "Value!</textarea>",
-                DefaultEditorTemplates.MultilineTextTemplate(MakeHtmlHelper<string>("", "Multiple" + Environment.NewLine + "Line" + Environment.NewLine + "Value!")));
+                DefaultEditorTemplates.MultilineTextTemplate(MakeHtmlHelper<string>("", "Multiple" + "\r\n" + "Line" + "\r\n" + "Value!")));
 
             Assert.Equal(
-                "<textarea class=\"text-box multi-line\" id=\"FieldPrefix\" name=\"FieldPrefix\">" + Environment.NewLine
+                "<textarea class=\"text-box multi-line\" id=\"FieldPrefix\" name=\"FieldPrefix\">" + "\r\n"
               + "&lt;script&gt;alert(&#39;XSS!&#39;)&lt;/script&gt;</textarea>",
                 DefaultEditorTemplates.MultilineTextTemplate(MakeHtmlHelper<string>("", "<script>alert('XSS!')</script>")));
         }
@@ -448,16 +448,16 @@ namespace System.Web.Mvc.Html.Test
                 {
                     {
                         new { @class = "form-control" },
-                        "<textarea class=\"form-control text-box multi-line\" id=\"FieldPrefix\" name=\"FieldPrefix\">" + Environment.NewLine
-                      + "Multiple" + Environment.NewLine
-                      + "Line" + Environment.NewLine
+                        "<textarea class=\"form-control text-box multi-line\" id=\"FieldPrefix\" name=\"FieldPrefix\">" + "\r\n"
+                      + "Multiple" + "\r\n"
+                      + "Line" + "\r\n"
                       + "Value!</textarea>"
                     },
                     {
                         new { @class = "form-control", custom = "foo" },
-                        "<textarea class=\"form-control text-box multi-line\" custom=\"foo\" id=\"FieldPrefix\" name=\"FieldPrefix\">" + Environment.NewLine
-                      + "Multiple" + Environment.NewLine
-                      + "Line" + Environment.NewLine
+                        "<textarea class=\"form-control text-box multi-line\" custom=\"foo\" id=\"FieldPrefix\" name=\"FieldPrefix\">" + "\r\n"
+                      + "Multiple" + "\r\n"
+                      + "Line" + "\r\n"
                       + "Value!</textarea>"
                     }
                 };
@@ -468,7 +468,7 @@ namespace System.Web.Mvc.Html.Test
         [PropertyData("MultilineTextTemplateHtmlAttributeData")]
         public void MultilineTextTemplate_AddsHtmlAttributes(object htmlAttributes, string expectedHtml)
         {
-            var htmlHelper = MakeHtmlHelper<string>("", "Multiple" + Environment.NewLine + "Line" + Environment.NewLine + "Value!");
+            var htmlHelper = MakeHtmlHelper<string>("", "Multiple" + "\r\n" + "Line" + "\r\n" + "Value!");
             htmlHelper.ViewContext.ViewBag.htmlAttributes = htmlAttributes;
             Assert.Equal(
                 expectedHtml,
@@ -479,7 +479,7 @@ namespace System.Web.Mvc.Html.Test
         [PropertyData("MultilineTextTemplateHtmlAttributeData")]
         public void MultilineTextTemplate_AddsHtmlAttributesDictionary(object htmlAttributes, string expectedHtml)
         {
-            var htmlHelper = MakeHtmlHelper<string>("", "Multiple" + Environment.NewLine + "Line" + Environment.NewLine + "Value!");
+            var htmlHelper = MakeHtmlHelper<string>("", "Multiple" + "\r\n" + "Line" + "\r\n" + "Value!");
             htmlHelper.ViewContext.ViewBag.htmlAttributes = HtmlHelper.AnonymousObjectToHtmlAttributes(htmlAttributes);
             Assert.Equal(
                 expectedHtml,
@@ -518,10 +518,10 @@ namespace System.Web.Mvc.Html.Test
         public void ObjectTemplateEditsSimplePropertiesOnObjectByDefault()
         {
             string expected =
-                "<div class=\"editor-label\"><label for=\"FieldPrefix_Property1\">Property1</label></div>" + Environment.NewLine
-              + "<div class=\"editor-field\">Model = p1, ModelType = System.String, PropertyName = Property1, HtmlFieldName = Property1, TemplateName = (null), Mode = Edit, AdditionalViewData = (null) </div>" + Environment.NewLine
-              + "<div class=\"editor-label\"><label for=\"FieldPrefix_Property2\">Property2</label></div>" + Environment.NewLine
-              + "<div class=\"editor-field\">Model = (null), ModelType = System.String, PropertyName = Property2, HtmlFieldName = Property2, TemplateName = (null), Mode = Edit, AdditionalViewData = (null) </div>" + Environment.NewLine;
+                "<div class=\"editor-label\"><label for=\"FieldPrefix_Property1\">Property1</label></div>" + "\r\n"
+              + "<div class=\"editor-field\">Model = p1, ModelType = System.String, PropertyName = Property1, HtmlFieldName = Property1, TemplateName = (null), Mode = Edit, AdditionalViewData = (null) </div>" + "\r\n"
+              + "<div class=\"editor-label\"><label for=\"FieldPrefix_Property2\">Property2</label></div>" + "\r\n"
+              + "<div class=\"editor-field\">Model = (null), ModelType = System.String, PropertyName = Property2, HtmlFieldName = Property2, TemplateName = (null), Mode = Edit, AdditionalViewData = (null) </div>" + "\r\n";
 
             // Arrange
             ObjectTemplateModel model = new ObjectTemplateModel { Property1 = "p1", Property2 = null };
@@ -538,10 +538,10 @@ namespace System.Web.Mvc.Html.Test
         public void ObjectTemplate_AddsHtmlAttributes()
         {
             string expected =
-                "<div class=\"editor-label\"><label for=\"FieldPrefix_Property1\">Property1</label></div>" + Environment.NewLine
-              + "<div class=\"editor-field\"><input class=\"form-control text-box single-line\" foo=\"bar\" id=\"FieldPrefix_Property1\" name=\"FieldPrefix.Property1\" type=\"text\" value=\"p1\" /> </div>" + Environment.NewLine
-              + "<div class=\"editor-label\"><label for=\"FieldPrefix_Property2\">Property2</label></div>" + Environment.NewLine
-              + "<div class=\"editor-field\"><input class=\"form-control text-box single-line\" foo=\"bar\" id=\"FieldPrefix_Property2\" name=\"FieldPrefix.Property2\" type=\"text\" value=\"\" /> </div>" + Environment.NewLine;
+                "<div class=\"editor-label\"><label for=\"FieldPrefix_Property1\">Property1</label></div>" + "\r\n"
+              + "<div class=\"editor-field\"><input class=\"form-control text-box single-line\" foo=\"bar\" id=\"FieldPrefix_Property1\" name=\"FieldPrefix.Property1\" type=\"text\" value=\"p1\" /> </div>" + "\r\n"
+              + "<div class=\"editor-label\"><label for=\"FieldPrefix_Property2\">Property2</label></div>" + "\r\n"
+              + "<div class=\"editor-field\"><input class=\"form-control text-box single-line\" foo=\"bar\" id=\"FieldPrefix_Property2\" name=\"FieldPrefix.Property2\" type=\"text\" value=\"\" /> </div>" + "\r\n";
 
             // Arrange
             ObjectTemplateModel model = new ObjectTemplateModel { Property1 = "p1", Property2 = null };
@@ -560,10 +560,10 @@ namespace System.Web.Mvc.Html.Test
         public void ObjectTemplateWithModelError()
         {
             string expected =
-                "<div class=\"editor-label\"><label for=\"FieldPrefix_Property1\">Property1</label></div>" + Environment.NewLine
-              + "<div class=\"editor-field\">Model = p1, ModelType = System.String, PropertyName = Property1, HtmlFieldName = Property1, TemplateName = (null), Mode = Edit, AdditionalViewData = (null) <span class=\"field-validation-error\">Error Message</span></div>" + Environment.NewLine
-              + "<div class=\"editor-label\"><label for=\"FieldPrefix_Property2\">Property2</label></div>" + Environment.NewLine
-              + "<div class=\"editor-field\">Model = (null), ModelType = System.String, PropertyName = Property2, HtmlFieldName = Property2, TemplateName = (null), Mode = Edit, AdditionalViewData = (null) </div>" + Environment.NewLine;
+                "<div class=\"editor-label\"><label for=\"FieldPrefix_Property1\">Property1</label></div>" + "\r\n"
+              + "<div class=\"editor-field\">Model = p1, ModelType = System.String, PropertyName = Property1, HtmlFieldName = Property1, TemplateName = (null), Mode = Edit, AdditionalViewData = (null) <span class=\"field-validation-error\">Error Message</span></div>" + "\r\n"
+              + "<div class=\"editor-label\"><label for=\"FieldPrefix_Property2\">Property2</label></div>" + "\r\n"
+              + "<div class=\"editor-field\">Model = (null), ModelType = System.String, PropertyName = Property2, HtmlFieldName = Property2, TemplateName = (null), Mode = Edit, AdditionalViewData = (null) </div>" + "\r\n";
 
             // Arrange
             ObjectTemplateModel model = new ObjectTemplateModel { Property1 = "p1", Property2 = null };
@@ -581,9 +581,9 @@ namespace System.Web.Mvc.Html.Test
         public void ObjectTemplateWithDisplayNameMetadata()
         {
             string expected =
-                "<div class=\"editor-field\">Model = (null), ModelType = System.String, PropertyName = Property1, HtmlFieldName = Property1, TemplateName = (null), Mode = Edit, AdditionalViewData = (null) </div>" + Environment.NewLine
-              + "<div class=\"editor-label\"><label for=\"FieldPrefix_Property2\">Custom display name</label></div>" + Environment.NewLine
-              + "<div class=\"editor-field\">Model = (null), ModelType = System.String, PropertyName = Property2, HtmlFieldName = Property2, TemplateName = (null), Mode = Edit, AdditionalViewData = (null) </div>" + Environment.NewLine;
+                "<div class=\"editor-field\">Model = (null), ModelType = System.String, PropertyName = Property1, HtmlFieldName = Property1, TemplateName = (null), Mode = Edit, AdditionalViewData = (null) </div>" + "\r\n"
+              + "<div class=\"editor-label\"><label for=\"FieldPrefix_Property2\">Custom display name</label></div>" + "\r\n"
+              + "<div class=\"editor-field\">Model = (null), ModelType = System.String, PropertyName = Property2, HtmlFieldName = Property2, TemplateName = (null), Mode = Edit, AdditionalViewData = (null) </div>" + "\r\n";
 
             // Arrange
             ObjectTemplateModel model = new ObjectTemplateModel();
@@ -607,8 +607,8 @@ namespace System.Web.Mvc.Html.Test
         public void ObjectTemplateWithShowForEditorMetadata()
         {
             string expected =
-                "<div class=\"editor-label\"><label for=\"FieldPrefix_Property1\">Property1</label></div>" + Environment.NewLine
-              + "<div class=\"editor-field\">Model = (null), ModelType = System.String, PropertyName = Property1, HtmlFieldName = Property1, TemplateName = (null), Mode = Edit, AdditionalViewData = (null) </div>" + Environment.NewLine;
+                "<div class=\"editor-label\"><label for=\"FieldPrefix_Property1\">Property1</label></div>" + "\r\n"
+              + "<div class=\"editor-field\">Model = (null), ModelType = System.String, PropertyName = Property1, HtmlFieldName = Property1, TemplateName = (null), Mode = Edit, AdditionalViewData = (null) </div>" + "\r\n";
 
             // Arrange
             ObjectTemplateModel model = new ObjectTemplateModel();
@@ -632,8 +632,8 @@ namespace System.Web.Mvc.Html.Test
         public void ObjectTemplatePreventsRecursionOnModelValue()
         {
             string expected =
-                "<div class=\"editor-label\"><label for=\"FieldPrefix_Property2\">Property2</label></div>" + Environment.NewLine
-              + "<div class=\"editor-field\">Model = propValue2, ModelType = System.String, PropertyName = Property2, HtmlFieldName = Property2, TemplateName = (null), Mode = Edit, AdditionalViewData = (null) </div>" + Environment.NewLine;
+                "<div class=\"editor-label\"><label for=\"FieldPrefix_Property2\">Property2</label></div>" + "\r\n"
+              + "<div class=\"editor-field\">Model = propValue2, ModelType = System.String, PropertyName = Property2, HtmlFieldName = Property2, TemplateName = (null), Mode = Edit, AdditionalViewData = (null) </div>" + "\r\n";
 
             // Arrange
             ObjectTemplateModel model = new ObjectTemplateModel();
@@ -658,8 +658,8 @@ namespace System.Web.Mvc.Html.Test
         public void ObjectTemplatePreventsRecursionOnModelTypeForNullModelValues()
         {
             string expected =
-                "<div class=\"editor-label\"><label for=\"FieldPrefix_Property2\">Property2</label></div>" + Environment.NewLine
-              + "<div class=\"editor-field\">Model = propValue2, ModelType = System.String, PropertyName = Property2, HtmlFieldName = Property2, TemplateName = (null), Mode = Edit, AdditionalViewData = (null) </div>" + Environment.NewLine;
+                "<div class=\"editor-label\"><label for=\"FieldPrefix_Property2\">Property2</label></div>" + "\r\n"
+              + "<div class=\"editor-field\">Model = propValue2, ModelType = System.String, PropertyName = Property2, HtmlFieldName = Property2, TemplateName = (null), Mode = Edit, AdditionalViewData = (null) </div>" + "\r\n";
 
             // Arrange
             ObjectTemplateModel model = new ObjectTemplateModel();
@@ -1544,7 +1544,7 @@ namespace System.Web.Mvc.Html.Test
             Mock<HttpContextBase> mockHttpContext = new Mock<HttpContextBase>();
             mockHttpContext.Setup(o => o.Items).Returns(new Hashtable());
 
-            ViewContext viewContext = new ViewContext(new ControllerContext { HttpContext = mockHttpContext.Object }, new DummyView(), viewData, new TempDataDictionary(), new StringWriter())
+            ViewContext viewContext = new ViewContext(new ControllerContext { HttpContext = mockHttpContext.Object }, new DummyView(), viewData, new TempDataDictionary(), new StringWriter() { NewLine = "\r\n" })
             {
                 HttpContext = mockHttpContext.Object
             };

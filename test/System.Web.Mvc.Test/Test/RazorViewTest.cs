@@ -1,4 +1,4 @@
-﻿// Copyright (c) .NET Foundation. All rights reserved.
+// Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
 using System.Collections;
@@ -134,7 +134,7 @@ namespace System.Web.Mvc.Test
             RazorView view = new RazorView(controllerContext, "~/viewPath", null, false, Enumerable.Empty<string>(), activator.Object);
             view.StartPageLookup = (WebPageRenderingBase p, string n, IEnumerable<string> e) =>
             {
-                Assert.True(false, "ViewStart page lookup should not be called");
+                Assert.Fail("ViewStart page lookup should not be called");
                 return null;
             };
             view.BuildManager = buildManager;
