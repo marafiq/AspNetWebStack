@@ -5,9 +5,9 @@
     <Project Path="src/adapters/Core/Microsoft.AspNetCore.SystemWebAdapters.csproj" />
     <Project Path="src/adapters/CoreServices/Microsoft.AspNetCore.SystemWebAdapters.CoreServices.csproj" />
     <Project Path="src/System.Data.Linq/System.Data.Linq.csproj" />
+    <Project Path="src/System.Net.Http.WebRequest/System.Net.Http.WebRequest.csproj" />
     <Project Path="src/Microsoft.Web.Infrastructure/Microsoft.Web.Infrastructure.csproj" />
     <Project Path="src/System.Web.ApplicationServices/System.Web.ApplicationServices.csproj" />
-    <Project Path="src/System.Net.Http.WebRequest/System.Net.Http.WebRequest.csproj" />
     <Project Path="src/System.Web.Extensions/System.Web.Extensions.csproj" />
     <Project Path="src/System.Web.Razor/System.Web.Razor.csproj" />
     <Project Path="src/System.Web.WebPages.Deployment/System.Web.WebPages.Deployment.csproj" />
@@ -16,8 +16,6 @@
     <Project Path="src/System.Web.Mvc/System.Web.Mvc.csproj" />
     <Project Path="src/System.Web.Helpers/System.Web.Helpers.csproj" />
     <Project Path="src/Mvc6/Mvc6.csproj" />
-    <Project Path="src/Mvc6.Rewrite/Mvc6.Rewrite.csproj" />
-    <Project Path="src/Mvc6.Host/Mvc6.Host.csproj" />
     <Project Path="src/Mvc6.Upgrade/Mvc6.Upgrade.csproj" />
   </Folder>
   <Folder Name="/test/">

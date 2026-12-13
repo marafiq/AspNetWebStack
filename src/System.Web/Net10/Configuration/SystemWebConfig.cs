@@ -53,7 +53,6 @@ namespace System.Web.Configuration {
             ("securityPolicy", typeof(SecurityPolicySection)),
             ("sessionPageState", typeof(SessionPageStateSection)),
             ("sessionState", typeof(SessionStateSection)),
-            ("siteMap", typeof(SiteMapSection)),
             ("trace", typeof(TraceSection)),
             ("trust", typeof(TrustSection)),
             ("urlMappings", typeof(UrlMappingsSection)),
@@ -72,11 +71,11 @@ namespace System.Web.Configuration {
         // 4.8 declared these with IConfigurationSectionHandler types (HttpCapabilitiesSectionHandler, ProtocolsConfigurationHandler)
         // or with types of assemblies .NET 10 does not have (System.Web.Mobile, System.Web.Services). The configuration API shows
         // such sections as DefaultSection, as 4.8's did (SystemWebSectionGroup.BrowserCaps, .DeviceFilters, .Protocols).
-        static readonly string[] s_defaultSections = { "browserCaps", "deviceFilters", "mobileControls", "protocols", "webServices" };
+        static readonly string[] s_defaultSections = { "browserCaps", "deviceFilters", "mobileControls", "protocols", "siteMap", "webServices" };
 
         // Sections whose GetSection is answered by their own readers; WebConfigurationManager handles them before or after this.
         static readonly HashSet<string> s_handledElsewhere = new(StringComparer.OrdinalIgnoreCase) {
-            "system.web/siteMap", "system.web/membership", "system.web/roleManager", "system.web/anonymousIdentification",
+            "system.web/membership", "system.web/roleManager", "system.web/anonymousIdentification",
             "system.web/profile", "system.web/sessionState", "system.web/caching/outputCache", "system.web/caching/outputCacheSettings",
         };
 

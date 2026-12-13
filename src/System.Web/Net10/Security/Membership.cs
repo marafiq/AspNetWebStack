@@ -162,7 +162,7 @@ namespace System.Web.Security {
         bool initSettings = !s_Initialized;
         // As on 4.8, the default provider is chosen (and the collection made read-only) only after PreApplicationStart code has run,
         // so PreApplicationStart methods (WebMatrix's WebSecurity) can add and remove providers.
-        bool initDefault = !s_InitializedDefaultProvider && System.Web.Net10.FrameworkShims.CanInitializeDefaultProvider;
+        bool initDefault = !s_InitializedDefaultProvider && System.Web.Net10.PreStartInit.CanInitializeDefaultProvider;
         if (!initSettings && !initDefault) return;
         try {
           var settings = MembershipSection.GetAppSection();

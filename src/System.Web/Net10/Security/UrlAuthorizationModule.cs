@@ -89,10 +89,6 @@ namespace System.Web.Security {
 
     internal static void ReportUrlAuthorizationFailure(HttpContext context, object webEventSource) {
       context.Response.StatusCode = 401;
-      if (context.User != null && context.User.Identity.IsAuthenticated) {
-        // As 4.8: a failure audit for <healthMonitoring> (none for anonymous users).
-        System.Web.Management.WebBaseEvent.RaiseSystemEvent(webEventSource, System.Web.Management.WebEventCodes.AuditUrlAuthorizationFailure);
-      }
       context.ApplicationInstance?.CompleteRequest();
     }
   }

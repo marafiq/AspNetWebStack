@@ -13,8 +13,6 @@ namespace System.Web.Net10 {
     [ModuleInitializer]
     internal static void Initialize() {
       TraceProfile.Loader = LoadTraceSettings;
-      // The data trace.axd shows for each traced request (4.8's TraceContext DataSet).
-      TraceProfile.RequestDataFactory = System.Web.Handlers.TraceHandler.CreateRequestData;
       HttpApplication.DefaultOutputCacheProviderName = () => OutputCache.DefaultProviderName;
       HttpResponse.RemoveOutputCacheItemHook = OutputCacheModule.RemoveItem;
     }

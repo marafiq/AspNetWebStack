@@ -68,7 +68,6 @@ namespace System.Web.Configuration {
     public static object GetWebApplicationSection(string sectionName) => GetSection(sectionName, "~/");
 
     public static object GetSection(string sectionName, string path) {
-      if (string.Equals(sectionName, "system.web/siteMap", StringComparison.OrdinalIgnoreCase)) return SiteMapSection.GetAppSection();
       if (string.Equals(sectionName, "system.web/membership", StringComparison.OrdinalIgnoreCase)) return MembershipSection.GetAppSection();
       if (string.Equals(sectionName, "system.web/roleManager", StringComparison.OrdinalIgnoreCase)) return RoleManagerSection.GetAppSection();
       if (string.Equals(sectionName, "system.web/anonymousIdentification", StringComparison.OrdinalIgnoreCase)) return AnonymousIdentificationSection.GetAppSection();

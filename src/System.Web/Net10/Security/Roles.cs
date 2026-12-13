@@ -253,7 +253,7 @@ namespace System.Web.Security {
               ProvidersHelper.InstantiateProviders(settings.Providers, s_Providers, typeof(RoleProvider));
             }
             // As on 4.8, chosen only after PreApplicationStart code has run, which may add or remove providers.
-            if (!s_InitializedDefaultProvider && System.Web.Net10.FrameworkShims.CanInitializeDefaultProvider) {
+            if (!s_InitializedDefaultProvider && System.Web.Net10.PreStartInit.CanInitializeDefaultProvider) {
               s_Providers.SetReadOnly();
               if (settings.DefaultProvider == null) {
                 s_InitializeException = new ProviderException(MembershipSR.Def_role_provider_not_specified);

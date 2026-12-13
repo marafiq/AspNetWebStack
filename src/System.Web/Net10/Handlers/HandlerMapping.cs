@@ -1,9 +1,6 @@
 // The handler mappings of 4.8 and IIS: the application's own <system.webServer><handlers> entries first (IIS puts a child's
 // entries before the inherited ones), then its <system.web><httpHandlers> entries (classic mode, still honored here so apps
-// that only declare them keep working), then the defaults 4.8's root web.config and IIS's applicationHost.config gave every
-// application for System.Web's own handlers:
-//   AssemblyResourceLoader-Integrated    path="WebResource.axd" verb="GET,DEBUG"           System.Web.Handlers.AssemblyResourceLoader
-//   TraceHandler-Integrated              path="trace.axd"       verb="GET,HEAD,POST,DEBUG" System.Web.Handlers.TraceHandler
+// that only declare them keep working). 4.8's own WebResource.axd and trace.axd handlers are not part of this runtime.
 // <remove name|path verb> and <clear/> take entries away as on IIS. A request that no module mapped to a handler by
 // MapRequestHandler (UrlRoutingModule maps routed requests earlier, at PostResolveRequestCache, and an
 // IgnoreRoute("{resource}.axd/{*pathInfo}") leaves .axd requests alone) gets the first entry whose path and verb match, as IIS:
@@ -61,8 +58,6 @@ namespace System.Web.Net10 {
 
     static List<Mapping> Load() {
       var defaults = new List<Mapping> {
-        Make("AssemblyResourceLoader-Integrated", "WebResource.axd", "GET,DEBUG", null, typeof(System.Web.Handlers.AssemblyResourceLoader)),
-        Make("TraceHandler-Integrated", "trace.axd", "GET,HEAD,POST,DEBUG", null, typeof(System.Web.Handlers.TraceHandler)),
       };
       var root = HostingEnvironment.ApplicationPhysicalPath;
       if (root == null) return defaults;

@@ -37,9 +37,14 @@ Or by hand:
 </Project>
 ```
 
-The package adds the entry point (`Global.asax` starts the app as before), publishes `Views`, `Content`, `Scripts`, `web.config`
-and the rest of the site with `dotnet publish`, and at build time patches .NET Framework libraries from NuGet that call members
-.NET 10 removed (for example `AppDomain.RelativeSearchPath`). Kestrel serves the app; `--urls` and `ASPNETCORE_URLS` set the address.
+The package adds the entry point (`Global.asax` starts the app as before) and publishes `Views`, `Content`, `Scripts`, `web.config`
+and the rest of the site with `dotnet publish`. The app runs as any .NET 10 app does, on Kestrel; `--urls` and `ASPNETCORE_URLS` set the address.
+
+## Scope
+
+MVC, Razor views, routing, bundling, Ajax, and the extension points MVC 5 apps and libraries plug into (filters, model binders,
+view engines, modules, handlers, OWIN startup). Legacy pieces with a .NET 10 replacement are not carried over; see
+[BREAKING-CHANGES.md](BREAKING-CHANGES.md).
 
 ## Packages
 
@@ -49,7 +54,7 @@ and the rest of the site with `dotnet publish`, and at build time patches .NET F
 | `Mvc6.System.Web.Mvc` | System.Web.Mvc 5.3 |
 | `Mvc6.System.Web` | System.Web, with 4.8's public API |
 | `Mvc6.System.Web.Razor`, `Mvc6.System.Web.WebPages`, `Mvc6.System.Web.WebPages.Razor`, `Mvc6.System.Web.WebPages.Deployment`, `Mvc6.System.Web.Helpers` | Razor 3 and Web Pages 3 |
-| `Mvc6.System.Web.Extensions`, `Mvc6.System.Web.ApplicationServices`, `Mvc6.System.Net.Http.WebRequest`, `Mvc6.System.Data.Linq`, `Mvc6.Microsoft.Web.Infrastructure` | the rest of the 4.8 surface MVC apps reference |
+| `Mvc6.System.Web.Extensions` (JSON for `JsonResult`), `Mvc6.System.Web.ApplicationServices`, `Mvc6.System.Net.Http.WebRequest` (for the MVC 5 template's OWIN sign-in), `Mvc6.System.Data.Linq` (`Binary` for model binding), `Mvc6.Microsoft.Web.Infrastructure` | the rest of the 4.8 surface MVC apps reference |
 | `Mvc6.SystemWebAdapters`, `Mvc6.SystemWebAdapters.Abstractions`, `Mvc6.SystemWebAdapters.CoreServices` | Microsoft's System.Web adapters 2.3.0, changed to behave as 4.8 |
 | `Mvc6.Upgrade` | the `mvc6-upgrade` tool |
 
@@ -59,10 +64,10 @@ and the rest of the site with `dotnet publish`, and at build time patches .NET F
   built against these packages and crawled page by page and form by form. All 71 build. 54 run clean and 14 fail only on pages that
   need their SQL Server database. Of the other 3, one calls a web site, one page has no view in the book's own code (it fails on 4.8
   too), and one uses .NET Framework's Entity Framework 4. `tools/realapps` runs it.
-- **End to end:** 63 of 63 checks on the sample app in `samples/Contoso` (auth, roles, session, profile, caches, config, resources,
-  sockets, errors, flushing, handlers, request collections), 5 of 5 Ajax checks with `jquery.unobtrusive-ajax` in a browser DOM, and a clean
+- **End to end:** 60 of 60 checks on the sample app in `samples/Contoso` (auth, roles, session, profile, caches, config, resources,
+  sockets, errors, flushing, handlers, request collections, bundling), 5 of 5 Ajax checks with `jquery.unobtrusive-ajax` in a browser DOM, and a clean
   shutdown. `tools/run.sh`, `tools/verify.sh`, `tools/e2e`, `tools/shutdown-check.sh`.
-- **Load:** 500 users × 20 rounds, 45,183 requests, 0 failures. `tools/loadtest`.
+- **Load:** 500 users × 20 rounds, 45,181 requests, 0 failures. `tools/loadtest`.
 - **MVC 5.3's own tests:** on .NET 10, 8,150 of 8,352 pass on Linux and 8,237 on Windows, where WebImage has GDI+. The rest test the
   Web Forms view engine, need GDI+ on Linux, use
   `Thread.Abort` or `BinaryFormatter`, or expect .NET Framework's exact exception wording, type names or culture data.

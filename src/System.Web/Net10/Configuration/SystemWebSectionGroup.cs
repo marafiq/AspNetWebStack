@@ -222,13 +222,6 @@ namespace System.Web.Configuration {
             }
         }
 
-        [ConfigurationProperty("siteMap")]
-        public SiteMapSection SiteMap {
-            get {
-                return (SiteMapSection) Sections["siteMap"];
-            }
-        }
-
         [ConfigurationProperty("trace")]
         public TraceSection Trace {
             get {

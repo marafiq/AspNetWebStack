@@ -52,7 +52,7 @@ namespace System.Web.Security {
         // Passport SDK, which never exists on .NET 10. Not initialized, so every use fails the same way, as in 4.8.
         if (_mode == AuthenticationMode.Passport) {
           var lineInfo = (Xml.IXmlLineInfo)auth?.Attribute("mode");
-          throw new System.Configuration.ConfigurationErrorsException(PassportSR.Passport_not_supported, file, lineInfo?.HasLineInfo() == true ? lineInfo.LineNumber : 0);
+          throw new System.Configuration.ConfigurationErrorsException("Passport authentication (<authentication mode=\"Passport\">) is not supported on .NET 10. Set <authentication mode> to \"Forms\", \"Windows\" or \"None\".", file, lineInfo?.HasLineInfo() == true ? lineInfo.LineNumber : 0);
         }
         _formsName = A("name") ?? DefaultCookie;
         _requireSsl = B("requireSSL", false);
@@ -103,11 +103,7 @@ namespace System.Web.Security {
 
     [Obsolete("The recommended alternative is to use the Membership APIs, such as Membership.ValidateUser. For more information, see http://go.microsoft.com/fwlink/?LinkId=252463.")]
     public static bool Authenticate(string name, string password) {
-      bool ret = InternalAuthenticate(name, password);
-      // As 4.8: a forms authentication audit for <healthMonitoring>.
-      if (ret) System.Web.Management.WebBaseEvent.RaiseSystemEvent(null, System.Web.Management.WebEventCodes.AuditFormsAuthenticationSuccess, name);
-      else System.Web.Management.WebBaseEvent.RaiseSystemEvent(null, System.Web.Management.WebEventCodes.AuditFormsAuthenticationFailure, name);
-      return ret;
+      return InternalAuthenticate(name, password);
     }
 
     static bool InternalAuthenticate(string name, string password) {
@@ -306,9 +302,6 @@ namespace System.Web.Security {
       try { ticket = FormsAuthentication.Decrypt(cookie.Value); } catch { }
       if (ticket == null || ticket.Expired) {
         context.Request.Cookies.Remove(FormsAuthentication.FormsCookieName);
-        // As 4.8: a failure audit for <healthMonitoring>, with the bad or expired ticket as the detail code.
-        System.Web.Management.WebBaseEvent.RaiseSystemEvent(null, System.Web.Management.WebEventCodes.AuditFormsAuthenticationFailure,
-          ticket == null ? System.Web.Management.WebEventCodes.InvalidTicketFailure : System.Web.Management.WebEventCodes.ExpiredTicketFailure);
         return;
       }
       var current = ticket;

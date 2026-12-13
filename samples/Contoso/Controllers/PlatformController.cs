@@ -115,16 +115,6 @@ namespace Contoso.Controllers
             return Content((string)HttpContext.GetGlobalResourceObject("Db", "Greeting", c));
         }
 
-        // Raises a custom web event and lists the event codes the recorder has seen.
-        public ActionResult Health()
-        {
-            new Contoso.Providers.ContosoEvent("from the sample", this).Raise();
-            var codes = new System.Collections.Generic.SortedSet<int>();
-            lock (Contoso.Providers.RecordingEventProvider.Events)
-                foreach (var e in Contoso.Providers.RecordingEventProvider.Events) codes.Add(e.EventCode);
-            return Content(string.Join(",", codes));
-        }
-
         public ActionResult LastAppError() => Content(MvcApplication.LastAppError);
 
         public ActionResult Boom() { throw new System.InvalidOperationException("boom"); }

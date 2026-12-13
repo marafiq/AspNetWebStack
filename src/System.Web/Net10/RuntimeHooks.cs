@@ -26,8 +26,15 @@ namespace System.Web.Net10 {
         return ("ASP.NET_SessionId", 20);
       };
       System.Web.Routing.UrlRoutingModule.ReportUrlAuthorizationFailure = (ctx, source) => System.Web.Security.UrlAuthorizationModule.ReportUrlAuthorizationFailure(ctx, source);
-      // <healthMonitoring>: application start/shutdown web events, provider shutdown, and <cache> settings for the memory monitors.
-      System.Web.Management.HealthMonitoringRuntime.Init();
+      // As 4.8: HostingEnvironment.ApplicationMonitors starts with the application, and the memory monitors read <cache>.
+      HttpApplication.ApplicationStartingHook = application => {
+        try { _ = System.Web.Hosting.HostingEnvironment.ApplicationMonitors; }
+        catch (Exception e) { System.Diagnostics.Trace.TraceError("The application monitors could not be started: " + e); }
+      };
+      System.Web.Hosting.LowPhysicalMemoryMonitor.CacheSettingsResolver = () => {
+        var cache = (System.Web.Configuration.CacheSection)System.Web.Configuration.WebConfigurationManager.GetWebApplicationSection("system.web/caching/cache");
+        return cache == null ? (System.Web.Configuration.CacheSection.DefaultPrivateBytesPollTime, 0) : (cache.PrivateBytesPollTime, cache.PercentagePhysicalMemoryUsedLimit);
+      };
       // Errors thrown by module and global.asax request events: Application_Error, then the error page (4.8's ReportRuntimeError).
       HttpApplication.ReportRuntimeErrorHook = ErrorHandlingHandler.ReportEventError;
       // Request.Browser from HttpCapabilitiesBase.BrowserCapabilitiesProvider or <browserCaps provider="...">.

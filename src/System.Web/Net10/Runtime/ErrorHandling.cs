@@ -78,8 +78,6 @@ namespace System.Web.Net10 {
     static void WriteError(HttpContext context, Exception error) {
       var status = error is HttpException h ? h.GetHttpCode() : 500;
       var response = context.Response;
-      // As 4.8's HttpResponse.ReportRuntimeError: a WebRequestErrorEvent/WebErrorEvent for <healthMonitoring>, except for 404.
-      if (HttpException.GetHttpCodeForException(error) != 404) System.Web.Management.WebBaseEvent.RaiseRuntimeError(error, response);
       try { response.Clear(); } catch { }
       response.StatusCode = status;
       response.TrySkipIisCustomErrors = true;

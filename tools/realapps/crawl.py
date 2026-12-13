@@ -77,7 +77,7 @@ def classify(u, s, text):
         msg = html.unescape(t.group(1).strip()) if t else text[:300]
         exd = re.search(r'Exception Details:</b>\s*([^<]*)', text)
         if exd: msg = html.unescape(exd.group(1).strip())[:400]
-        (res['db'] if re.search(r'SqlException|establishing a connection to SQL Server|LocalDB|provider did not return a ProviderManifestToken|Login failed|attachdbfilename', text) else res['fail']).append((u, s, msg))
+        (res['db'] if re.search(r'SqlException|establishing a connection to SQL Server|LocalDB|provider did not return a ProviderManifestToken|Login failed|attachdbfilename|ADO.NET provider with invariant name \S{0,8}System.Data.SqlClient|needs a SQL Server data provider', text) else res['fail']).append((u, s, msg))
 if not up:
     log.flush(); res['fail'].append(('startup', open(LOGF).read()[-1500:]))
 else:

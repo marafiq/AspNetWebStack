@@ -91,8 +91,6 @@ R1=$(curl -s $B/Home/Resource); R2=$(curl -s "$B/Home/Resource?culture=fr-CA")
 check "global resource lookup with culture fallback" '[[ "$R1" == "Hello" && "$R2" == "Bonjour" ]]'
 AH=$(curl -s -D - -o /dev/null $B/ | tr -d '\r')
 check "global.asax Init() hooks an async BeginRequest handler" '[[ "$AH" == *"X-Async-BeginRequest: done"* ]]'
-SM=$(curl -s $B/Home/Crumbs)
-check "Web.sitemap breadcrumb through SiteMap.Provider" '[[ "$SM" == "Home > Resources | children: 2" ]]'
 # Membership and roleManager with custom providers from web.config.
 MC=$(mktemp); ML=$(curl -s -c $MC -d "userName=carol&password=curie" $B/Account/MemberLogin)
 check "Membership.ValidateUser + GetUser through the web.config provider" '[[ "$ML" == "Signed in carol@example.org" ]]'
@@ -121,10 +119,6 @@ D1=$(curl -s $B/Platform/DbResource); D2=$(curl -s "$B/Platform/DbResource?cultu
 check "<globalization resourceProviderFactoryType> serves GetGlobalResourceObject" '[[ "$D1" == "Hello from the DB" && "$D2" == "Bonjour de la DB" ]]'
 FE=$(curl -s -o /dev/null -w "%{http_code}" $B/Platform/FailEarly); FM=$(curl -s $B/Platform/LastAppError); FC=$(curl -s "$B/Platform/FailEarly?clear=1")
 check "error in a global.asax request event: Application_Error, then the 500 page; Server.ClearError() handles it" '[[ "$FE" == "500" && "$FM" == "failed in BeginRequest" && "$FC" == "handled" ]]'
-HM=$(curl -s $B/Platform/Health)
-check "<healthMonitoring>: app start (1001), request error (3005) and a custom WebBaseEvent.Raise() reach the provider" '[[ "$HM" == "1001,3005,100007" ]]'
-TA=$(curl -s $B/trace.axd | grep -c "Requests to this Application")
-check "trace.axd lists traced requests" '[[ "$TA" -ge 1 ]]'
 CT1=$(curl -s -D - -o /dev/null $B/ | tr -d '\r' | grep -i '^content-type:'); CT2=$(curl -s -D - -o /dev/null "$B/Home/Data?count=1" | tr -d '\r' | grep -i '^content-type:')
 check "4.8 Content-Type defaults: views text/html, JSON application/json, both with charset=utf-8" '[[ "$CT1" == "Content-Type: text/html; charset=utf-8" && "$CT2" == "Content-Type: application/json; charset=utf-8" ]]'
 NV=$(curl -s -H "X-Probe: hdr" -d "a=1&b=2&b=3" "$B/Platform/Collections?q=z")

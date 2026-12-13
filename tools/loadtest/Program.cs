@@ -28,7 +28,7 @@ async Task<(HttpStatusCode, string, HttpResponseMessage)> Get(HttpClient c, stri
 void Fail(string what) { if (failures.Count < 200) failures.Add(what); }
 
 // Baselines for pages whose output doesn't change between requests.
-string[] stable = { "/", "/products/42", "/Home/Data?count=2", "/Home/Crumbs", "/Home/Resource?culture=fr-CA", "/Platform/Config", "/Content/site.css", "/Home/Search?q=%3Cb%3E" };
+string[] stable = { "/", "/products/42", "/Home/Data?count=2", "/Home/Resource?culture=fr-CA", "/Platform/Config", "/Content/site.css", "/Home/Search?q=%3Cb%3E" };
 var baseline = new Dictionary<string, (HttpStatusCode, string)>();
 using (var c = NewClient(new CookieContainer())) {
   foreach (var u in stable) {

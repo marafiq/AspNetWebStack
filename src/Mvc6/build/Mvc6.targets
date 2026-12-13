@@ -29,34 +29,4 @@
     </ItemGroup>
   </Target>
 
-  <!-- .NET Framework libraries that call members .NET 10 removed (CallContext, AppDomainSetup) are copied to the output rewritten so the
-       calls go to System.Web.Net10.FrameworkShims. The library on disk and in the NuGet cache is never changed. -->
-  <PropertyGroup>
-    <_Mvc6RewriteDir>$([System.IO.Path]::Combine('$(MSBuildProjectDirectory)', '$(IntermediateOutputPath)', 'mvc6-rewritten'))</_Mvc6RewriteDir>
-    <_Mvc6Rewriter>$(MSBuildThisFileDirectory)../tools/rewrite/mvc6rewrite.dll</_Mvc6Rewriter>
-    <_Mvc6Dotnet>$(DOTNET_HOST_PATH)</_Mvc6Dotnet>
-    <_Mvc6Dotnet Condition="'$(_Mvc6Dotnet)' == ''">dotnet</_Mvc6Dotnet>
-  </PropertyGroup>
-
-  <Target Name="Mvc6RewritePackageLibraries" AfterTargets="Mvc6RemoveFrameworkAspNetAssemblies" Condition="'$(Mvc6RewriteLibraries)' != 'false' and Exists('$(_Mvc6Rewriter)')">
-    <ItemGroup><_Mvc6Candidate Include="@(RuntimeCopyLocalItems)" Condition="'%(Extension)' == '.dll' and !$([System.String]::new('%(RuntimeCopyLocalItems.NuGetPackageId)').StartsWith('Mvc6'))" /></ItemGroup>
-    <WriteLinesToFile File="$(_Mvc6RewriteDir)/packages.rsp" Lines="@(_Mvc6Candidate->'%(FullPath)')" Overwrite="true" WriteOnlyWhenDifferent="true" />
-    <Exec Command="&quot;$(_Mvc6Dotnet)&quot; exec &quot;$(_Mvc6Rewriter)&quot; &quot;$(_Mvc6RewriteDir)/packages&quot; &quot;$(_Mvc6RewriteDir)/packages.rsp&quot;" StandardOutputImportance="low" />
-    <ItemGroup>
-      <_Mvc6Hit Include="@(_Mvc6Candidate)" Condition="Exists('$(_Mvc6RewriteDir)/packages/%(Filename)%(Extension)')" />
-      <RuntimeCopyLocalItems Remove="@(_Mvc6Hit)" />
-      <RuntimeCopyLocalItems Include="@(_Mvc6Hit->'$(_Mvc6RewriteDir)/packages/%(Filename)%(Extension)')" />
-    </ItemGroup>
-  </Target>
-
-  <Target Name="Mvc6RewriteReferencedLibraries" AfterTargets="ResolveAssemblyReferences" Condition="'$(Mvc6RewriteLibraries)' != 'false' and Exists('$(_Mvc6Rewriter)')">
-    <ItemGroup><_Mvc6RefCandidate Include="@(ReferenceCopyLocalPaths)" Condition="'%(Extension)' == '.dll' and '%(ReferenceCopyLocalPaths.NuGetPackageId)' == ''" /></ItemGroup>
-    <WriteLinesToFile File="$(_Mvc6RewriteDir)/references.rsp" Lines="@(_Mvc6RefCandidate->'%(FullPath)')" Overwrite="true" WriteOnlyWhenDifferent="true" />
-    <Exec Command="&quot;$(_Mvc6Dotnet)&quot; exec &quot;$(_Mvc6Rewriter)&quot; &quot;$(_Mvc6RewriteDir)/references&quot; &quot;$(_Mvc6RewriteDir)/references.rsp&quot;" StandardOutputImportance="low" Condition="'@(_Mvc6RefCandidate)' != ''" />
-    <ItemGroup>
-      <_Mvc6RefHit Include="@(_Mvc6RefCandidate)" Condition="Exists('$(_Mvc6RewriteDir)/references/%(Filename)%(Extension)')" />
-      <ReferenceCopyLocalPaths Remove="@(_Mvc6RefHit)" />
-      <ReferenceCopyLocalPaths Include="@(_Mvc6RefHit->'$(_Mvc6RewriteDir)/references/%(Filename)%(Extension)')" />
-    </ItemGroup>
-  </Target>
 </Project>

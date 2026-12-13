@@ -34,7 +34,7 @@ internal static class AspNetHost
                 o.RegisterModule(typeof(System.Web.Net10.RequestPathValidationModule), "RequestPathValidation");
                 foreach (var (name, type) in AppModules(appPath)) o.RegisterModule(type, name);
                 foreach (var m in HostState.DynamicModules) o.RegisterModule(m, m.FullName);
-                // 4.8's root web.config <httpHandlers>/<handlers> entries that exist on .NET 10 (WebResource.axd, trace.axd).
+                // The app's own <system.webServer><handlers> / <system.web><httpHandlers> entries.
                 o.RegisterModule(typeof(System.Web.Net10.HandlerMappingModule), "HandlerMapping");
                 o.RegisterModule(typeof(ErrorHandlingModule), "Net10ErrorHandling");
             })
@@ -99,9 +99,9 @@ internal static class AspNetHost
     public static void RunPreApplicationStartMethods()
     {
         if (_started) return; _started = true;
-        System.Web.Net10.FrameworkShims.SetPreStartInitStage(1);
+        System.Web.Net10.PreStartInit.SetStage(1);
         try { RunPreApplicationStartMethodsCore(); }
-        finally { System.Web.Net10.FrameworkShims.SetPreStartInitStage(2); }
+        finally { System.Web.Net10.PreStartInit.SetStage(2); }
     }
 
     static void RunPreApplicationStartMethodsCore()

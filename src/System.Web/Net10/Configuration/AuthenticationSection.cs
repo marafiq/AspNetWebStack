@@ -163,7 +163,7 @@ namespace System.Web.Configuration {
         internal void ValidateAuthenticationMode() {
             // Passport (the Passport SDK's native PassportVersion) is never installed on .NET 10.
             if (Mode == AuthenticationMode.Passport) {
-                throw new ConfigurationErrorsException(System.Web.Security.PassportSR.Passport_not_supported);
+                throw new ConfigurationErrorsException("Passport authentication (<authentication mode=\"Passport\">) is not supported on .NET 10. Set <authentication mode> to \"Forms\", \"Windows\" or \"None\".");
             }
         }
     }

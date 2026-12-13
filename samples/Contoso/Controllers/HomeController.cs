@@ -13,14 +13,6 @@ namespace Contoso.Controllers
             return Content((string)HttpContext.GetGlobalResourceObject("Strings", "Hello", c));
         }
 
-        // Breadcrumb from System.Web.SiteMap, as MVC 5 apps (and MvcSiteMapProvider) build it.
-        public ActionResult Crumbs()
-        {
-            var parts = new System.Collections.Generic.List<string>();
-            for (var n = System.Web.SiteMap.Provider.FindSiteMapNode("/Home/Resource"); n != null; n = n.ParentNode) parts.Insert(0, n.Title);
-            return Content(string.Join(" > ", parts) + " | children: " + System.Web.SiteMap.RootNode.ChildNodes.Count);
-        }
-
         public ActionResult Index()
         {
             ViewBag.Title = "Home";
