@@ -27,17 +27,14 @@
     <ProjectReference Include="../System.Web.ApplicationServices/System.Web.ApplicationServices.csproj" />
     <ProjectReference Include="../System.Web.Mvc/System.Web.Mvc.csproj" />
     <ProjectReference Include="../System.Web.Helpers/System.Web.Helpers.csproj" />
-    <!-- WebRequestHandler: the MVC 5 template's OWIN sign-in middleware (Microsoft.Owin.Security.Google, ...) creates one. -->
-    <ProjectReference Include="../System.Net.Http.WebRequest/System.Net.Http.WebRequest.csproj" />
   </ItemGroup>
   <ItemGroup>
     <!-- .NET Framework builds of MVC 5-era libraries (DotNetOpenAuth under Web Pages OAuth, and others) load permission types. -->
     <PackageReference Include="System.Security.Permissions" Version="10.0.16" />
   </ItemGroup>
-  <!-- What an app build gets from the package: the entry point, the publish content and the System.Web facade swap. -->
+  <!-- What an app build gets from the package: the publish content and the System.Web facade swap. -->
   <ItemGroup>
     <None Include="build/Mvc6.targets" Pack="true" PackagePath="buildTransitive/Mvc6.targets;build/Mvc6.targets" />
     <None Include="build/Mvc6.props" Pack="true" PackagePath="buildTransitive/Mvc6.props;build/Mvc6.props" />
-    <None Include="build/Mvc6EntryPoint.cs" Pack="true" PackagePath="buildTransitive/Mvc6EntryPoint.cs;build/Mvc6EntryPoint.cs" />
   </ItemGroup>
 </Project>

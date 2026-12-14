@@ -55,6 +55,8 @@ internal static class AspNetHost
             // Acts only for <authentication mode="Windows"> (as FormsAuthentication acts only for mode="Forms").
             ("WindowsAuthentication", typeof(System.Web.Security.WindowsAuthenticationModule)),
             ("FormsAuthentication", typeof(System.Web.Security.FormsAuthenticationModule)),
+            // Turns MVC's 401 into the challenge of the app's .NET 10 authentication (AddAuthentication in Program.cs), if any.
+            ("Net10AuthenticationChallenge", typeof(AuthenticationChallengeModule)),
             ("DefaultAuthentication", typeof(System.Web.Security.DefaultAuthenticationModule)),
             ("RoleManager", typeof(System.Web.Security.RoleManagerModule)),
             ("UrlAuthorization", typeof(System.Web.Security.UrlAuthorizationModule)),
@@ -125,6 +127,13 @@ internal static class AspNetHost
     {
         // Start the System.Web hosting environment now (the adapters do it lazily), so PreApplicationStart code sees it, as on 4.8.
         app.Services.GetRequiredService(typeof(HostingEnvironment).Assembly.GetType("System.Web.Hosting.HostingEnvironmentAccessor", true));
+        // Endpoints the app maps itself in Program.cs (MapGet, MapHealthChecks, MapHub...) are .NET 10's own: a request .NET 10
+        // routing matched to one goes straight to it. Every other request runs the System.Web pipeline (MVC, handlers, static files).
+        app.UseWhen(ctx => ctx.GetEndpoint()?.RequestDelegate == null, mvc => ConfigureSystemWeb(mvc, appPath));
+    }
+
+    static void ConfigureSystemWeb(IApplicationBuilder app, string appPath)
+    {
         // Response.TrySkipIisCustomErrors (set by MVC's HandleErrorAttribute) maps onto this feature; give every request one.
         app.Use((ctx, next) => { ctx.Features.Set<Microsoft.AspNetCore.Diagnostics.IStatusCodePagesFeature>(new Microsoft.AspNetCore.Diagnostics.StatusCodePagesFeature { Enabled = false }); 
             return next(ctx); });

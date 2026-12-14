@@ -1,4 +1,6 @@
-﻿namespace System.Web.Routing {
+namespace Oracle48.Routing {
+    using System;
+    using System.Web.Routing;
 
     // Represents a segment of a URL such as a separator or content
     internal abstract class PathSegment {

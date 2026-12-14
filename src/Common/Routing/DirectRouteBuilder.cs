@@ -212,27 +212,15 @@ namespace System.Web.Mvc.Routing
         {
             Contract.Assert(parsedRoute != null);
 
-            if (parsedRoute.PathSegments != null)
+            foreach (var parameter in parsedRoute.Pattern.Parameters)
             {
-                foreach (var contentSegment in parsedRoute.PathSegments.OfType<PathContentSegment>())
+                if (String.Equals(parameter.Name, "controller", StringComparison.OrdinalIgnoreCase))
                 {
-                    if (contentSegment != null && contentSegment.Subsegments != null)
-                    {
-                        foreach (var parameterSegment in contentSegment.Subsegments.OfType<PathParameterSubsegment>())
-                        {
-                            if (parameterSegment != null)
-                            {
-                                if (String.Equals(parameterSegment.ParameterName, "controller", StringComparison.OrdinalIgnoreCase))
-                                {
-                                    throw Error.InvalidOperation(TResources.DirectRoute_InvalidParameter_Controller);
-                                }
-                                else if (TargetIsAction && String.Equals(parameterSegment.ParameterName, "action", StringComparison.OrdinalIgnoreCase))
-                                {
-                                    throw Error.InvalidOperation(TResources.DirectRoute_InvalidParameter_Action);
-                                }
-                            }
-                        }
-                    }
+                    throw Error.InvalidOperation(TResources.DirectRoute_InvalidParameter_Controller);
+                }
+                else if (TargetIsAction && String.Equals(parameter.Name, "action", StringComparison.OrdinalIgnoreCase))
+                {
+                    throw Error.InvalidOperation(TResources.DirectRoute_InvalidParameter_Action);
                 }
             }
         }

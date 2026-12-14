@@ -1,8 +1,9 @@
 // mvc6-upgrade <project.csproj | folder> [--version <Mvc6 version>]
 // Rewrites a classic (.NET Framework, packages.config) ASP.NET MVC 5 web project, and every project it references, as an SDK-style
-// net10.0 project. The web project becomes a program that references the Mvc6 package; Microsoft.AspNet.Mvc, WebPages, Razor and
-// Microsoft.Web.Infrastructure go, every other package stays at its version. Sources, views, Web.config and Global.asax are not
-// touched. The original project file is kept beside the new one as <name>.csproj.net48.
+// net10.0 project. The web project becomes a program that references the Mvc6 package and gets a Program.cs that starts it
+// (builder.AddMvc6(), app.UseMvc6()); Microsoft.AspNet.Mvc, WebPages, Razor and Microsoft.Web.Infrastructure go, and so does OWIN
+// (Katana): sign-in moves to .NET 10 authentication in Program.cs. Every other package stays at its version. Sources, views,
+// Web.config and Global.asax are not touched. The original project file is kept beside the new one as <name>.csproj.net48.
 using System.Xml.Linq;
 
 var argsList = args.ToList();
@@ -74,6 +75,7 @@ sealed class Upgrader(string mvc6Version)
         // packages.config: every package stays at its version except the ones Mvc6 replaces.
         var packages = new List<(string Id, string Version, bool Dev)>();
         var glimpse = new List<string>();
+        var owin = new List<string>();
         var pc = Path.Combine(dir, "packages.config");
         if (!File.Exists(pc) && File.Exists(pc + ".net48")) pc += ".net48"; // upgrading again
         bool usesMvc = false;
@@ -87,6 +89,8 @@ sealed class Upgrader(string mvc6Version)
                 // Glimpse (a 2013-era diagnostics page) does not come along; .NET 10's own diagnostics (OpenTelemetry, dotnet-counters,
                 // dotnet-trace) take its place.
                 if (lower == "glimpse" || lower.StartsWith("glimpse.")) { glimpse.Add(id); continue; }
+                // OWIN (Katana) is not part of MVC 6: .NET 10's own middleware and authentication take its place, set up in Program.cs.
+                if (IsOwinPackage(lower)) { owin.Add(id); continue; }
                 packages.Add((id, ver, (string)p.Attribute("developmentDependency") == "true"));
             }
 
@@ -126,6 +130,7 @@ sealed class Upgrader(string mvc6Version)
                 new XElement("NoWarn", "$(NoWarn);CS0618;CS0612;CS1591;NU1701;SYSLIB0011;SYSLIB0014;SYSLIB0051")));
         var ig = new XElement("ItemGroup");
         var webForms = new List<string>();
+        var owinStartup = new List<string>();
         foreach (var c in compile)
         {
             var inc = (string)c.Attribute("Include");
@@ -133,6 +138,8 @@ sealed class Upgrader(string mvc6Version)
             // Web Forms is not part of MVC 6: code-behind of .aspx, .ascx and .master files stays out of the build, the MVC part runs.
             var dep = c.Element(ns + "DependentUpon")?.Value ?? "";
             if (IsWebForms(inc) || IsWebForms(dep)) { webForms.Add(inc); continue; }
+            // An OWIN startup class (IAppBuilder) has no place to run; its sign-in setup moves to Program.cs.
+            if (owin.Count > 0 && ReadSource(dir, inc) is { } src && src.Contains("IAppBuilder")) { owinStartup.Add(inc); continue; }
             if (glimpse.Count > 0 && File.Exists(Path.Combine(dir, inc.Replace('\\', Path.DirectorySeparatorChar))) &&
                 File.ReadAllText(Path.Combine(dir, inc.Replace('\\', Path.DirectorySeparatorChar))).Contains("using Glimpse")) { glimpse.Add(inc); continue; }
             var e = new XElement("Compile", new XAttribute("Include", inc));
@@ -147,6 +154,16 @@ sealed class Upgrader(string mvc6Version)
             foreach (var m in new[] { "LogicalName", "DependentUpon", "Link" })
                 if (r.Element(ns + m)?.Value is { } v) e.Add(new XElement(m, v));
             ig.Add(e);
+        }
+        // The entry point: Program.cs, which the application owns from here on.
+        string program = null;
+        if (isWeb)
+        {
+            var existing = Path.Combine(dir, "Program.cs");
+            program = File.Exists(existing) && !File.ReadAllText(existing).Contains("UseMvc6()") ? "Mvc6Program.cs" : "Program.cs";
+            var programPath = Path.Combine(dir, program);
+            if (!File.Exists(programPath)) File.WriteAllText(programPath, ProgramTemplate(owin.Count > 0));
+            ig.Add(new XElement("Compile", new XAttribute("Include", program)));
         }
         if (ig.HasElements) x.Add(ig);
         var pkg = new XElement("ItemGroup");
@@ -170,6 +187,9 @@ sealed class Upgrader(string mvc6Version)
             $"{(isWeb || usesMvc ? ", Mvc6 " + mvc6Version : "")}, {packages.Count} package(s) kept, {compile.Count} source file(s)" +
             (dropped.Count > 0 ? $"; dropped local copies of {string.Join(", ", dropped)}" : "") +
             (glimpse.Count > 0 ? $"; removed Glimpse ({string.Join(", ", glimpse)})" : "") +
+            (program != null ? $"; added {program}" : "") +
+            (owin.Count > 0 ? $"; removed OWIN ({string.Join(", ", owin)})" + (owinStartup.Count > 0 ? $" and left out its startup code ({string.Join(", ", owinStartup)})" : "") +
+                ": set up sign-in in Program.cs with .NET 10 authentication and replace GetOwinContext() calls (BREAKING-CHANGES.md, OWIN)" : "") +
             (webForms.Count > 0 ? $"; left out {webForms.Count} Web Forms code-behind file(s) (Web Forms is not part of MVC 6): {string.Join(", ", webForms.Take(6))}{(webForms.Count > 6 ? ", ..." : "")}" : ""));
         if (isWeb) UpgradeWebConfig(Path.Combine(dir, "Web.config"), removeGlimpse: glimpse.Count > 0);
         foreach (var p in projectRefs) Upgrade(Path.Combine(dir, p.Replace('\\', Path.DirectorySeparatorChar)), false);
@@ -257,6 +277,33 @@ sealed class Upgrader(string mvc6Version)
         }
         if (text != original) File.WriteAllText(webConfig, text);
     }
+
+    static bool IsOwinPackage(string lowerId) =>
+        lowerId == "owin" || lowerId.StartsWith("microsoft.owin") || lowerId == "microsoft.aspnet.identity.owin" || lowerId == "microsoft.aspnet.signalr.owin";
+
+    static string ReadSource(string dir, string include)
+    {
+        var path = Path.Combine(dir, include.Replace('\\', Path.DirectorySeparatorChar));
+        return File.Exists(path) ? File.ReadAllText(path) : null;
+    }
+
+    static string ProgramTemplate(bool hadOwin) =>
+        "// Added by mvc6-upgrade: the application's entry point on .NET 10. MVC 5 runs inside UseMvc6(); anything else from .NET 10\n" +
+        "// (authentication, health checks, the app's own middleware) goes around it.\n" +
+        "using Microsoft.AspNetCore.Builder;\n" +
+        "using Microsoft.Extensions.DependencyInjection;\n\n" +
+        "var builder = WebApplication.CreateBuilder(args);\n" +
+        "builder.AddMvc6();\n" +
+        (hadOwin
+            ? "// The OWIN startup code is gone; set up sign-in here, for example:\n" +
+              "// builder.Services.AddAuthentication(\"Cookies\").AddCookie(\"Cookies\", o => o.LoginPath = \"/Account/Login\");\n" +
+              "// In controllers, HttpContext.GetOwinContext().Authentication becomes HttpContext.AsAspNetCore()\n" +
+              "// (using Microsoft.AspNetCore.SystemWebAdapters; and Microsoft.AspNetCore.Authentication): SignInAsync, SignOutAsync, ChallengeAsync.\n"
+            : "") +
+        "var app = builder.Build();\n" +
+        (hadOwin ? "// app.UseAuthentication();\n" : "") +
+        "app.UseMvc6();\n" +
+        "app.Run();\n";
 
     static bool IsWebForms(string path)
     {

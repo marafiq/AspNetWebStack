@@ -61,6 +61,20 @@ public static class SystemWebAdaptersConversionExtensions
     }
 
     /// <summary>
+    /// Gets the <see cref="HttpContextCore"/> behind an <see cref="HttpContextBase"/>, such as an MVC controller's HttpContext,
+    /// so code can call .NET 10 APIs on it (for example SignInAsync and SignOutAsync in place of OWIN's IAuthenticationManager).
+    /// </summary>
+    /// <exception cref="ArgumentException">The <see cref="HttpContextBase"/> is not backed by a request (for example a test double).</exception>
+    public static HttpContextCore AsAspNetCore(this HttpContextBase context)
+    {
+        ArgumentNullException.ThrowIfNull(context);
+
+        return context is HttpContextWrapper wrapper
+            ? wrapper.InnerContext.Context
+            : throw new ArgumentException("This HttpContextBase is not backed by a request.", nameof(context));
+    }
+
+    /// <summary>
     /// Gets a representation of the <see cref="HttpRequest"/> as an <see cref="HttpRequestCore"/>. For any given
     /// instance of <see cref="HttpRequest"/>, only a single <see cref="HttpRequestCore"/> will be returned.
     /// </summary>

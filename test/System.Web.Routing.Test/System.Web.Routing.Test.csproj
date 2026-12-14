@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- System.Web.Routing on .NET 10 routing, checked against the .NET Framework 4.8 implementation (Oracle48, test-only copy). -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <IsPackable>false</IsPackable>
+    <RootNamespace>System.Web.Routing.Test</RootNamespace>
+    <AssemblyName>System.Web.Routing.Test</AssemblyName>
+    <NoWarn>$(NoWarn);CS0618;CS1591;CA2208;SYSLIB0013</NoWarn>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+    <ProjectReference Include="../../src/adapters/Core/Microsoft.AspNetCore.SystemWebAdapters.csproj" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+</Project>

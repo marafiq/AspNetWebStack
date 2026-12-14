@@ -11,12 +11,12 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.Http.Headers;
 using Microsoft.AspNetCore.SystemWebAdapters;
+using Microsoft.Extensions.Primitives;
 using Microsoft.AspNetCore.SystemWebAdapters.Features;
 using Microsoft.AspNetCore.SystemWebAdapters.Internal;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
-using Microsoft.Extensions.Primitives;
 using Microsoft.Net.Http.Headers;
 
 namespace System.Web
@@ -118,7 +118,9 @@ namespace System.Web
 
         public void ClearHeaders()
         {
+            var signInCookies = Response.Headers.SetCookie;
             Response.Headers.Clear();
+            RestoreSignInCookies(signInCookies);
             _cookies?.Clear();
 
             StatusCode = 200;
@@ -402,8 +404,22 @@ namespace System.Web
 
         public void Clear()
         {
+            var signInCookies = Response.Headers.SetCookie;
             Response.Clear();
+            RestoreSignInCookies(signInCookies);
             ClearContent();
+        }
+
+        // Response.Cookies are written to Set-Cookie only when the response starts, so a Set-Cookie header that is already there
+        // came from .NET 10 code, such as SignInAsync/SignOutAsync of the app's authentication. On 4.8 the matching OWIN code
+        // wrote its cookies as the response was sent, after any Clear or Redirect, so clearing the response never removed them;
+        // keep them here too (a redirect right after sign-in must still carry the sign-in cookie).
+        private void RestoreSignInCookies(StringValues cookies)
+        {
+            if (cookies.Count > 0)
+            {
+                Response.Headers.SetCookie = cookies;
+            }
         }
 
         public void ClearContent() => Response.HttpContext.Features.GetRequiredFeature<IHttpResponseContentFeature>().ClearContent();

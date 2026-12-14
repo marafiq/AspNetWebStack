@@ -9,8 +9,6 @@
 
     [TypeForwardedFrom("System.Web.Routing, Version=3.5.0.0, Culture=Neutral, PublicKeyToken=31bf3856ad364e35")]
     public class RouteCollection : Collection<RouteBase> {
-        // Web Forms page routes live in System.Web (PageRouteHandler); it sets this when it loads.
-        internal static Func<string, bool, IRouteHandler>? PageRouteHandlerFactory;
 
         // From the reference source (UI/Util.cs).
         private static string GetUrlWithApplicationPath(HttpContextBase context, string url) {
@@ -23,6 +21,13 @@
         private VirtualPathProvider _vpp;
 
         private ReaderWriterLockSlim _rwLock = new ReaderWriterLockSlim();
+        private int _version;
+
+        // Bumped on every change, so the .NET 10 endpoints built from this collection stay current.
+        internal int Version => Volatile.Read(ref _version);
+
+        // Set by the host on RouteTable.Routes: requests are then matched by .NET 10 endpoint routing.
+        internal RouteEndpointMatcher? EndpointMatcher { get; set; }
 
         public RouteCollection() {
         }
@@ -99,43 +104,9 @@
             }            
         }
 
-        [SuppressMessage("Microsoft.Design", "CA1054:UriParametersShouldNotBeStrings",
-            Justification = "Warning was suppressed for consistency with existing similar routing API")]
-        public Route MapPageRoute(string routeName, string routeUrl, string physicalFile) {
-            return MapPageRoute(routeName, routeUrl, physicalFile, true /* checkPhysicalUrlAccess */, null, null, null);
-        }
-
-        [SuppressMessage("Microsoft.Design", "CA1054:UriParametersShouldNotBeStrings",
-            Justification = "Warning was suppressed for consistency with existing similar routing API")]
-        public Route MapPageRoute(string routeName, string routeUrl, string physicalFile, bool checkPhysicalUrlAccess) {
-            return MapPageRoute(routeName, routeUrl, physicalFile, checkPhysicalUrlAccess, null, null, null);
-        }
-
-        [SuppressMessage("Microsoft.Design", "CA1054:UriParametersShouldNotBeStrings",
-            Justification = "Warning was suppressed for consistency with existing similar routing API")]
-        public Route MapPageRoute(string routeName, string routeUrl, string physicalFile, bool checkPhysicalUrlAccess, RouteValueDictionary defaults) {
-            return MapPageRoute(routeName, routeUrl, physicalFile, checkPhysicalUrlAccess, defaults, null, null);
-        }
-
-        [SuppressMessage("Microsoft.Design", "CA1054:UriParametersShouldNotBeStrings",
-            Justification = "Warning was suppressed for consistency with existing similar routing API")]
-        public Route MapPageRoute(string routeName, string routeUrl, string physicalFile, bool checkPhysicalUrlAccess, RouteValueDictionary defaults, RouteValueDictionary constraints) {
-            return MapPageRoute(routeName, routeUrl, physicalFile, checkPhysicalUrlAccess, defaults, constraints, null);
-        }
-
-        [SuppressMessage("Microsoft.Design", "CA1054:UriParametersShouldNotBeStrings",
-            Justification = "Warning was suppressed for consistency with existing similar routing API")]
-        public Route MapPageRoute(string routeName, string routeUrl, string physicalFile, bool checkPhysicalUrlAccess, RouteValueDictionary defaults, RouteValueDictionary constraints, RouteValueDictionary dataTokens) {
-            if (routeUrl == null) {
-                throw new ArgumentNullException("routeUrl");
-            }
-            Route route = new Route(routeUrl, defaults, constraints, dataTokens, (PageRouteHandlerFactory ?? throw new PlatformNotSupportedException())(physicalFile, checkPhysicalUrlAccess));
-            Add(routeName, route);
-            return route;
-        }
-
         [SuppressMessage("Microsoft.Security", "CA2123:OverrideLinkDemandsShouldBeIdenticalToBase")]
         protected override void ClearItems() {
+            Interlocked.Increment(ref _version);
             _namedMap.Clear();
             base.ClearItems();
         }
@@ -193,6 +164,22 @@
                 if (isRouteToExistingFile) {
                     // If we're not routing existing files and the file exists, we stop processing routes
                     return null;
+                }
+            }
+
+            var matcher = EndpointMatcher;
+            var core = matcher != null ? RouteEndpointMatcher.CoreContextOf(httpContext) : null;
+            if (core != null) {
+                matcher!.Refresh();
+                using (GetReadLock()) {
+                    var match = matcher.Match(core, httpContext);
+                    if (match == null) {
+                        return null;
+                    }
+                    if (!match.Value.Route.RouteExistingFiles && !doneRouteCheck && IsRouteToExistingFile(httpContext)) {
+                        return null;
+                    }
+                    return match.Value.Data;
                 }
             }
 
@@ -328,6 +315,7 @@
 
         [SuppressMessage("Microsoft.Security", "CA2123:OverrideLinkDemandsShouldBeIdenticalToBase")]
         protected override void InsertItem(int index, RouteBase item) {
+            Interlocked.Increment(ref _version);
             if (item == null) {
                 throw new ArgumentNullException("item");
             }
@@ -344,6 +332,7 @@
 
         [SuppressMessage("Microsoft.Security", "CA2123:OverrideLinkDemandsShouldBeIdenticalToBase")]
         protected override void RemoveItem(int index) {
+            Interlocked.Increment(ref _version);
             RemoveRouteName(index);
             base.RemoveItem(index);
         }
@@ -361,6 +350,7 @@
 
         [SuppressMessage("Microsoft.Security", "CA2123:OverrideLinkDemandsShouldBeIdenticalToBase")]
         protected override void SetItem(int index, RouteBase item) {
+            Interlocked.Increment(ref _version);
             if (item == null) {
                 throw new ArgumentNullException("item");
             }

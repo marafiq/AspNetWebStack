@@ -15,7 +15,6 @@ namespace System.Web.Net10 {
       // HttpContext.IsDebuggingEnabled: <compilation debug> for the request's path, as 4.8's CompilationUtil.IsDebuggingEnabled.
       HttpContext.DebuggingEnabledResolver = context =>
         System.Web.Configuration.WebConfigurationManager.GetSection("system.web/compilation", context.Request.Path) is System.Web.Configuration.CompilationSection c && c.Debug;
-      System.Web.Routing.RouteCollection.PageRouteHandlerFactory = (file, check) => new System.Web.Routing.PageRouteHandler(file, check);
       System.Web.Routing.UrlRoutingModule.FormsAuthRequired = () => System.Web.Security.FormsAuthenticationModule.s_FormsAuthActive;
       System.Web.SessionState.SessionStateHooks.InProcSettings = () => {
         try {

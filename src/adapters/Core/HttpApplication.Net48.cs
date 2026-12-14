@@ -12,8 +12,7 @@ namespace System.Web;
 
 public partial class HttpApplication
 {
-    // 4.8 lets modules and global.asax register Begin/End (APM) handlers for each pipeline event; OWIN's integrated pipeline
-    // (Microsoft.Owin.Host.SystemWeb) is built on them. As in 4.8 each async handler runs to completion before the next step,
+    // 4.8 lets modules and global.asax register Begin/End (APM) handlers for each pipeline event. As in 4.8 each async handler runs to completion before the next step,
     // and, as in 4.8, the request waits for it without holding a thread: InvokeEventAsync awaits the handler's completion.
     private void AddAsync(ApplicationEvent appEvent, BeginEventHandler beginHandler, EndEventHandler endHandler, object state)
     {

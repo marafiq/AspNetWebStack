@@ -1,4 +1,6 @@
-﻿namespace System.Web.Routing {
+namespace Oracle48.Routing {
+    using System;
+    using System.Web.Routing;
 
     // Represents a literal subsegment of a ContentPathSegment
     internal sealed class LiteralSubsegment : PathSubsegment {

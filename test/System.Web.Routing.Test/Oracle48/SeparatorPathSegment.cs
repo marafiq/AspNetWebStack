@@ -1,4 +1,6 @@
-﻿namespace System.Web.Routing {
+namespace Oracle48.Routing {
+    using System;
+    using System.Web.Routing;
 
     // Represents a "/" separator in a URL
     internal sealed class SeparatorPathSegment : PathSegment {

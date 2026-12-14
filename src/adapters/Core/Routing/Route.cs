@@ -1,4 +1,4 @@
-﻿namespace System.Web.Routing {
+namespace System.Web.Routing {
     using System;
     using System.Globalization;
     using System.Text.RegularExpressions;
@@ -10,7 +10,7 @@
         private const string HttpMethodParameterName = "httpMethod";
 
         private string _url;
-        private ParsedRoute _parsedRoute;
+        private RouteTemplateEngine _template = RouteTemplateEngine.Parse(String.Empty);
 
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Design", "CA1054:UriParametersShouldNotBeStrings",
             Justification = "This is a URL template with special characters, not just a regular valid URL.")]
@@ -79,13 +79,12 @@
                 return _url ?? String.Empty;
             }
             set {
-                // The parser will throw for invalid routes. We don't have to worry
-                // about _parsedRoute getting out of sync with _url since the latter
-                // won't get set unless we can parse the route.
-                _parsedRoute = RouteParser.Parse(value);
+                // .NET 10 routing parses the template and throws for invalid routes, before _url changes.
+                _template = RouteTemplateEngine.Parse(value);
 
                 // If we passed the parsing stage, save the original URL value
                 _url = value;
+                RouteEndpointMatcher.OnRouteUrlChanged();
             }
         }
 
@@ -93,7 +92,7 @@
             // Parse incoming URL (we trim off the first two chars since they're always "~/")
             string requestPath = httpContext.Request.AppRelativeCurrentExecutionFilePath.Substring(2) + httpContext.Request.PathInfo;
 
-            RouteValueDictionary values = _parsedRoute.Match(requestPath, Defaults);
+            RouteValueDictionary values = _template.Match(requestPath, Defaults);
 
             if (values == null) {
                 // If we got back a null value set, that means the URL did not match
@@ -126,7 +125,7 @@
             // Try to generate a URL that represents the values passed in based on current
             // values from the RouteData and new values using the specified Route.
 
-            BoundUrl result = _parsedRoute.Bind(requestContext.RouteData.Values, values, Defaults, Constraints);
+            BoundUrl result = _template.Bind(requestContext.RouteData.Values, values, Defaults, Constraints);
 
             if (result == null) {
                 return null;
@@ -171,6 +170,9 @@
             return Regex.IsMatch(parameterValueString, constraintsRegEx,
                 RegexOptions.CultureInvariant | RegexOptions.IgnoreCase);
         }
+
+        // The template as .NET 10 routing sees it, for endpoint routing.
+        internal Microsoft.AspNetCore.Routing.Patterns.RoutePattern Pattern => _template.Pattern;
 
         private bool ProcessConstraints(HttpContextBase httpContext, RouteValueDictionary values, RouteDirection routeDirection) {
             if (Constraints != null) {

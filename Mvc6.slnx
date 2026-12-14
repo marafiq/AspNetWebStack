@@ -5,7 +5,6 @@
     <Project Path="src/adapters/Core/Microsoft.AspNetCore.SystemWebAdapters.csproj" />
     <Project Path="src/adapters/CoreServices/Microsoft.AspNetCore.SystemWebAdapters.CoreServices.csproj" />
     <Project Path="src/System.Data.Linq/System.Data.Linq.csproj" />
-    <Project Path="src/System.Net.Http.WebRequest/System.Net.Http.WebRequest.csproj" />
     <Project Path="src/Microsoft.Web.Infrastructure/Microsoft.Web.Infrastructure.csproj" />
     <Project Path="src/System.Web.ApplicationServices/System.Web.ApplicationServices.csproj" />
     <Project Path="src/System.Web.Extensions/System.Web.Extensions.csproj" />
@@ -25,5 +24,6 @@
     <Project Path="test/System.Web.WebPages.Razor.Test/System.Web.WebPages.Razor.Test.csproj" />
     <Project Path="test/System.Web.Helpers.Test/System.Web.Helpers.Test.csproj" />
     <Project Path="test/System.Web.Mvc.Test/System.Web.Mvc.Test.csproj" />
+    <Project Path="test/System.Web.Routing.Test/System.Web.Routing.Test.csproj" />
   </Folder>
 </Solution>

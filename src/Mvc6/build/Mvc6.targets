@@ -1,9 +1,4 @@
 <Project>
-  <!-- Entry point: Main starts the application, unless the app has its own Program.cs. -->
-  <ItemGroup Condition="'$(Mvc6GenerateEntryPoint)' == 'true' and '$(OutputType)' == 'Exe' and !Exists('$(MSBuildProjectDirectory)/Program.cs')">
-    <Compile Include="$(MSBuildThisFileDirectory)Mvc6EntryPoint.cs" Link="Properties/Mvc6EntryPoint.cs" Visible="false" />
-  </ItemGroup>
-
   <!-- Views, Web.config, Global.asax, Content, Scripts, App_Data...: everything in the project that isn't source goes to the publish folder,
        as Web Deploy published an MVC 5 site. -->
   <ItemGroup Condition="'$(Mvc6PublishContent)' != 'false' and '$(OutputType)' == 'Exe'">

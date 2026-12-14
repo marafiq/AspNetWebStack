@@ -19,7 +19,7 @@ namespace Contoso
             System.Web.Hosting.HostingEnvironment.RegisterObject(new ShutdownWatcher());
         }
 
-        // The classic way modules and global.asax hook async pipeline work (OWIN uses the same API).
+        // The classic way modules and global.asax hook async pipeline work.
         public override void Init()
         {
             base.Init();

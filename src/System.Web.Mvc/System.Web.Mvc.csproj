@@ -29,8 +29,6 @@
     <Compile Include="$(MSBuildThisFileDirectory)../Common/Routing/RouteEntry.cs" Link="Linked/RouteEntry.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)../Common/Routing/RouteFactoryAttribute.cs" Link="Linked/RouteFactoryAttribute.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)../Common/Routing/RouteInfoDirectRouteFactory.cs" Link="Linked/RouteInfoDirectRouteFactory.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)../Common/Routing/RouteParser.cs" Link="Linked/RouteParser.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)../Common/Routing/RoutePrecedence.cs" Link="Linked/RoutePrecedence.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)../Common/TaskHelpers.cs" Link="Linked/TaskHelpers.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)../Common/TaskHelpersExtensions.cs" Link="Linked/TaskHelpersExtensions.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)../Common/Routing/Constraints/AlphaRouteConstraint.cs" Link="Linked/AlphaRouteConstraint.cs" />
@@ -55,12 +53,6 @@
     <Compile Include="$(MSBuildThisFileDirectory)../Common/Routing/InlineRouteTemplateParser.cs" Link="Linked/InlineRouteTemplateParser.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)../Common/Routing/SubRouteCollection.cs" Link="Linked/SubRouteCollection.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)../Common/Routing/IRoutePrefix.cs" Link="Linked/IRoutePrefix.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)../Common/Routing/PathContentSegment.cs" Link="Linked/PathContentSegment.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)../Common/Routing/PathLiteralSubsegment.cs" Link="Linked/PathLiteralSubsegment.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)../Common/Routing/PathParameterSubsegment.cs" Link="Linked/PathParameterSubsegment.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)../Common/Routing/PathSegment.cs" Link="Linked/PathSegment.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)../Common/Routing/PathSeparatorSegment.cs" Link="Linked/PathSeparatorSegment.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)../Common/Routing/PathSubsegment.cs" Link="Linked/PathSubsegment.cs" />
     <EmbeddedResource Include="$(MSBuildThisFileDirectory)**/*.resx" />
 
     <ProjectReference Include="../System.Web/System.Web.csproj" />
